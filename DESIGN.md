@@ -97,7 +97,7 @@ The action green is `--color-primary`. It has its own value per theme and is not
 | `--color-neutral-400` | Not used                                                    |
 | `--color-neutral-500` | Stroke in `IsometricStack`                                  |
 | `--color-neutral-600` | Footer button fill                                          |
-| `--color-neutral-700` | Stroke in `IsometricStack`, dark mode                       |
+| `--color-neutral-700` | Stroke in `IsometricStack`, dark mode; text selection background in dark mode |
 | `--color-neutral-800` | Not used                                                    |
 | `--color-neutral-900` | Dark backdrop of `ProjectImage`; fill of `IsometricStack` in dark mode |
 | `--color-neutral-950` | Not used                                                    |
@@ -122,7 +122,7 @@ The action green is `--color-primary`. It has its own value per theme and is not
   - **Link text** is `text-primary-800` on light surfaces and `text-primary-500` in dark mode. Hover is `primary-900` in light, `primary-400` in dark, `primary-300` on an always-dark surface.
   - **Diagram tones.** `you` is a solid `foreground` fill with `background` text, so it inverts with the theme. `agent` is a quiet neutral card.
 - **Secondary text is `text-muted-foreground` with no alpha.** An opacity modifier drops it below 4.5:1. Decorative separators may use alpha.
-- **Text selection** uses `--color-neutral-200` with inherited text colour, set globally by `::selection` in `globals.css`.
+- **Text selection** uses `--color-neutral-200` in light mode and `--color-neutral-700` in dark mode, with `foreground` text, set globally by `::selection` in `globals.css`.
 - **Per-project brand colours** live in `src/app/data/projects.ts` (`titleColor` for dark, `titleColorLight` for light) and are applied by `ProjectHeader`. Each must reach 3:1 on its theme's surface.
 - **Chart colours are data, not UI.** They never style buttons, links or text.
 

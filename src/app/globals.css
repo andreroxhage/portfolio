@@ -282,6 +282,14 @@ body {
   color: oklch(var(--foreground));
 }
 
+/* Dark: neutral-200 does not flip, so light foreground on it fails */
+:is(.dark) ::selection {
+  background-color: var(--color-neutral-700);
+}
+:is(.dark) ::-moz-selection {
+  background-color: var(--color-neutral-700);
+}
+
 /* === Scrollbar Styling === */
 * {
   scrollbar-width: thin;
