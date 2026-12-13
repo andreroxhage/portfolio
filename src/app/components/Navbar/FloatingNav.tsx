@@ -401,9 +401,9 @@ const FloatingNav = () => {
                       }}
                     >
                       {resolvedTheme === 'dark' ? (
-                        <IconSun size={18} stroke={1.5} />
+                        <IconSun size={20} stroke={1.5} />
                       ) : (
-                        <IconMoon size={18} stroke={1.5} />
+                        <IconMoon size={20} stroke={1.5} />
                       )}
                     </motion.span>
                   </AnimatePresence>

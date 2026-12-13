@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { GridItem } from '@/app/types';
-import { PlusIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
+import { IconPlus, IconArrowRight } from '@tabler/icons-react';
 import { EASING, BUTTON_PRESS_SCALE, DURATION } from '@/app/lib/motion';
 import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 
@@ -93,7 +93,12 @@ const ProjectCardDesktop: React.FC<ProjectCardDesktopProps> = React.memo(
         >
           <div className="p-6">
             <div className="flex items-center gap-4">
-              <PlusIcon className="w-5 h-5 text-surface-dark-muted shrink-0" />
+              <IconPlus
+                size={20}
+                stroke={1.5}
+                aria-hidden
+                className="text-surface-dark-muted shrink-0"
+              />
               <h3 className="text-base md:text-lg font-medium leading-tight text-surface-dark-foreground w-fit">
                 {item.title}
               </h3>
@@ -165,7 +170,11 @@ const ProjectCardDesktop: React.FC<ProjectCardDesktopProps> = React.memo(
                       }}
                       style={{ display: 'inline-block' }}
                     >
-                      <ArrowRightIcon className="w-4 h-4 inline mb-1" />
+                      <IconArrowRight
+                        size={16}
+                        stroke={1.5}
+                        className="inline mb-1"
+                      />
                     </motion.span>
                   </Link>
                 </motion.div>
