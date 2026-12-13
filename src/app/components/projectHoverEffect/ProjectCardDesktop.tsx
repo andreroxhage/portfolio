@@ -147,7 +147,7 @@ const ProjectCardDesktop: React.FC<ProjectCardDesktopProps> = React.memo(
                 >
                   <Link
                     href={item.href}
-                    className="text-sm text-surface-dark-foreground hover:text-accent-foreground transition-colors duration-200 flex items-center gap-2 pr-[calc(theme(spacing.4)-2px)]"
+                    className="text-sm text-surface-dark-foreground hover:text-primary-300 transition-colors duration-200 flex items-center gap-2 pr-[calc(theme(spacing.4)-2px)]"
                     onClick={e => e.stopPropagation()}
                   >
                     View Project{' '}
