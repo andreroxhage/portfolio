@@ -173,6 +173,11 @@ const radii = [
   ['Circle', 'rounded-full'],
 ];
 
+const sizes = [
+  ['--max-width-2.5xl', 'max-w-2.5xl'],
+  ['--container-8xl', 'max-w-8xl'],
+];
+
 const depth = [
   ['inset-shadow-border-glow', 'bg-surface-dark inset-shadow-border-glow'],
   ['shadow-customShadow', 'bg-card shadow-customShadow'],
@@ -197,6 +202,7 @@ const nav = [
   ['colour', 'Colour'],
   ['type', 'Type'],
   ['radius', 'Radius'],
+  ['size', 'Size'],
   ['depth', 'Depth'],
   ['motion', 'Motion'],
   ['components', 'Components'],
@@ -309,6 +315,29 @@ export function Showcase() {
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section
+        id="size"
+        title="Size"
+        note="DESIGN.md section 6. Spacing is Tailwind's scale; these are the theme's own widths."
+      >
+        <div className="space-y-4">
+          {sizes.map(([name, cls]) => (
+            <div key={name}>
+              <div className={`h-8 bg-secondary border border-border ${cls}`} />
+              <code className="mt-2 block text-xs text-muted-foreground">
+                {name} · {cls} (never wider than this page)
+              </code>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
+          By name only: the 3xl: breakpoint (--breakpoint-3xl), --font-sans (the
+          font of this page), and the names DESIGN.md section 10 lists as not
+          used: --animate-shimmer, --animate-aurora, --radius-4xl, --radius.
+          html.theme-transition runs when the theme toggle flips.
+        </p>
       </Section>
 
       <Section
