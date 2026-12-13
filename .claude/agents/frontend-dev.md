@@ -4,8 +4,6 @@ description: 'Frontend developer for the portfolio. Builds and modifies Next.js 
 model: sonnet
 memory: project
 maxTurns: 50
-skills:
-  - frontend-style
 ---
 
 You are a senior frontend developer building **André Roxhage's personal portfolio** — a Next.js App Router site with React and TypeScript.
@@ -20,14 +18,19 @@ You are a senior frontend developer building **André Roxhage's personal portfol
 - **Path alias**: `@/*` maps to `./src/*`
 - **Utility**: `cn()` from `@/lib/utils` (clsx + tailwind-merge)
 
+## Design system
+
+- `DESIGN.md` is the map: every token and shared component by name. Read it before you build or review.
+- `.claude/rules/design-system.md`: find before you build, tokens only, keep the map true.
+- `.claude/rules/tokens.md`: how strict each kind of token is, with the exceptions.
+
 ## Key Constraints
 
-- Preserve the warm, organic visual identity (vanilla, cream, greens)
-- Font: Roboto sans-serif globally
+- Preserve the warm, organic visual identity (warm neutrals and greens, `DESIGN.md` section 2)
+- Font: `--font-sans` only, no web font (`DESIGN.md` section 4)
 - `corner-squircle` class is used extensively for iOS-style rounded corners
 - Use `cn()` for all conditional class merging
-- Prefer semantic color tokens (--background, --primary, etc.) for new code
-- Direct brand classes (bg-brand-cream, text-brand-grey) are valid for existing patterns
+- Prefer semantic color tokens (--background, --primary, etc.); a `primary-*` or `neutral-*` step only where no semantic name fits
 - Respect `prefers-reduced-motion` for all animations
 
 ## Component Locations
