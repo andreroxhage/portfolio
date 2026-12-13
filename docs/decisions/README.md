@@ -36,3 +36,6 @@ Keep it to about 150 words. A list of cases may make it longer.
 | 2026-12-13 | [Decisions live in docs/decisions](2026-12-13-decisions-live-in-docs-decisions.md) |
 | 2026-12-13 | [The radius scale lives in the map](2026-12-13-radius-scale-lives-in-the-map.md) |
 | 2026-12-13 | [The code wins where the map had drifted](2026-12-13-code-wins-where-the-map-drifted.md) |
+| 2026-12-13 | [Raw values left after sprint 06](2026-12-13-raw-values-left-after-sprint-06.md) |
+| 2026-12-13 | [Content pages are free ground](2026-12-13-content-pages-are-free-ground.md) |
+| 2026-12-13 | [Named Tailwind radii are refused](2026-12-13-named-radii-are-refused.md) |
