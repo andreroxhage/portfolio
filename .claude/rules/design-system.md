@@ -9,6 +9,7 @@ paths:
 
 1. **Find before you build.** Read `DESIGN.md` section 9 before adding a component, and sections 3 to 8 before adding a style. Reuse or extend what is there.
 2. **Tokens only.** Style with the names in the map. The policy per kind (colour, radius, type, size, motion) and its exceptions are in `.claude/rules/tokens.md`.
+   `npm run lint` enforces the colour and radius parts (`eslint/design-rules.js`). Never add a file to `eslint/design-baseline.js` or a disable comment; use the token.
 3. **Keep the map true.** When you add, rename or remove a token, a `ui/` primitive or a shared component, update `DESIGN.md` in the same change. A value changes in its home only, never in the map.
 4. **Squircle.** Every rectangular curved surface takes `corner-squircle` with an explicit radius from the scale. `rounded-full` takes none.
 5. **Reduced motion.** Gate every animation behind `useReducedMotion()`.
