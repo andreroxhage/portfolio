@@ -8,7 +8,7 @@ paths:
 
 # Content and Metadata Rules
 
-- Keep voice concise, human-centered, and professional. Follow `.claude/skills/personal-voice/SKILL.md` for all user-facing copy.
+- Keep voice concise, human-centered, and professional. Use the `personal-voice` skill for all user-facing copy (a user-level skill, not a file in this repo).
 - Prefer editing the structured registries in `src/app/data/` (projects.ts, experiments.ts, writing.ts, home.ts) before hardcoding copy in components.
 - Detail-page copy lives in `src/app/work/{project,experiment,writing}/[slug]/content/<slug>.tsx`, registered in that route's `content-map.ts`. Experiment pages follow the short-form convention in `docs/experiment-page-template.md`.
 - Ensure major content updates keep metadata and page descriptions aligned (`generateMetadata` reads registry title/subtitle).

@@ -62,8 +62,10 @@ next-env.d.ts
 # husky
 .husky/
 
-# docs
-docs/
+# docs: local notes stay ignored; only docs/decisions/ is tracked.
+# (docs/* and not docs/, because git cannot re-include a path inside an ignored folder)
+docs/*
+!docs/decisions/
 
 # superpowers working directories
 .superpowers/

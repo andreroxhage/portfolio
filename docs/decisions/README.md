@@ -1,0 +1,38 @@
+# Decisions
+
+One file per decision about the design system or the repo setup. A decision file says what was chosen and why, so a later session does not undo it by accident.
+
+## Format
+
+File name: `<date>-<slug>.md`, for example `2026-12-13-radius-scale-lives-in-the-map.md`.
+
+```markdown
+# <Title>
+
+Date: <YYYY-MM-DD> · Status: active
+
+## Decided
+
+## Why
+
+## Rejected
+```
+
+Keep it to about 150 words. A list of cases may make it longer.
+
+## Rules
+
+- Never edit an earlier decision to change what it says. Write a new file and set the old one's status to `superseded by <file>`.
+- Fixing a typo or a dead link is fine.
+- Only this folder of `docs/` is tracked in git. The rest of `docs/` is local.
+
+## Index
+
+| Date       | Decision                                                                  |
+| ---------- | ------------------------------------------------------------------------- |
+| 2026-12-13 | [DESIGN.md is a names-only map](2026-12-13-design-md-is-a-names-only-map.md) |
+| 2026-12-13 | [The showcase page is dev only](2026-12-13-showcase-page-is-dev-only.md)  |
+| 2026-12-13 | [Raw values are baselined, then fixed](2026-12-13-raw-values-baselined-then-fixed.md) |
+| 2026-12-13 | [Decisions live in docs/decisions](2026-12-13-decisions-live-in-docs-decisions.md) |
+| 2026-12-13 | [The radius scale lives in the map](2026-12-13-radius-scale-lives-in-the-map.md) |
+| 2026-12-13 | [The code wins where the map had drifted](2026-12-13-code-wins-where-the-map-drifted.md) |

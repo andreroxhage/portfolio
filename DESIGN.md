@@ -1,441 +1,342 @@
-# DESIGN.md — Portfolio Design System
-
-> Single source of truth for all visual and styling decisions. Both human contributors and AI agents follow this document.
-
----
-
-## 1. Visual Theme & Atmosphere
-
-**Identity**: Warm, organic, and intentionally imperfect — cream paper, forest greens, and earth tones. The aesthetic is professional yet inviting, like a well-made notebook rather than a corporate brochure. Every surface has warmth; every neutral has a hint of yellow or brown.
-
-**Philosophy**: Reductive but not cold. Elements earn their place. The interface retreats to let content breathe, but unlike clinical minimalism, the warmth of the palette makes the emptiness feel cozy rather than austere.
-
-**Key characteristics:**
-
-- Roboto with normal weight (400) for body, medium (500) for headings and UI — familiar, versatile, warm
-- Warm oklch neutrals with yellow/brown undertones (never cool grays)
-- Squircle corners everywhere — iOS-inspired superellipse softness
-- Green means clickable: it is reserved for interactive elements
-- Glass navigation floating above content
-- Generous whitespace between sections, tight text within
-
----
-
-## 2. Color Palette & Roles
-
-All colors use the oklch perceptual color space. Source of truth: `src/app/globals.css`.
-
-### Primary Scale (green, nature-inspired)
-
-| Stop | oklch Value              | Role                                |
-| ---- | ------------------------ | ----------------------------------- |
-| 50   | `oklch(0.975 0.02 148)`  | Lightest tint, hover backgrounds    |
-| 100  | `oklch(0.95 0.04 148)`   | Light accent backgrounds            |
-| 200  | `oklch(0.91 0.06 148)`   | Borders, dividers                   |
-| 300  | `oklch(0.855 0.085 148)` | Active state backgrounds            |
-| 400  | `oklch(0.79 0.095 148)`  | Secondary buttons                   |
-| 500  | `oklch(0.75 0.105 148)`  | **Primary action color**            |
-| 600  | `oklch(0.69 0.085 148)`  | Hover on primary                    |
-| 700  | `oklch(0.635 0.08 148)`  | Active on primary                   |
-| 800  | `oklch(0.54 0.07 148)`   | Link text on light surfaces (4.5:1) |
-| 900  | `oklch(0.45 0.06 148)`   | Link hover on light surfaces        |
-| 950  | `oklch(0.3 0.04 148)`    | Darkest primary                     |
-
-### Neutral Scale (warm earth)
-
-| Stop | oklch Value             | Role                                         |
-| ---- | ----------------------- | -------------------------------------------- |
-| 25   | `oklch(0.975 0.005 85)` | Page background (light mode)                 |
-| 50   | `oklch(0.995 0 0)`      | Pure white surfaces                          |
-| 100  | `oklch(0.988 0.008 80)` | Card surfaces                                |
-| 200  | `oklch(0.955 0.025 85)` | Secondary backgrounds                        |
-| 300  | `oklch(0.91 0.025 80)`  | Muted backgrounds, input fields              |
-| 400  | `oklch(0.8 0.015 80)`   | Borders, muted UI elements                   |
-| 500  | `oklch(0.65 0.012 80)`  | Muted text, placeholders                     |
-| 600  | `oklch(0.45 0.01 90)`   | Secondary text                               |
-| 700  | `oklch(0.34 0.01 90)`   | Primary text (light mode)                    |
-| 800  | `oklch(0.26 0.01 80)`   | Emphasized text                              |
-| 900  | `oklch(0.2 0.008 90)`   | Near-black text                              |
-| 950  | `oklch(0.145 0.01 70)`  | Dark mode surface, near-black                |
-| 975  | `oklch(0.115 0.008 70)` | Page background (dark mode), darkest surface |
-
-### Semantic Tokens
-
-These map to oklch values via CSS custom properties. Light and dark mode definitions in `globals.css`.
-
-| Token                                | Light Mode Purpose              | Dark Mode Purpose               |
-| ------------------------------------ | ------------------------------- | ------------------------------- |
-| `background`                         | Page background (warm cream)    | Page background (near-black)    |
-| `foreground`                         | Primary text (warm dark)        | Primary text (near-white)       |
-| `card` / `card-foreground`           | Card surfaces and text          | Card surfaces and text          |
-| `primary` / `primary-foreground`     | Green action color + white text | Green action color + white text |
-| `secondary` / `secondary-foreground` | Secondary surfaces              | Secondary surfaces              |
-| `muted` / `muted-foreground`         | Muted backgrounds and text      | Muted backgrounds and text      |
-| `accent` / `accent-foreground`       | Accent backgrounds and text     | Accent backgrounds and text     |
-| `border`                             | Warm dark at 12% opacity        | Warm light at 10% opacity       |
-| `ring`                               | Focus ring (matches primary)    | Focus ring (matches primary)    |
-| `surface-dark`                       | Always-dark surface base        | Always-dark surface base        |
-| `surface-dark-card`                  | Card on dark surface            | Card on dark surface            |
-| `surface-dark-elevated`              | Elevated dark surface           | Elevated dark surface           |
-| `surface-dark-foreground`            | Text on dark surface            | Text on dark surface            |
-| `surface-dark-muted`                 | Muted text on dark surface      | Muted text on dark surface      |
-| `surface-footer`                     | Footer background               | Footer background               |
-
-Values for the text, border and surface tokens (oklch channels as written in `globals.css`). Every dark-mode neutral carries chroma 0.005–0.01 at hue 70–90, so dark surfaces stay warm too.
-
-| Token                     | Light                 | Dark                  | Notes                                                                 |
-| ------------------------- | --------------------- | --------------------- | --------------------------------------------------------------------- |
-| `foreground`              | `0.34 0.01 90`        | `0.87 0.006 85`       |                                                                       |
-| `muted-foreground`        | `0.5 0.01 90`         | `0.7 0.01 80`         | ≥ 4.5:1 on `background`, `secondary`, `card` and surfaces, both modes |
-| `border`                  | `0.34 0.01 90 / 0.12` | `0.97 0.005 85 / 0.1` | A visible hairline. `.surface-lock-dark` uses the dark value          |
-| `card`                    | `0.995 0 0`           | `0.2 0.008 75`        |                                                                       |
-| `card-foreground`         | `0.34 0.01 90`        | `0.97 0.005 85`       |                                                                       |
-| `surface-dark`            | `0.975 0.005 85`      | `0.165 0.007 75`      | `.surface-lock-dark`: `0.145 0.008 70`                                |
-| `surface-dark-card`       | `0.995 0 0`           | `0.2 0.008 75`        |                                                                       |
-| `surface-dark-elevated`   | `0.955 0.025 85`      | `0.25 0.008 75`       |                                                                       |
-| `surface-dark-foreground` | `0.34 0.01 90`        | `0.97 0.005 85`       |                                                                       |
-| `surface-dark-muted`      | `0.45 0.01 90`        | `0.87 0.006 85`       |                                                                       |
-| `surface-footer`          | `0.19 0.008 75`       | `0.145 0.008 70`      |                                                                       |
-
-### Color Rules
-
-- **Never hardcode hex or rgb values** — always use Tailwind token classes or CSS custom properties
-- **All neutrals are warm** — yellow/brown undertones. Never use cool grays (slate, zinc, gray)
-- **Green means clickable** — it is reserved for interactive elements: buttons, links, focus rings, and their hover, active and current states. Nothing that can't be clicked is green
-  - **Titles** use `foreground` (`surface-dark-foreground` on `bg-surface-dark` pages). Project titles may wear their per-project brand colour instead (see below)
-  - **Diagram `you` tone** is a solid `foreground` fill with `background` text, so it inverts with the theme. The `agent` tone stays a quiet warm-neutral card
-  - **Link text** is `primary-800` on light surfaces and `primary-500` in dark mode. Hover goes one step darker in light mode (`primary-900`) and lighter in dark (`primary-400`), or `primary-300` on an always-dark surface. Never `text-accent` for text: it is too pale to read
-- **Secondary text is `muted-foreground` with no alpha** — an opacity modifier (`/70`, `/90`) drops it below 4.5:1. Decorative separators may still use alpha
-- **Text selection uses warm neutral** — `neutral-200` (`oklch(0.955 0.025 85)`) background with inherited foreground text. Applied globally via `::selection` in `globals.css`. Never rely on browser-default blue highlights.
-- **Per-project brand colors** (e.g., blue for VR project) are stored in `src/app/data/projects.ts` and applied via inline styles — this is the only acceptable use of non-token colors. `titleColorLight` is the light-mode title and `titleColor` the dark-mode one. `ProjectHeader` sets both as custom properties and the `.dark` class picks one, so there is no hydration flash. Each must reach 3:1 on its theme's surface
-- **Chart colors are data, not UI** — `chart-1`…`chart-5` encode series identity inside charts only. They never style buttons, links or text, so green stays the single interactive accent
-
-### Chart Palette
-
-Five categorical slots for charts, in a fixed order that was validated for color-vision deficiency in both modes. The earthy hues come from the site's own palette. Tokens are `--chart-1`…`--chart-5` (Tailwind: `fill-chart-N`, `stroke-chart-N`, `bg-chart-N`). How to build charts with them lives in the `portfolio-charts` skill (`.claude/skills/portfolio-charts/`).
-
-| Slot | Hue   | Light                  | Dark                   |
-| ---- | ----- | ---------------------- | ---------------------- |
-| 1    | green | `oklch(0.6 0.12 150)`  | `oklch(0.67 0.11 150)` |
-| 2    | clay  | `oklch(0.47 0.11 42)`  | `oklch(0.56 0.12 42)`  |
-| 3    | blue  | `oklch(0.55 0.12 250)` | `oklch(0.62 0.11 250)` |
-| 4    | ochre | `oklch(0.6 0.11 78)`   | `oklch(0.66 0.12 78)`  |
-| 5    | plum  | `oklch(0.46 0.11 350)` | `oklch(0.56 0.12 350)` |
-
-- Assign slots in order and never cycle. A sixth series folds into "Other" or becomes small multiples
-- Scatter and small multiples take at most three series (slots 1–3)
-- Magnitude uses the `primary` green scale as a one-hue ramp, not the categorical slots
-- Chart text (values, axes, legends) stays in `foreground` / `muted-foreground`, never in a slot color
-- After changing any slot, run `node .claude/skills/portfolio-charts/scripts/check-chart-palette.mjs`
-
----
-
-## 3. Typography Rules
-
-### Font Family
-
-**Roboto** — set globally via `--font-sans` in `globals.css`. Single font family, no display/text split. Versatile and readable at all sizes.
-
-Custom sizes available: `text-8.5xl` (6.5rem), `text-9.5xl` (10rem) for hero headings.
-
-### Hierarchy
-
-| Role            | Mobile    | Desktop      | Weight       | Tracking          | Line Height     | Use                             |
-| --------------- | --------- | ------------ | ------------ | ----------------- | --------------- | ------------------------------- |
-| Display Hero    | text-6xl  | text-8xl     | medium (500) | tighter (-0.05em) | snug (1.125)    | Main name, hero moments         |
-| Page Title      | text-4xl  | text-6xl     | medium (500) | tighter (-0.05em) | tight (1.25)    | Page headings, footer CTA       |
-| Section Heading | text-2xl  | text-4xl     | medium (500) | tight (-0.025em)  | tight (1.25)    | "About me", section intros      |
-| Card Title      | text-xl   | text-2xl–3xl | medium (500) | tight (-0.025em)  | snug (1.375)    | Project cards, resume items     |
-| Body            | text-base | text-lg      | normal (400) | normal            | relaxed (1.625) | Descriptions, paragraphs        |
-| Body Light      | text-base | text-lg      | normal (400) | normal            | relaxed (1.625) | De-emphasized body, breadcrumbs |
-| Small / Meta    | text-xs   | text-sm      | normal (400) | normal            | normal (1.5)    | Timestamps, metadata            |
-| Label           | text-xs   | text-xs      | normal (400) | wide              | normal (1.5)    | Section labels in lists         |
-
-> **Note:** The h1 element is used for SEO across all pages. Its visual sizing and treatment can vary per page context — the hierarchy table above is a design guide, not a rigid constraint. Detail pages (projects, writing, ideas) may use smaller h1 sizing to suit their content layout.
-
-### Tracking (Letter-Spacing)
-
-Apple-inspired negative tracking on headlines only — body text uses default spacing for readability:
-
-- **Display (4xl+):** `tracking-tighter` (-0.05em) — machined, billboard-like compression
-- **Heading (xl–3xl):** `tracking-tight` (-0.025em) — subtle tightening, professional
-- **Body and below:** `tracking-normal` (default) — let the font breathe at reading sizes
-- **Labels:** `tracking-wide` for small labels and meta text
-
-### Weight Restraint
-
-- **font-normal (400)** — THE default for body text, descriptions, metadata, and any reading content.
-- **font-medium (500)** — Headings, navigation, card titles, buttons, and UI labels. The weight for structure and emphasis.
-- **font-semibold (600)** — Strong emphasis within content: bold inline text, important callouts. Use sparingly.
-- **font-light (300)** and **font-bold (700)** — Do not use in new work.
-
-### Line-Height Philosophy
-
-"Compression within, expansion between" (Apple-inspired):
-
-- Headlines compress (`leading-snug` 1.125 to `leading-tight` 1.25) — dense and intentional
-- Body text opens (`leading-relaxed` 1.625) — comfortable reading rhythm
-- This contrast creates visual hierarchy through rhythm alone
-
-### Text Selection
-
-Highlighted text uses a warm neutral tint — like marking cream paper, not browser-default blue:
-
-- **Background:** `neutral-200` — `oklch(0.955 0.025 85)`
-- **Text:** inherits `foreground` for readable contrast on both light and dark surfaces
-- **Implementation:** global `::selection` / `::-moz-selection` in `globals.css`
-
----
-
-## 4. Component Stylings
-
-### Buttons
-
-Primary uses `bg-primary text-primary-foreground`. Rounded with `corner-squircle`. Standard patterns from shadcn/ui with brand customization. Hover: `hover:bg-primary-600 transition-colors duration-200`.
-
-### Cards & Containers
-
-- Background: semantic surface tokens (`bg-card`, `bg-surface-dark-card`)
-- Border: `border-border` (1px), used sparingly
-- Radius: follows the border radius scale (see Section 5)
-- Shadow: **Flat by default.** Only `shadow-customShadow` for rare emphasis.
-- Content: generous internal padding (`p-6` typical)
-
-### Navigation (FloatingNav)
-
-- Glass effect: `bg-surface-dark backdrop-blur-md inset-shadow-border-glow shadow-lg`
-- Shape: `rounded-[140px] corner-squircle` — extreme pill
-- Always dark surface via `surface-lock-dark` class
-- Background alpha never drops below 0.75, so the light label keeps 4.5:1 over the cream page at the top and bottom of the page
-- The menu marks the current page with `aria-current` and medium weight (500)
-- Collapses/expands with spring animation
-
-### Image Treatment
-
-- Always in squircle containers (`corner-squircle` + radius from scale)
-- Progressive loading: blur-up placeholder -> full resolution (ProgressiveMedia component)
-- Profile/avatar: `rounded-full` (no corner-squircle)
-- Image accent borders: `rounded-[2px] corner-squircle`
-- No drop-shadows on images — the container provides shape
-- Products/projects on solid-color backgrounds, not floating
-
-### Motion & Animation
-
-| Category | Duration  | Easing                      | Use                                    |
-| -------- | --------- | --------------------------- | -------------------------------------- |
-| Micro    | 150-200ms | ease-out                    | Hovers, focus rings, color transitions |
-| Standard | 250-350ms | ease-out / spring           | Component mount/unmount, reveals       |
-| Dramatic | 400-600ms | spring (stiffness: 100-200) | Page transitions, hero animations      |
-| Ambient  | 2s-60s    | linear infinite             | Shimmer, aurora background effects     |
-
-**Rules:**
-
-- Always gate behind `useReducedMotion()` hook — no exceptions
-- Spring physics preferred over bezier curves for interactive elements
-- Stagger children by 50-80ms for list reveals
-- Exit animations faster than entry (ease-in, shorter duration)
-- Framer Motion for component animation, CSS keyframes for ambient effects only
-- Motion constants are centralized in `src/app/lib/motion.ts`
-
-### Icons
-
-- **Primary:** `@tabler/icons-react` — stroke-based, 1.5px stroke width, clean aesthetic. Use for all new icon needs.
-- **Secondary:** `@heroicons/react` — outline variant only. Legacy usage, don't expand.
-- Sizing: 16px with small text, 20px with body, 24px with headings.
-- Color: always inherit via `currentColor`. Never hardcode icon colors.
-
----
-
-## 5. Layout Principles
-
-### Spacing
-
-- Base unit: 4px (Tailwind default)
-- Section gaps: `mb-16` (64px) is the most common section spacer
-- Horizontal padding: `px-4` (16px) mobile, `px-6` (24px) desktop
-- Internal card padding: `p-6` (24px)
-- Grid gaps: `gap-x-6` to `gap-x-10`
-
-### Grid & Container
-
-- Max content width: `max-w-7xl` (80rem), `max-w-8xl` (90rem) for full-bleed
-- 10-column grid in sections (About, VoluntaryWork, Footer)
-- Breakpoints: default -> sm (640) -> md (768) -> lg (1024) -> xl (1280) -> 2xl (1536) -> 3xl (1600px custom)
-
-### Whitespace Philosophy
-
-"Compression within, expansion between" — tight text (negative tracking, compressed leading on headings) surrounded by generous section padding. Each major section occupies significant viewport height. White space is not empty — it's the pause between scenes.
-
-### Section Rhythm
-
-Warm adaptation of Apple's cinematic light/dark alternation:
-
-- **Warm-light sections:** `bg-background` / `bg-secondary` — informational, open, breathing
-- **Warm-dark sections:** `bg-surface-dark` — immersive, dramatic, focus
-- Transitions use rounded corners (`rounded-t-[40px] corner-squircle`) as "scene change" markers
-- The alternation creates cinematic pacing without stark black/white binary
-
-### Border Radius Scale
-
-| Name     | Value                | Use                                   | Squircle? |
-| -------- | -------------------- | ------------------------------------- | --------- |
-| Hairline | 2px                  | Image accent borders                  | Yes       |
-| Small    | 8px                  | Toggles, small cards, dropdown items  | Yes       |
-| Base     | 12px                 | Dropdowns, badges, section containers | Yes       |
-| Medium   | 20px                 | Media containers, progressive images  | Yes       |
-| Large    | 28px                 | Cards (compact/mobile)                | Yes       |
-| XL       | 40px                 | Video previews, footer, dialogs       | Yes       |
-| 2XL      | 50px                 | Cards (desktop/expanded)              | Yes       |
-| Pill     | 140px                | Navigation, pill-shaped elements      | Yes       |
-| Circle   | 50% (`rounded-full`) | Avatars, circular buttons             | No        |
-
-**Rule:** All rectangular radii pair with `corner-squircle`. Never use `corner-squircle` without an explicit radius. `rounded-full` does NOT use `corner-squircle`.
-
----
-
-## 6. Depth & Elevation
-
-| Level        | Treatment                                                      | Use                                 |
-| ------------ | -------------------------------------------------------------- | ----------------------------------- |
-| Flat (0)     | No shadow, surface color differentiation only                  | Most content, sections, cards       |
-| Glass (1)    | `backdrop-blur-md` + `inset-shadow-border-glow` + `shadow-lg`  | Floating navigation only            |
-| Elevated (2) | `shadow-customShadow` (`0 45px 70.8px -48px rgba(0,0,0,0.95)`) | Hero images, rare dramatic emphasis |
-
-**Shadow philosophy:**
-
-- Most elements have NO shadow. Elevation comes from surface color contrast.
-- Glass effect (blur + inner glow) is navigation-only — the signature depth element.
-- `shadow-customShadow` is deliberately dramatic — deep, directional, studio-lighting feel. 1-2 elements per page max.
-- `shadow-xs` on buttons is acceptable for subtle tactile feedback.
-
-**Decorative depth:**
-
-- `inset-shadow-border-glow`: inner border on dark surfaces — `inset 0 1px 0 0 rgba(255,255,255,0.08), inset 0 0 0 1px rgba(255,255,255,0.05)`. Soft edge catch-light.
-- Section color transitions: depth implied by warm-light <-> warm-dark alternation
-
----
-
-## 7. Do's and Don'ts
-
-### Do
-
-- Use oklch semantic tokens for all colors — never hardcode hex or rgb
-- Apply `corner-squircle` with explicit `rounded-[Npx]` on all rectangular curved surfaces
-- Use `font-normal` for body text, `font-medium` for headings and UI elements
-- Apply negative letter-spacing at display and heading sizes (`tracking-tighter`, `tracking-tight`)
-- Gate all animation behind `useReducedMotion()` — no exceptions
-- Use Tabler icons (`@tabler/icons-react`) for all new icon needs
-- Keep section padding generous — let content breathe
-- Use spring physics for interactive animations (Framer Motion)
-- Alternate warm-light and warm-dark sections for cinematic rhythm
-- Use `cn()` from `@/lib/utils` for conditional class merging
-
-### Don't
-
-- Don't use `font-bold` (700) or `font-light` (300) in new work
-- Don't introduce new icon libraries — Tabler primary, Heroicons legacy only
-- Don't add shadows to flat elements — elevation is rare and intentional
-- Don't use `corner-squircle` without an explicit radius value
-- Don't use cool grays (slate, zinc, gray) — all neutrals are warm
-- Don't hardcode colors in inline styles or CSS — use Tailwind classes or CSS custom properties
-- Don't add animation without a reduced-motion fallback
-- Don't use `rounded-full` with `corner-squircle`
-- Don't introduce textures or complex gradients — solid semantic colors only (aurora/shimmer are the exception)
-- Don't center-align body text — body copy is left-aligned; only headlines may center
-- Don't use CSS modules for new components (legacy ZoomParallax is the exception)
-
----
-
-## 8. Responsive Behavior
-
-### Breakpoints
-
-| Name    | Width  | Key Changes                                   |
-| ------- | ------ | --------------------------------------------- |
-| default | <640px | Single column, compact typography             |
-| sm      | 640px  | Minor layout adjustments                      |
-| md      | 768px  | Typography scale-up begins, 2-column grids    |
-| lg      | 1024px | Full desktop layout                           |
-| xl      | 1280px | Wider content areas                           |
-| 2xl     | 1536px | Maximum standard width                        |
-| 3xl     | 1600px | Custom — generous margins, full-bleed content |
-
-### Typography Scaling
-
-Aggressive responsive jumps (e.g., `text-4xl md:text-6xl`). The hierarchy table in Section 3 specifies mobile and desktop sizes for each role.
-
-### Touch Targets
-
-44px minimum for all interactive elements. Buttons use adequate padding. Navigation links are 48px+ height.
-
-### Collapsing Strategy
-
-- Project grids: multi-column -> single column stacked
-- Navigation: pill nav stays, content collapses into expandable menu
-- Section backgrounds: maintain full-width color blocks at all breakpoints — the section rhythm never breaks
-- Images: scale proportionally within squircle containers, never crop
-
----
-
-## 9. Agent Prompt Guide
-
-Quick reference for AI agents building components in this design system.
-
-### Color Quick Reference
+# DESIGN.md — the map of the portfolio's design system
+
+> Single source of truth for which tokens and components exist and what each one is for. It holds names, not values. Both human contributors and AI agents follow it.
+
+## 1. How to read this map
+
+- **A name here, a value in one home.** To see or change a value, open its home. Do not copy values into this file.
+- **Keep it true.** A token or shared component that is added, renamed or removed changes this file in the same commit.
+- **Rules live elsewhere.** How strict each kind of token is: `.claude/rules/tokens.md`. Why something was chosen: `docs/decisions/`.
+
+| Kind                                        | Home of the values                                                      |
+| ------------------------------------------- | ----------------------------------------------------------------------- |
+| Colour scales, shadows, sizes, animations   | `src/app/globals.css`, the `@theme inline` block                        |
+| Semantic colours, light                     | `src/app/globals.css`, the `:root` block                                |
+| Semantic colours, dark                      | `src/app/globals.css`, the `.dark` block                                |
+| Always-dark surfaces                        | `src/app/globals.css`, the `.surface-lock-dark` block                   |
+| Custom classes and keyframes                | `src/app/globals.css`, after the `@theme inline` block                  |
+| Motion durations, easings, stagger          | `src/app/lib/motion.ts`                                                 |
+| Radius scale                                | Section 5 of this file (the one table with values, see `docs/decisions/`) |
+| Per-project brand colours                   | `src/app/data/projects.ts`                                              |
+| Type scale, spacing scale, breakpoints      | Tailwind defaults, plus the few names in section 4 and 6                |
+
+A semantic colour has two names. The class uses the `--color-*` name from `@theme inline` (`bg-background` reads `--color-background`). That name reads a channel variable without the prefix (`--background`), which is set once per theme in `:root` and `.dark`.
+
+## 2. Visual theme
+
+**Identity.** Warm, organic and a little imperfect: cream paper, forest greens, earth tones. More a well-made notebook than a corporate brochure. Every neutral has a hint of yellow or brown.
+
+**Philosophy.** Reductive but not cold. Elements earn their place. The interface steps back so the content can breathe.
+
+- One sans-serif family, the platform's own. Normal weight for reading, medium for headings and UI.
+- Warm neutrals only, never cool greys.
+- Squircle corners on every rectangular curved surface.
+- Green means clickable. It is reserved for interactive elements.
+- A glass navigation pill floats above the content.
+- Generous space between sections, tight text within them.
+
+## 3. Colour
+
+### Semantic tokens
+
+Use these first. Each flips with the theme.
+
+| Token                                                        | Use                                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------------- |
+| `--color-background`                                         | Page background                                                     |
+| `--color-foreground`                                         | Primary text and titles                                             |
+| `--color-card`, `--color-card-foreground`                    | Card surface and its text                                           |
+| `--color-primary`                                            | The action green: filled buttons and other clickable fills          |
+| `--color-primary-foreground`                                 | Text on the action green (a warm off-white in dark mode)            |
+| `--color-secondary`, `--color-secondary-foreground`          | Secondary surface and its text                                      |
+| `--color-muted`, `--color-muted-foreground`                  | Muted surface; secondary text (use without an alpha modifier)       |
+| `--color-accent`, `--color-accent-foreground`                | Accent surface and its text. Never `text-accent` for text           |
+| `--color-border`                                             | Hairline borders, used sparingly                                    |
+| `--color-input`                                              | Border of form inputs                                               |
+| `--color-ring`                                               | Focus ring; follows the action green                                |
+| `--color-surface-dark`                                       | Base of the immersive sections and the navigation                   |
+| `--color-surface-dark-card`                                  | Card on that surface                                                |
+| `--color-surface-dark-elevated`                              | Raised element on that surface                                      |
+| `--color-surface-dark-foreground`                            | Text and titles on that surface                                     |
+| `--color-surface-dark-muted`                                 | Secondary text on that surface                                      |
+| `--color-surface-footer`                                     | Footer background (not used in `src` today)                         |
+
+The `surface-dark` family follows the theme by default. Inside `.surface-lock-dark` it stays dark in both themes; that block overrides `--surface-dark`, `--surface-dark-card`, `--surface-dark-elevated`, `--surface-dark-foreground`, `--surface-dark-muted`, `--surface-footer` and `--border`.
+
+### Primary scale (green)
+
+Scale steps do not flip with the theme. Use a step only where a semantic token does not fit, mostly for link text.
+
+| Token                 | Use today                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| `--color-primary-50`  | Not used                                                      |
+| `--color-primary-100` | Not used                                                      |
+| `--color-primary-200` | Not used                                                      |
+| `--color-primary-300` | Link hover on an always-dark surface; link underline          |
+| `--color-primary-400` | Link hover in dark mode                                       |
+| `--color-primary-500` | Link text in dark mode; focus ring of the select primitive    |
+| `--color-primary-600` | Hover fill of a primary button                                |
+| `--color-primary-700` | Not used                                                      |
+| `--color-primary-800` | Link text on light surfaces                                   |
+| `--color-primary-900` | Link hover on light surfaces                                  |
+| `--color-primary-950` | Not used                                                      |
+
+The action green is `--color-primary`. It has its own value per theme and is not one of the scale steps.
+
+### Neutral scale (warm earth)
+
+| Token                 | Use today                                                   |
+| --------------------- | ----------------------------------------------------------- |
+| `--color-neutral-25`  | Fill of `IsometricStack` in light mode                      |
+| `--color-neutral-50`  | Not used                                                    |
+| `--color-neutral-100` | Light backdrop of `ProjectImage`                            |
+| `--color-neutral-200` | Text selection background; footer button text               |
+| `--color-neutral-300` | Stroke in `IsometricStack`, light mode                      |
+| `--color-neutral-400` | Not used                                                    |
+| `--color-neutral-500` | Stroke in `IsometricStack`                                  |
+| `--color-neutral-600` | Footer button fill                                          |
+| `--color-neutral-700` | Stroke in `IsometricStack`, dark mode                       |
+| `--color-neutral-800` | Not used                                                    |
+| `--color-neutral-900` | Dark backdrop of `ProjectImage`; fill of `IsometricStack` in dark mode |
+| `--color-neutral-950` | Not used                                                    |
+| `--color-neutral-975` | Not used                                                    |
+
+### Chart palette
+
+`--color-chart-1`, `--color-chart-2`, `--color-chart-3`, `--color-chart-4`, `--color-chart-5`: green, clay, blue, ochre, plum. Five categorical slots for charts, in a fixed order that was checked for colour-vision deficiency in both themes. No chart uses them yet. How to build charts lives in the `portfolio-charts` skill (`.claude/skills/portfolio-charts/`).
+
+- Assign slots in order and never cycle. A sixth series folds into "Other" or becomes small multiples.
+- Scatter plots and small multiples take at most three series.
+- Magnitude uses the primary scale as a one-hue ramp, not the slots.
+- Chart text stays in `foreground` or `muted-foreground`, never in a slot colour.
+- After changing a slot, run `node .claude/skills/portfolio-charts/scripts/check-chart-palette.mjs`.
+
+### Colour rules
+
+- **Token classes only.** No hex, rgb or oklch literal in a component. The exceptions are listed in `.claude/rules/tokens.md`.
+- **All neutrals are warm.** No Tailwind grey palette (`slate`, `zinc`, `gray`, `stone`).
+- **Green means clickable.** Buttons, links, focus rings and their hover, active and current states. Nothing that cannot be clicked is green.
+  - **Titles** use `text-foreground`, or `text-surface-dark-foreground` on a `bg-surface-dark` page. A project title may wear its brand colour instead.
+  - **Link text** is `text-primary-800` on light surfaces and `text-primary-500` in dark mode. Hover is `primary-900` in light, `primary-400` in dark, `primary-300` on an always-dark surface.
+  - **Diagram tones.** `you` is a solid `foreground` fill with `background` text, so it inverts with the theme. `agent` is a quiet neutral card.
+- **Secondary text is `text-muted-foreground` with no alpha.** An opacity modifier drops it below 4.5:1. Decorative separators may use alpha.
+- **Text selection** uses `--color-neutral-200` with inherited text colour, set globally by `::selection` in `globals.css`.
+- **Per-project brand colours** live in `src/app/data/projects.ts` (`titleColor` for dark, `titleColorLight` for light) and are applied by `ProjectHeader`. Each must reach 3:1 on its theme's surface.
+- **Chart colours are data, not UI.** They never style buttons, links or text.
+
+### Quick reference
 
 | Need            | Class                                              |
 | --------------- | -------------------------------------------------- |
-| Primary action  | `bg-primary` / `text-primary`                      |
+| Primary action  | `bg-primary text-primary-foreground`               |
 | Page background | `bg-background`                                    |
 | Dark surface    | `bg-surface-dark`                                  |
-| Text on light   | `text-foreground`                                  |
-| Text on dark    | `text-surface-dark-foreground`                     |
-| Muted text      | `text-muted-foreground`                            |
-| Title           | `text-foreground` / `text-surface-dark-foreground` |
+| Text            | `text-foreground` / `text-surface-dark-foreground` |
+| Secondary text  | `text-muted-foreground` / `text-surface-dark-muted` |
 | Link text       | `text-primary-800 dark:text-primary-500`           |
-| Borders         | `border-border`                                    |
-| Chart series    | `fill-chart-1` … `fill-chart-5`                    |
+| Border          | `border-border`                                    |
 | Focus ring      | `ring-ring`                                        |
-| Text selection  | `neutral-200` background                           |
+| Chart series    | `fill-chart-1` to `fill-chart-5`                   |
 
-### Example Component Recipes
+## 4. Type
 
-**Section heading:**
+### Font
 
-```
-text-2xl md:text-4xl font-medium tracking-tight text-foreground
-```
+`--font-sans` is the only family. It resolves to the platform's default sans-serif: no web font is loaded. There is no display and text split.
 
-On dark surfaces: use `text-surface-dark-foreground`.
+`--font-size-8\.5xl` and `--font-size-9\.5xl` are defined but produce no class (see section 10).
 
-**Project card:**
+### Hierarchy
 
-```
-bg-card rounded-[28px] md:rounded-[50px] corner-squircle
-```
+Sizes, weights, tracking and leading are Tailwind's built-in classes.
 
-No shadow. Image inside: `rounded-[20px] corner-squircle`. Title at Card Title tier.
+| Role            | Mobile      | Desktop                 | Weight        | Tracking           | Leading           | Use                             |
+| --------------- | ----------- | ----------------------- | ------------- | ------------------ | ----------------- | ------------------------------- |
+| Display hero    | `text-6xl`  | `text-8xl`              | `font-medium` | `tracking-tighter` | `leading-snug`    | Main name, hero moments         |
+| Page title      | `text-4xl`  | `text-6xl`              | `font-medium` | `tracking-tighter` | `leading-tight`   | Page headings, footer call      |
+| Section heading | `text-2xl`  | `text-4xl`              | `font-medium` | `tracking-tight`   | `leading-tight`   | Section intros                  |
+| Card title      | `text-xl`   | `text-2xl` – `text-3xl` | `font-medium` | `tracking-tight`   | `leading-snug`    | Project cards, list items       |
+| Body            | `text-base` | `text-lg`               | `font-normal` | `tracking-normal`  | `leading-relaxed` | Descriptions, paragraphs        |
+| Small / meta    | `text-xs`   | `text-sm`               | `font-normal` | `tracking-normal`  | `leading-normal`  | Timestamps, metadata            |
+| Label           | `text-xs`   | `text-xs`               | `font-normal` | `tracking-wide`    | `leading-normal`  | Section labels in lists         |
 
-**CTA button:**
+The `h1` is there for search engines on every page. Its size may vary by page; detail pages may use a smaller one.
 
-```
-bg-primary text-primary-foreground rounded-[8px] corner-squircle px-4 py-2 font-medium tracking-tight
-hover:bg-primary-600 transition-colors duration-200
-```
+### Type rules
 
-**Dark section:**
+- **Weight.** `font-normal` for reading text. `font-medium` for headings, navigation, buttons and labels. `font-semibold` sparingly, for emphasis inside content. No `font-light` or `font-bold` in new work.
+- **Tracking.** Negative on headlines only: `tracking-tighter` from `text-4xl` up, `tracking-tight` from `text-xl` to `text-3xl`. Body keeps `tracking-normal`.
+- **Leading.** Headlines compress, body opens: "compression within, expansion between".
+- **Alignment.** Body copy is left-aligned. Only headlines may centre.
 
-```
-bg-surface-dark rounded-t-[40px] corner-squircle
-```
+## 5. Radius
 
-All text: `text-surface-dark-foreground` or `text-surface-dark-muted`.
+This table is the declared home of the radius values. They are written as bracket classes and always paired with `corner-squircle`.
 
-### Iteration Checklist
+| Name     | Class             | Use                                   |
+| -------- | ----------------- | ------------------------------------- |
+| Hairline | `rounded-[2px]`   | Image accent borders                  |
+| Small    | `rounded-[8px]`   | Toggles, small cards, dropdown items  |
+| Base     | `rounded-[12px]`  | Dropdowns, list rows, small panels    |
+| Medium   | `rounded-[20px]`  | Media containers, progressive images  |
+| Large    | `rounded-[28px]`  | Cards, compact or mobile              |
+| XL       | `rounded-[40px]`  | Video previews, footer, section tops  |
+| 2XL      | `rounded-[50px]`  | Cards, desktop or expanded            |
+| Pill     | `rounded-[140px]` | Navigation, pill shapes               |
+| Circle   | `rounded-full`    | Avatars, circular buttons             |
 
-1. All colors use semantic tokens — no hardcoded values
-2. Typography follows the hierarchy table — correct size, weight, tracking for each role
-3. Border radius from the scale — paired with `corner-squircle`
-4. Shadows are flat unless intentionally elevated (Level 0 default)
-5. Animation gated by `useReducedMotion()` with appropriate duration tier
-6. Warm neutrals only — no cool grays
+- Every rectangular radius pairs with `corner-squircle`. Never `corner-squircle` without an explicit radius.
+- `rounded-full` does not take `corner-squircle`.
+- Side-specific forms (`rounded-t-[40px]`) use the same scale.
+- `--radius-4xl` equals Large and `--radius` is a leftover; neither is used (section 10).
+
+## 6. Size and layout
+
+| Token                    | Class          | Use                                          |
+| ------------------------ | -------------- | -------------------------------------------- |
+| `--max-width-2\.5xl`     | `max-w-2.5xl`  | Reading column on `/work` and detail pages   |
+| `--container-8xl`        | `max-w-8xl`    | Widest container, for full-bleed layouts     |
+| `--breakpoint-3xl`       | `3xl:`         | Extra-wide screens (not used in `src` today) |
+
+- **Spacing** is Tailwind's scale. Section gap is usually `mb-16`. Horizontal padding is `px-4` on mobile and `px-6` on desktop. Card padding is `p-6`. Grid gaps run from `gap-x-6` to `gap-x-10`.
+- **Containers.** `max-w-7xl` for most content, `max-w-8xl` for full-bleed.
+- **Breakpoints** are Tailwind's `sm`, `md`, `lg`, `xl`, `2xl`, plus `3xl`. Type scales up from `md`; the full desktop layout starts at `lg`.
+- **Section rhythm.** Warm-light sections (`bg-background`, `bg-secondary`) alternate with immersive ones (`bg-surface-dark`). A rounded top edge (`rounded-t-[40px] corner-squircle`) marks the change. Sections keep full-width colour blocks at every breakpoint.
+- **Touch targets** are at least 44px. Navigation links are taller.
+- **Collapsing.** Project grids go to one column. The navigation pill stays and its content folds into a menu. Images scale inside their squircle container and are never cropped.
+
+## 7. Depth
+
+Most elements have no shadow. Elevation comes from surface colour.
+
+| Token or class               | Use                                                                    |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| `--inset-shadow-border-glow` | Inner catch-light on dark surfaces (`inset-shadow-border-glow`)        |
+| `--shadow-customShadow`      | Deep, directional shadow for rare emphasis (not used in `src` today)   |
+| `.shadow-soft-edge`          | Layered soft edge in place of a hard border                            |
+| `.shadow-soft-edge-hover`    | Its hover step (not used in `src` today)                               |
+| `.image-depth-outline`       | Thin inset outline that gives an image an edge on a same-tone surface  |
+
+- **Flat** is the default.
+- **Glass** is for the floating navigation only: `backdrop-blur-md` with `inset-shadow-border-glow` and `shadow-lg`.
+- No drop shadow on images; the container gives the shape.
+
+## 8. Motion
+
+Durations and easings for Framer Motion come from `src/app/lib/motion.ts`.
+
+| Name                 | Use                                       |
+| -------------------- | ----------------------------------------- |
+| `DURATION.FAST`      | Button press, hover feedback              |
+| `DURATION.MEDIUM`    | Dropdowns, component transitions          |
+| `DURATION.SLOW`      | Page transitions, large movements         |
+| `EASING.ENTER`       | Entrances                                 |
+| `EASING.EXIT`        | Exits                                     |
+| `EASING.STANDARD`    | Continuous transitions                    |
+| `STAGGER.DELAY`      | Delay between list items                  |
+| `BUTTON_PRESS_SCALE` | Scale of a pressed button                 |
+
+| Token or class            | Use                                                              |
+| ------------------------- | ---------------------------------------------------------------- |
+| `.video-shimmer`          | Loading placeholder for video containers                         |
+| `html.theme-transition`   | Short colour cross-fade while the theme changes (`ThemeContext`) |
+| `--animate-shimmer`       | Shimmer as a utility (not used in `src` today)                   |
+| `--animate-aurora`        | Slow ambient background (not used in `src` today)                |
+
+- **Reduced motion always.** Gate every animation behind `useReducedMotion()` from `src/app/hooks/useReducedMotion.ts`. `globals.css` also has a `prefers-reduced-motion` block.
+- Springs are preferred for interactive elements.
+- Exits are faster than entrances.
+- Framer Motion for components. CSS keyframes for ambient effects only.
+
+## 9. Components
+
+Look here before building something new. "Not imported" means no page uses the file today.
+
+### Primitives — `src/components/ui/` (shadcn/ui)
+
+| Component                    | File             | Use                                                        |
+| ---------------------------- | ---------------- | ---------------------------------------------------------- |
+| `Badge`                      | `badge.tsx`      | Small status label. Not imported                           |
+| `Breadcrumb`                 | `breadcrumb.tsx` | Breadcrumb parts. Reached only through `ProjectBreadcrumb` |
+| `Button`                     | `button.tsx`     | Button with variants. Not imported                         |
+| `Card`                       | `card.tsx`       | Card with header and footer. Not imported                  |
+| `Select`                     | `select.tsx`     | Radix select. Not imported                                 |
+| `Separator`                  | `separator.tsx`  | Divider line. Not imported                                 |
+| `Tabs`                       | `tabs.tsx`       | Tabs. Not imported                                         |
+
+No page uses the `Button` primitive. Buttons on screen are styled where they are used, with `bg-primary text-primary-foreground`.
+
+### Shared components — `src/app/components/`
+
+| Component                                      | File                                        | Use                                                            |
+| ---------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------- |
+| `DiagramFrame`, `DiagramChip`, `DiagramNode`, `DiagramConnector`, `DiagramGroup`, `DiagramFanOut` | `Diagram/index.tsx` | Flow diagrams in experiment pages, with `you` and `agent` tones |
+| `ImageFader`                                   | `ImageFader.js`                             | Cross-fading image set inside project cards                    |
+| `ListRow`                                      | `ListRow.tsx`                               | Link row with a title and a description                        |
+| `MagneticWrapper`                              | `MagneticWrapper.js`                        | Makes its child follow the pointer a little                    |
+| `MobilePhotoCollage`                           | `MobilePhotoCollage.js`                     | Photo stack on the mobile home page                            |
+| `FloatingNav`                                  | `Navbar/FloatingNav.tsx`                    | The glass navigation pill; always dark                         |
+| `OceanTransition`                              | `OceanTransition/OceanTransition.tsx`       | three.js ocean section on the home page                        |
+| `OceanTransitionLoader`                        | `OceanTransition/OceanTransitionLoader.tsx` | Lazy loader; import this one                                   |
+| `PhotoCollage`                                 | `PhotoCollage/PhotoCollage.tsx`             | Hand-placed photo collage on desktop                           |
+| `ProgressiveMedia`                             | `ProgressiveMedia.tsx`                      | Image or video that loads blur-up                              |
+| `ProjectBreadcrumb`                            | `ProjectBreadcrumb.tsx`                     | Breadcrumb on the shadcn primitive. Not imported               |
+| `ProjectHeader`                                | `ProjectHeader.tsx`                         | Title block of a project page, with the brand title colour     |
+| `MiddleSection`, `WideSection`, `SectionHeading`, `ProjectImage` | `ProjectLayout.tsx`       | Layout parts for detail-page content                           |
+| `ProjectsPageContent`                          | `ProjectsPageContent.tsx`                   | Old projects page body. Not imported                           |
+| `QueryProvider`                                | `QueryProvider.tsx`                         | React Query provider in the root layout                        |
+| `RepoHeaderLink`, `RepoCallout`                | `RepoLink.tsx`                              | Link to a GitHub repository: next to a title, or as a callout  |
+| `IsometricStack`                               | `SVGgraphics/IsometricStack.tsx`            | Isometric card stack with a spring hover                       |
+| `SimpleList`                                   | `SimpleList.tsx`                            | The list on `/work`                                            |
+| `ThemeToggle`                                  | `ThemeToggle.tsx`                           | Light and dark switch                                          |
+| `VideoLoadingAnimation`                        | `VideoLoadingAnimation.tsx`                 | Video loading placeholder. Not imported                        |
+| `WebGLCanvas`                                  | `WebGLCanvas/WebGLCanvas.tsx`               | Topographic lines in the hero                                  |
+| `WebGLCanvasLoader`                            | `WebGLCanvas/WebGLCanvasLoader.tsx`         | Lazy loader; import this one                                   |
+| `WorkBreadcrumb`                               | `WorkBreadcrumb.tsx`                        | Back link on detail pages                                      |
+| `WorkNavigation`                               | `WorkNavigation.tsx`                        | Previous and next links between detail pages                   |
+| `ZoomParallax`                                 | `ZoomParallax/ZoomParallax.js`              | Scroll-driven zoom; legacy, with the only CSS module           |
+| `ProjectCard`                                  | `projectHoverEffect/ProjectCard.tsx`        | Mobile project card. Not imported                              |
+| `ProjectCardDesktop`                           | `projectHoverEffect/ProjectCardDesktop.tsx` | Desktop project card                                           |
+| `ProjectsGrid`                                 | `projectHoverEffect/ProjectsGrid.tsx`       | Home project grid with a hover preview                         |
+
+Support files, not components to reuse: `OceanTransition/createOceanSceneV2.ts`, `OceanTransition/oceanShaders.ts`, `WebGLCanvas/createScene.ts`, `WebGLCanvas/shaders.ts`, `ZoomParallax/styles.module.css`.
+
+### Experiment prose — `src/components/experiment/`
+
+| Component                     | File        | Use                                            |
+| ----------------------------- | ----------- | ---------------------------------------------- |
+| `Lead`, `P`, `SectionHeading`, `SubHeading`, `Block`, `ItemList`, `ExternalLink` | `Prose.tsx` | Text parts for the short-form experiment pages |
+
+### Home sections — `src/app/sections/`
+
+| Component          | File                   | Use                               |
+| ------------------ | ---------------------- | --------------------------------- |
+| `AtWorkSection`    | `AtWorkSection.tsx`    | "At work" introduction            |
+| `ElsewhereSection` | `ElsewhereSection.tsx` | "Elsewhere" introduction          |
+| `Footer`           | `Footer.js`            | Footer with links and back-to-top |
+| `HeroSection`      | `HeroSection.tsx`      | Hero with WebGL lines and a photo |
+| `RecentProjects`   | `RecentProjects.tsx`   | Wraps `ProjectsGrid`              |
+
+### Component rules
+
+- **Images** sit in a squircle container with a radius from the scale. They load through `ProgressiveMedia`. Avatars are `rounded-full`.
+- **Cards** use a semantic surface (`bg-card`, `bg-surface-dark-card`), stay flat, and use `border-border` sparingly.
+- **Navigation.** The pill carries `surface-lock-dark`. Its background alpha stays high enough that the light label keeps 4.5:1 over the cream page. The menu marks the current page with `aria-current` and medium weight.
+- **Icons.** `@tabler/icons-react` for new work. `@heroicons/react` is legacy; do not add more. Icons take `currentColor`. Sizes: 16px with small text, 20px with body, 24px with headings.
+- **Classes** are merged with `cn()` from `@/lib/utils`.
+- **No CSS modules** in new components.
+- **No textures or complex gradients.** Solid semantic colours; the shimmer and aurora effects are the exceptions.
+
+## 10. Defined but not used today
+
+These names exist in `globals.css` and nothing in `src` uses them. They stay. Check `.claude/rules/tokens.md` before removing one.
+
+- Colour steps: `--color-neutral-50`, `--color-neutral-400`, `--color-neutral-800`, `--color-neutral-950`, `--color-neutral-975`, `--color-primary-50`, `--color-primary-100`, `--color-primary-200`, `--color-primary-700`, `--color-primary-950`.
+- `--color-surface-footer`.
+- `--color-chart-1` to `--color-chart-5`: reserved for charts.
+- `--font-size-8\.5xl`, `--font-size-9\.5xl`: Tailwind 4 reads another prefix for font sizes, so `text-8.5xl` and `text-9.5xl` do not exist as classes.
+- `--shadow-customShadow`, `.shadow-soft-edge-hover`.
+- `--radius-4xl`, `--radius`.
+- `--breakpoint-3xl`.
+- `--animate-shimmer`, `--animate-aurora`.
+- Components marked "Not imported" in section 9.
