@@ -36,9 +36,22 @@ const patterns = [
   },
 ];
 
-const designRules = patterns.flatMap(({ re, message }) => [
-  { selector: `Literal[value=/${re}/]`, message },
-  { selector: `TemplateElement[value.raw=/${re}/]`, message },
+const toSelectors = list =>
+  list.flatMap(({ re, message }) => [
+    { selector: `Literal[value=/${re}/]`, message },
+    { selector: `TemplateElement[value.raw=/${re}/]`, message },
+  ]);
+
+// Kept apart so its baseline files stay strict on the rules above (eslint.config.mjs).
+const namedRadiusRules = toSelectors([
+  {
+    name: 'named Tailwind radius',
+    // rounded-md, rounded-t-xl; rounded-full and rounded-none are fine.
+    re: String.raw`\brounded(-[a-z]{1,2})?-(xs|sm|md|lg|xl|2xl|3xl|4xl)\b`,
+    message:
+      'Named Tailwind radius. Use one of rounded-[2px|8px|12px|20px|28px|40px|50px|140px] with corner-squircle (DESIGN.md section 5).',
+  },
 ]);
 
-module.exports = designRules;
+module.exports = toSelectors(patterns);
+module.exports.namedRadiusRules = namedRadiusRules;

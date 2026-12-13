@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import js from '@eslint/js';
 import { FlatCompat } from '@eslint/eslintrc';
+import { builtinRules } from 'eslint/use-at-your-own-risk';
 import designRules from './eslint/design-rules.js';
 import designBaseline from './eslint/design-baseline.js';
 
@@ -62,6 +63,23 @@ const config = [
   {
     files: designBaseline,
     rules: { 'no-restricted-syntax': ['warn', ...designRules] },
+  },
+  // Named radii run as a second copy of no-restricted-syntax, so their baseline
+  // can warn without turning the colour rules into warnings in the same files.
+  {
+    files: ['src/**/*.{js,jsx,ts,tsx}'],
+    plugins: {
+      design: {
+        rules: { 'named-radius': builtinRules.get('no-restricted-syntax') },
+      },
+    },
+    rules: {
+      'design/named-radius': ['error', ...designRules.namedRadiusRules],
+    },
+  },
+  {
+    files: designBaseline.namedRadiusBaseline,
+    rules: { 'design/named-radius': ['warn', ...designRules.namedRadiusRules] },
   },
   {
     files: [
