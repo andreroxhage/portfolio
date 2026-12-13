@@ -7,9 +7,11 @@ command -v jq >/dev/null 2>&1 || exit 0
 INPUT_JSON="$(cat)"
 FILE_PATH="$(printf '%s' "$INPUT_JSON" | jq -r '.tool_input.file_path // empty' 2>/dev/null)"
 SESSION_ID="$(printf '%s' "$INPUT_JSON" | jq -r '.session_id // "none"' 2>/dev/null)"
-ROOT="${CLAUDE_PROJECT_DIR:-$(printf '%s' "$INPUT_JSON" | jq -r '.cwd // empty' 2>/dev/null)}"
 
 [[ -z "$FILE_PATH" ]] && exit 0
+# In a worktree session of the desktop app CLAUDE_PROJECT_DIR is the main checkout,
+# so the root comes from the edited file's own checkout.
+ROOT="$(git -C "$(dirname "$FILE_PATH")" rev-parse --show-toplevel 2>/dev/null)" || ROOT="${CLAUDE_PROJECT_DIR:-}"
 REL="${FILE_PATH#"$ROOT"/}"
 
 case "$REL" in
