@@ -1,32 +1,36 @@
-# Portfolio Website
+# andreroxhage.com
 
-Welcome to my portfolio website! This website showcases my projects, skills, and experiences.
+My portfolio: projects, experiments and writing on design engineering, UX and creativity psychology.
 
-## Content
+Live at [andreroxhage.com](https://andreroxhage.com).
 
-### Home Page
-- **Introduction**: A brief introduction about myself.
-- **Featured Projects**: A showcase of some of my best projects with links to their detailed pages.
-- **Resume**: A list of my experiences, technical skills and interests.
-- **Hobbies**: Photography!
+## Stack
 
-### Projects Page
-- **Project List**: A comprehensive list of all my projects with brief descriptions.
-- **Project Details**: Each project has a dedicated page with detailed information.
+- Next.js 15 (App Router) and TypeScript
+- Tailwind CSS 4 and shadcn/ui
+- Framer Motion and three.js
+- Neon Postgres and Cloudflare R2 for project videos
+- Hosted on Vercel
 
-## Technologies Used
+## Run it locally
 
-### Frontend
-- **React**: A JavaScript library for building user interfaces.
-- **Next.js**: A React framework for server-side rendering and static site generation.
-- **TypeScript**: A typed superset of JavaScript that compiles to plain JavaScript.
-- **Tailwind CSS**: A utility-first CSS framework for rapid UI development.
-- **Framer Motion**: A library for animations and gestures in React.
+```bash
+npm install
+npm run dev
+```
 
-### Backend
-- **Node.js**: A JavaScript runtime built on Chrome's V8 JavaScript engine.
+The site runs at http://localhost:3000. Project videos and `npm run build` need `DATABASE_URL` and the `CLOUDFLARE_R2_*` variables in `.env.local`. Without them the dev server still runs, but videos don't load.
 
-### Tools and Services
-- **Git**: Version control system for tracking changes in source code.
-- **GitHub**: Hosting service for version control using Git.
-- **Vercel**: A platform for frontend developers, providing hosting for static sites and serverless functions.
+## Checks
+
+```bash
+npm run build
+npm run lint
+npx tsc --noEmit
+```
+
+## Where things live
+
+- `src/app/data/` holds the content registries (projects, experiments, writing, home copy).
+- `src/app/work/` holds the project, experiment and writing pages.
+- `DESIGN.md` is the design system reference.
