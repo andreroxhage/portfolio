@@ -124,3 +124,7 @@ No `--project` was given, so Todoist was not read. Proposed new tasks:
 ## 6 · Open questions for the owner
 
 - Ludwig's credit on the page: the plan assumes "Made with Ludwig Cederberg" in the lead and the end callout, matching `README.md:51`. Ask Ludwig before launch if a link to a profile is wanted.
+
+## Changed during execution
+
+- 2026-12-13 · 03 done by the conductor: plans 04–06 re-synced to the design system from PR #29 (`677cdbb`): new line citations, 1440/390 checks, shared-UI rules for the header (map, `/designsystem`, `docs/decisions/`), gradient backgrounds allowed on the content page under "free ground", Fable replaced by Opus 5.5 high. Owner: "Approve 03".
