@@ -66,3 +66,15 @@ Then open the page on `npm run dev` with Playwright at 1280 and 375 wide, light 
 ## Then stop
 
 Show the four screenshots and the full prose as plain text. After my yes: merge the worktree branch into `feat/transcript-page` and push that branch (`projects-conventions.md:17`); give me the Vercel preview URL. Commit message in the repo's style (`content: …`). No push to `main`.
+
+## Changed during execution
+
+2026-12-13, unit 01 session.
+
+- Owner on the outline and title: "Go as drafted". Title `Transcript`, subtitle "An offline transcription app I designed for meetings I can't upload."
+- Owner on what to leave off: "dont mention competitors at all. instead frame it as I ahd the need for an offline compliant transcription service. And built anonymisation feature and other stuff based on my data driven design research work etc. also that all context is good for iterating and building the right products in the age of ai". So MacWhisper and the €65 price are off the page. The lead frames it as my own need for offline transcription. A new section, "Built from my research work", ties stars/quotes, Anonymize and summaries to `PRODUCT.md`'s four kinds of recordings. "What I learned" is about written context with AI. "Compliant" is phrased as "none of that audio should go to a cloud service", with no legal claim.
+- Agent sessions stay on the page (the owner's AI framing keeps them).
+- The media slots moved from the design message: A stays after the lead. B (record) and D (summary) sit under "Built from my research work". C (naming) and E (Anonymize) sit under "Measuring instead of guessing". F (Try a Sample) sits under "Cutting to ship". "Working from written plans" has no slot. All are 16/10 placeholders.
+- No sprint count on the page: the numbers go up to S56, but some sprints were dropped or are still todo.
+- `npm run build` in a worktree needs the env vars. With no `.env` present, the build ran with dummy placeholder values for `DATABASE_URL` and `CLOUDFLARE_R2_*`. The failure is in `/api/videos` and has nothing to do with this unit.
+- `id: 'i9'`, `order: 0`, `showInPreview: false` (06 turns it on).

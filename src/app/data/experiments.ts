@@ -2,6 +2,22 @@ import type { ExperimentMeta } from '@/app/types';
 
 export const experimentRegistry: ExperimentMeta[] = [
   {
+    id: 'i9',
+    experimentSlug: 'transcript',
+    title: 'Transcript',
+    subtitle:
+      "An offline transcription app I designed for meetings I can't upload.",
+    previewSubtitle:
+      'Client meetings and research interviews should never leave my Mac. So I designed my own transcription app around how I do research, and shipped it one written plan at a time',
+    date: '2026',
+    tags: ['Interaction Design', 'System Design'],
+    repoUrl: 'https://github.com/andreroxhage/transcript',
+    order: 0,
+    type: 'experiment',
+    // Item 06 turns this on at launch
+    showInPreview: false,
+  },
+  {
     id: 'i2',
     experimentSlug: 'malmo-museum-3d-map',
     title: 'Malmö museum 3D map',
