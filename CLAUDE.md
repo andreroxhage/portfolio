@@ -85,7 +85,10 @@ Before you say a UI change is done:
 
 1. `npm run lint && npx tsc --noEmit`
 2. `npm run build` when a route, metadata or a lazy-loaded component changed.
-3. Look at each page the change touches in light and dark, at 1440 and 390 wide. For a shared component or a token also look at `/`, `/work`, one project page and one experiment page.
+3. Look at it in light and dark, at 1440 and 390 wide. How much to look at depends on the change:
+   - One page: that page.
+   - A shared component or a `ui/` primitive: each page that imports it (`grep -rl` for its name in `src`), and `/designsystem`.
+   - A token, `globals.css` or a layout file: `/`, `/work`, one project page and one experiment page.
 4. Check it with reduced motion on.
 5. A token, a `ui/` primitive or a shared component was added, renamed or removed: `DESIGN.md` says so.
 6. A choice a later session could undo by accident: a new file in `docs/decisions/`.
