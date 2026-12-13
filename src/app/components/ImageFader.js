@@ -3,19 +3,25 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
+import { useReducedMotion } from '@/app/hooks/useReducedMotion';
+import { DURATION, EASING } from '@/app/lib/motion';
 
-const ImageFader = ({ images, intervalTime = 5000 }) => {
+const ImageFader = ({ images, intervalTime = 5000, alt = '' }) => {
+  const reducedMotion = useReducedMotion();
   const [currentImage, setCurrentImage] = useState(0);
   const [prevImage, setPrevImage] = useState(null);
 
   useEffect(() => {
+    if (reducedMotion || images.length < 2) {
+      return;
+    }
     const interval = setInterval(() => {
       setPrevImage(currentImage);
       setCurrentImage(prev => (prev + 1) % images.length);
     }, intervalTime);
 
     return () => clearInterval(interval);
-  }, [images.length, intervalTime, currentImage]);
+  }, [images.length, intervalTime, currentImage, reducedMotion]);
 
   // Preload next image to avoid flicker during crossfade
   const nextIndex = useMemo(
@@ -38,9 +44,7 @@ const ImageFader = ({ images, intervalTime = 5000 }) => {
       {/* Base image establishes natural size like the original */}
       <Image
         src={currentImageSrc}
-        alt={
-          'A mockup of a computer displaying the interface of Join a customer data platform'
-        }
+        alt={alt}
         width={1200}
         height={800}
         priority
@@ -57,7 +61,7 @@ const ImageFader = ({ images, intervalTime = 5000 }) => {
             initial={{ opacity: 1 }}
             animate={{ opacity: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.4, 0, 1, 1] }}
+            transition={{ duration: DURATION.MEDIUM, ease: EASING.ENTER }}
           >
             <Image
               src={images[prevImage]}

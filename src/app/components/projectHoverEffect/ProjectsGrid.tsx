@@ -157,6 +157,7 @@ const RightPreviewPanel = ({
                   <ImageFader
                     images={item!.imageFader!.map(src => src)}
                     intervalTime={item!.intervalTime || 5000}
+                    alt={`${item!.title} interface`}
                   />
                 </motion.div>
               ) : (
