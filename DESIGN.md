@@ -94,7 +94,7 @@ The action green is `--color-primary`. It has its own value per theme and is not
 | `--color-neutral-100` | Light backdrop of `ProjectImage`                            |
 | `--color-neutral-200` | Text selection background; footer button text               |
 | `--color-neutral-300` | Stroke in `IsometricStack`, light mode                      |
-| `--color-neutral-400` | Not used                                                    |
+| `--color-neutral-400` | Footer column headings                                      |
 | `--color-neutral-500` | Stroke in `IsometricStack`                                  |
 | `--color-neutral-600` | Footer button fill                                          |
 | `--color-neutral-700` | Stroke in `IsometricStack`, dark mode; text selection background in dark mode |
@@ -337,7 +337,7 @@ Support files, not components to reuse: `OceanTransition/createOceanSceneV2.ts`,
 
 These names exist in `globals.css` and nothing in `src` uses them, apart from the dev-only `/designsystem` (`src/app/designsystem/`), which shows them. They stay. Check `.claude/rules/tokens.md` before removing one.
 
-- Colour steps: `--color-neutral-50`, `--color-neutral-400`, `--color-neutral-800`, `--color-neutral-950`, `--color-neutral-975`, `--color-primary-50`, `--color-primary-100`, `--color-primary-200`, `--color-primary-700`, `--color-primary-950`.
+- Colour steps: `--color-neutral-50`, `--color-neutral-800`, `--color-neutral-950`, `--color-neutral-975`, `--color-primary-50`, `--color-primary-100`, `--color-primary-200`, `--color-primary-700`, `--color-primary-950`.
 - `--color-surface-footer`.
 - `--color-chart-1` to `--color-chart-5`: reserved for charts.
 - `--font-size-8\.5xl`, `--font-size-9\.5xl`: Tailwind 4 reads another prefix for font sizes, so `text-8.5xl` and `text-9.5xl` do not exist as classes.
