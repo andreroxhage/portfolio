@@ -120,17 +120,12 @@
     0px 2px 4px -1px rgba(0, 0, 0, 0.08),
     0px 4px 8px 0px rgba(0, 0, 0, 0.06);
 }
+/* Dark mode drops depth shadows: one white ring */
 :is(.dark) .shadow-soft-edge {
-  box-shadow:
-    0px 0px 0px 1px rgba(255, 255, 255, 0.06),
-    0px 1px 2px -1px rgba(255, 255, 255, 0.04),
-    0px 2px 4px 0px rgba(255, 255, 255, 0.02);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08);
 }
 :is(.dark) .shadow-soft-edge-hover {
-  box-shadow:
-    0px 0px 0px 1px rgba(255, 255, 255, 0.08),
-    0px 2px 4px -1px rgba(255, 255, 255, 0.06),
-    0px 4px 8px 0px rgba(255, 255, 255, 0.04);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.13);
 }
 
 /* Video shimmer — subtle loading placeholder for video containers */
@@ -183,8 +178,8 @@
   --accent: 0.855 0.085 144;
   --accent-foreground: 0.45 0.07 148;
   --border: 0.34 0.01 90 / 0.12;
-  --input: 0.91 0.025 80;
-  --ring: 0.72 0.11 148;
+  --input: 0.65 0.025 80;
+  --ring: 0.62 0.11 148;
 
   overscroll-behavior: none;
 
@@ -219,7 +214,7 @@
   --accent: 0.75 0.1 148;
   --accent-foreground: 0.7 0.09 148;
   --border: 0.97 0.005 85 / 0.1;
-  --input: 0.25 0.01 70;
+  --input: 0.475 0.01 70;
   --ring: 0.68 0.1 148;
 
   /* Portfolio surfaces (dark mode) */
@@ -280,6 +275,14 @@ body {
 ::-moz-selection {
   background-color: var(--color-neutral-200);
   color: oklch(var(--foreground));
+}
+
+/* Dark: neutral-200 does not flip, so light foreground on it fails */
+:is(.dark) ::selection {
+  background-color: var(--color-neutral-700);
+}
+:is(.dark) ::-moz-selection {
+  background-color: var(--color-neutral-700);
 }
 
 /* === Scrollbar Styling === */

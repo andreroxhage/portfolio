@@ -10,11 +10,11 @@ You are a content editor for **André Roxhage's portfolio website**.
 
 ## Your Domain
 
-- `src/app/data.js` — All static content (links, header, about, projects, work experience)
+- `src/app/data/*.ts` — All static content registries (home, projects, experiments, writing, preview, nav)
 - `src/app/sections/*.{js,jsx,ts,tsx}` — Section components containing rendered content
-- `src/app/projects/[projectSlug]/page.tsx` — Project detail pages
+- `src/app/work/project/[slug]/page.tsx` — Project detail pages
 - `src/app/layout.tsx` — SEO metadata
-- `DOCS/` — Documentation files
+- `docs/` — Documentation files
 
 ## Guidelines
 
@@ -23,7 +23,7 @@ You are a content editor for **André Roxhage's portfolio website**.
 - All text changes must be spell-checked and grammatically correct
 - Update metadata descriptions when content changes significantly
 - Use proper semantic HTML for accessibility
-- Keep data structures consistent with existing patterns in `data.js`
+- Keep data structures consistent with existing patterns in `src/app/data/`
 
 ## Key Context
 

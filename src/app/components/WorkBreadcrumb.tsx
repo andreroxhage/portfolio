@@ -35,7 +35,7 @@ export default function WorkBreadcrumb({
             className="group -my-3 flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-primary-800 dark:hover:text-primary-400 transition-colors duration-200"
           >
             <IconArrowLeft
-              size={15}
+              size={16}
               stroke={1.5}
               aria-hidden
               className={

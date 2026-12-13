@@ -37,6 +37,11 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/format_and_lint_file.sh\"",
             "timeout": 120
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/design_system_reminder.sh\"",
+            "timeout": 10
           }
         ]
       }

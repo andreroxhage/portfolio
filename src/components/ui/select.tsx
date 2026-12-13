@@ -18,7 +18,8 @@ const SelectTrigger = React.forwardRef<
     className={cn(
       'flex h-9 w-full items-center justify-between gap-2 rounded-full shadow-soft-edge bg-surface-dark-card px-4 py-2 text-xs text-surface-dark-muted outline-none',
       'hover:text-surface-dark-foreground transition-colors duration-150',
-      'focus:ring-1 focus:ring-primary-500',
+      // outline, not ring: the unlayered .shadow-soft-edge box-shadow overrides ring utilities
+      'focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
       'disabled:cursor-not-allowed disabled:opacity-50',
       '[&>span]:line-clamp-1',
       className

@@ -28,7 +28,7 @@ export default function ProjectPageClient({ slug }: { slug: string }) {
       <Suspense
         fallback={
           <div className="max-w-4xl mx-auto px-4">
-            <div className="h-96 animate-pulse bg-surface-dark-card rounded-xl corner-squircle" />
+            <div className="h-96 animate-pulse bg-surface-dark-card rounded-[12px] corner-squircle" />
           </div>
         }
       >

@@ -108,7 +108,7 @@ export function ProjectImage({
       <div
         className={cn(
           bgClass,
-          bgClass && rounded && 'rounded-xl corner-squircle',
+          bgClass && rounded && 'rounded-[12px] corner-squircle',
           bgClass && 'image-depth-outline'
         )}
       >
@@ -119,7 +119,7 @@ export function ProjectImage({
           height={height}
           className={cn(
             'w-full h-auto',
-            rounded && !bgClass && 'rounded-xl corner-squircle'
+            rounded && !bgClass && 'rounded-[12px] corner-squircle'
           )}
         />
       </div>

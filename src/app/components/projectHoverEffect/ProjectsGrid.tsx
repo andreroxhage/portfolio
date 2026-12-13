@@ -14,7 +14,8 @@ import { useVideo, prefetchVideo } from '@/app/hooks/useVideo';
 import { useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import ImageFader from '../ImageFader';
-import { STAGGER } from '@/app/lib/motion';
+import { DURATION, EASING, STAGGER } from '@/app/lib/motion';
+import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 
 interface ProjectGridProps {
   items?: GridItem[];
@@ -29,6 +30,7 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({ items: itemsProp }) => {
   }, [itemsProp]);
 
   const firstItem = allItems[0];
+  const reducedMotion = useReducedMotion();
 
   // Prefetch all video URLs so they're cached before the user clicks
   const queryClient = useQueryClient();
@@ -65,11 +67,16 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({ items: itemsProp }) => {
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{
-                  duration: 0.4,
-                  ease: [0.4, 0, 0.2, 1],
-                  delay: index * STAGGER.DELAY,
-                }}
+                // initial is applied on the server render, before the hook knows the preference
+                transition={
+                  reducedMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: DURATION.SLOW,
+                        ease: EASING.ENTER,
+                        delay: index * STAGGER.DELAY,
+                      }
+                }
               >
                 <ProjectCardDesktop
                   item={item}
@@ -105,6 +112,7 @@ const RightPreviewPanel = ({
   const [isFirstLoad, setIsFirstLoad] = useState(true);
   const [videoReady, setVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useReducedMotion();
 
   // Reset videoReady when switching items
   useEffect(() => {
@@ -145,9 +153,9 @@ const RightPreviewPanel = ({
                 <motion.div
                   key={identifier}
                   className={`overflow-hidden ${roundingClass}`}
-                  initial={{ opacity: 0, y: -64 }}
+                  initial={{ opacity: 0, y: reducedMotion ? 0 : -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 16 }}
+                  exit={{ opacity: 0, y: reducedMotion ? 0 : 8 }}
                   transition={{
                     duration: isFirstLoad ? 0.6 : 0.5,
                     ease: easings.videoTransition,
@@ -157,6 +165,7 @@ const RightPreviewPanel = ({
                   <ImageFader
                     images={item!.imageFader!.map(src => src)}
                     intervalTime={item!.intervalTime || 5000}
+                    alt={`${item!.title} interface`}
                   />
                 </motion.div>
               ) : (
@@ -172,9 +181,9 @@ const RightPreviewPanel = ({
                     muted
                     playsInline
                     preload="auto"
-                    initial={{ opacity: 0, y: -64 }}
+                    initial={{ opacity: 0, y: reducedMotion ? 0 : -8 }}
                     animate={{ opacity: videoReady ? 1 : 0, y: 0 }}
-                    exit={{ opacity: 0, y: 16 }}
+                    exit={{ opacity: 0, y: reducedMotion ? 0 : 8 }}
                     transition={{
                       duration: isFirstLoad ? 0.6 : 0.5,
                       ease: easings.videoTransition,

@@ -9,7 +9,7 @@ import { ListRow } from '@/app/components/ListRow';
 import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 import { DURATION, EASING, STAGGER } from '@/app/lib/motion';
 import IsometricStack from '@/app/components/SVGgraphics/IsometricStack';
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import { IconArrowRight } from '@tabler/icons-react';
 
 export default function AtWorkSection() {
   const reducedMotion = useReducedMotion();
@@ -87,7 +87,12 @@ export default function AtWorkSection() {
               <span className="text-lg md:text-xl font-normal group-hover:underline underline-offset-4 decoration-primary-300">
                 See my work
               </span>
-              <ArrowRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              <IconArrowRight
+                size={16}
+                stroke={1.5}
+                aria-hidden
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
             </Link>
           </motion.div>
         </div>

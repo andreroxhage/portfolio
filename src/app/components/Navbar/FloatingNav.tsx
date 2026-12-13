@@ -401,9 +401,9 @@ const FloatingNav = () => {
                       }}
                     >
                       {resolvedTheme === 'dark' ? (
-                        <IconSun size={18} stroke={1.5} />
+                        <IconSun size={20} stroke={1.5} />
                       ) : (
-                        <IconMoon size={18} stroke={1.5} />
+                        <IconMoon size={20} stroke={1.5} />
                       )}
                     </motion.span>
                   </AnimatePresence>
@@ -560,6 +560,7 @@ const FloatingNav = () => {
 
           <motion.div
             ref={contentRef}
+            inert={!isExpanded}
             className={`w-full overflow-hidden ${isExpanded ? 'px-8 pb-8 pt-2' : 'p-0'}`}
             variants={contentVariants}
             initial="hidden"

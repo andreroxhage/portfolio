@@ -48,7 +48,7 @@ export default function WritingPageClient({ slug }: { slug: string }) {
       <Suspense
         fallback={
           <div className="max-w-2.5xl mx-auto px-4">
-            <div className="h-96 animate-pulse bg-surface-dark-card rounded-xl corner-squircle" />
+            <div className="h-96 animate-pulse bg-surface-dark-card rounded-[12px] corner-squircle" />
           </div>
         }
       >
@@ -58,7 +58,7 @@ export default function WritingPageClient({ slug }: { slug: string }) {
           ) : (
             <div className="max-w-2.5xl mx-auto px-4 text-surface-dark-muted py-20">
               <p className="text-lg mb-4">{writing.subtitle}</p>
-              <p className="text-sm text-surface-dark-muted/60">
+              <p className="text-sm text-surface-dark-muted">
                 Content coming soon.
               </p>
             </div>

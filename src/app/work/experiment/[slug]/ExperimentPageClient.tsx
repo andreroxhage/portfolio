@@ -52,7 +52,7 @@ export default function ExperimentPageClient({ slug }: { slug: string }) {
       <Suspense
         fallback={
           <div className="max-w-2.5xl mx-auto px-4">
-            <div className="h-96 animate-pulse bg-surface-dark-card rounded-xl corner-squircle" />
+            <div className="h-96 animate-pulse bg-surface-dark-card rounded-[12px] corner-squircle" />
           </div>
         }
       >
@@ -64,7 +64,7 @@ export default function ExperimentPageClient({ slug }: { slug: string }) {
               <p className="text-lg mb-4">
                 {experiment.previewSubtitle || experiment.subtitle}
               </p>
-              <p className="text-sm text-surface-dark-muted/60">
+              <p className="text-sm text-surface-dark-muted">
                 Content coming soon.
               </p>
             </div>

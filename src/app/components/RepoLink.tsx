@@ -9,8 +9,9 @@ function repoPath(url: string) {
     .replace(/\/$/, '');
 }
 
+// outline, not ring: the unlayered .shadow-soft-edge box-shadow overrides ring utilities
 const focusRing =
-  'outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
+  'outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 // Compact link that sits next to the page title. Icon-only on small
 // screens, where the title needs the width; the full callout at the
@@ -29,7 +30,7 @@ export function RepoHeaderLink({
       rel="noopener noreferrer"
       aria-label={`Source code on GitHub (${repoPath(url)}), opens in a new tab`}
       className={cn(
-        'group inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-[12px] corner-squircle border border-border px-3 text-sm font-medium tracking-tight',
+        'group inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-[12px] corner-squircle border border-transparent shadow-soft-edge px-3 text-sm font-medium tracking-tight',
         'text-primary-800 dark:text-primary-500 hover:text-primary-900 dark:hover:text-primary-400 hover:bg-surface-dark-elevated transition-colors duration-200',
         focusRing,
         className
@@ -53,7 +54,7 @@ export function RepoCallout({ url }: { url: string }) {
 
   return (
     <aside aria-label="Source code" className="max-w-2.5xl mx-auto px-4">
-      <div className="flex flex-col gap-4 rounded-[20px] corner-squircle border border-border bg-surface-dark-card p-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-[20px] corner-squircle border border-transparent shadow-soft-edge bg-surface-dark-card p-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-3">
           <IconBrandGithub
             size={24}
