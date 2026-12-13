@@ -14,7 +14,7 @@ import { useVideo, prefetchVideo } from '@/app/hooks/useVideo';
 import { useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import ImageFader from '../ImageFader';
-import { STAGGER } from '@/app/lib/motion';
+import { DURATION, EASING, STAGGER } from '@/app/lib/motion';
 import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 
 interface ProjectGridProps {
@@ -72,8 +72,8 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({ items: itemsProp }) => {
                   reducedMotion
                     ? { duration: 0 }
                     : {
-                        duration: 0.4,
-                        ease: [0.4, 0, 0.2, 1],
+                        duration: DURATION.SLOW,
+                        ease: EASING.ENTER,
                         delay: index * STAGGER.DELAY,
                       }
                 }

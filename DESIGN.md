@@ -137,7 +137,7 @@ The action green is `--color-primary`. It has its own value per theme and is not
 | Secondary text  | `text-muted-foreground` / `text-surface-dark-muted` |
 | Link text       | `text-primary-800 dark:text-primary-500`           |
 | Border          | `border-border`                                    |
-| Focus ring      | `ring-ring`                                        |
+| Focus ring      | `ring-ring`; `outline-ring` on a `shadow-soft-edge` surface |
 | Chart series    | `fill-chart-1` to `fill-chart-5`                   |
 
 ## 4. Type
@@ -326,7 +326,7 @@ Support files, not components to reuse: `OceanTransition/createOceanSceneV2.ts`,
 ### Component rules
 
 - **Images** sit in a squircle container with a radius from the scale. They load through `ProgressiveMedia`. Avatars are `rounded-full`.
-- **Cards** use a semantic surface (`bg-card`, `bg-surface-dark-card`), stay flat, and use `border-border` sparingly.
+- **Cards** use a semantic surface (`bg-card`, `bg-surface-dark-card`), stay flat, and draw their edge with `border-transparent shadow-soft-edge`. `border-border` is for structure, such as the outline button.
 - **Navigation.** The pill carries `surface-lock-dark`. Its background alpha stays high enough that the light label keeps 4.5:1 over the cream page. The menu marks the current page with `aria-current` and medium weight.
 - **Icons.** `@tabler/icons-react` for new work. `@heroicons/react` is legacy; do not add more. Icons take `currentColor`. Sizes: 16px with small text, 20px with body, 24px with headings.
 - **Classes** are merged with `cn()` from `@/lib/utils`.

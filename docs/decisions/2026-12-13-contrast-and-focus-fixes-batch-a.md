@@ -1,6 +1,6 @@
 # Contrast and focus fixes, batch A
 
-Date: 2026-12-13 · Status: active
+Date: 2026-12-13 · Status: active · Row 9 superseded by [Owner review: footer headings and the card shadow](2026-12-13-owner-review-footer-headings-and-card-shadow.md)
 
 ## Decided
 

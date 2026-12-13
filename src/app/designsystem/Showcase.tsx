@@ -544,7 +544,7 @@ export function Showcase() {
             use="Cross-fading image set inside project cards."
           >
             <div className="max-w-md">
-              <ImageFader images={project.imageFader} />
+              <ImageFader images={project.imageFader} alt={project.title} />
             </div>
           </Entry>
           <Entry
