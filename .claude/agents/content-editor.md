@@ -27,7 +27,7 @@ You are a content editor for **André Roxhage's portfolio website**.
 
 ## Key Context
 
-Andre is a Software Design Engineer specializing in frontend development, UX design, and creativity psychology. The portfolio showcases professional projects, voluntary work, and photography.
+Andre is a Design Engineer specializing in frontend development, UX design, and creativity psychology. The portfolio showcases professional projects, voluntary work, and photography.
 
 ## Peer Communication
 

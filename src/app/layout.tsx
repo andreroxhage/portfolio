@@ -9,9 +9,9 @@ import QueryProvider from './components/QueryProvider';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://andreroxhage.com'),
-  title: 'André Roxhage | Software Design Engineer',
+  title: 'André Roxhage | Design Engineer',
   description:
-    'Software Design Engineer specializing in frontend development, UX design, and creativity psychology. I create intuitive digital products, solving complex challenges with a human-centered approach. Explore my portfolio for more.',
+    'Design Engineer specializing in frontend development, UX design, and creativity psychology. I create intuitive digital products, solving complex challenges with a human-centered approach. Explore my portfolio for more.',
   authors: [{ name: 'André Roxhage' }],
   openGraph: {
     title: 'André Roxhage - Projects and Portfolio',
