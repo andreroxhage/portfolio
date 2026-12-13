@@ -1,0 +1,16 @@
+
+> portfolio@0.1.0 lint
+> eslint .
+
+
+/Users/andre/Projects/Personal/portfolio/.claude/worktrees/probe-design-system-9dcbfc/src/app/components/projectHoverEffect/ProjectCardDesktop.tsx
+  70:13  warning  Raw colour value in a string. Use a token: a class, or oklch(var(--token)) in a style. See DESIGN.md section 3  no-restricted-syntax
+
+/Users/andre/Projects/Personal/portfolio/.claude/worktrees/probe-design-system-9dcbfc/src/app/work/experiment/[slug]/content/varv.tsx
+  445:40  error  Raw colour in a bracket class. Use a colour token class (bg-primary, text-muted-foreground) from DESIGN.md section 3  no-restricted-syntax
+  445:57  error  Replace `Since·June·2025` with `⏎··········Since·June·2025⏎········`                                                  prettier/prettier
+
+✖ 3 problems (2 errors, 1 warning)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+
+exit=1

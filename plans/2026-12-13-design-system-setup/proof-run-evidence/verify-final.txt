@@ -1,0 +1,11 @@
+
+> portfolio@0.1.0 lint
+> eslint .
+
+
+/Users/andre/Projects/Personal/portfolio/.claude/worktrees/probe-design-system-9dcbfc/src/app/components/projectHoverEffect/ProjectCardDesktop.tsx
+  70:13  warning  Raw colour value in a string. Use a token: a class, or oklch(var(--token)) in a style. See DESIGN.md section 3  no-restricted-syntax
+
+✖ 1 problem (0 errors, 1 warning)
+
+exit 0

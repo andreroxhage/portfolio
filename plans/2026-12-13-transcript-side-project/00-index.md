@@ -69,10 +69,31 @@ Root: `~/Projects/Personal/portfolio` · Orientation: `CLAUDE.md`, `.claude/rule
 | --- | ---------------------------------- | ------------ | ---------------------------------------------- | ------------------------------------------------------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | 01  | Story and copy                     | Opus         | Single session (`andre-run-content`)           | 2026-12-14                                             | —                          | build/lint/tsc pass; page renders on the preview URL with prose and media slots                                      |
 | 02  | Footage of real use                | Opus         | Single session, computer use                   | 2026-12-15                                             | —                          | raw PNG/MOV per shot in the footage folder; owner approves the contact sheet                                         |
-| 03  | Re-sync with the new design system | Sonnet       | Single session, read-only                      | when the design-system work lands (assumed 2026-12-16) | owner's design-system work | a diff report of items 04–06 against the new docs, owner says go                                                     |
+| 03  | Re-sync with the new design system | Sonnet       | Single session, read-only                      | now (design system merged: PR #29, `677cdbb`)           | owner's design-system work | a diff report of items 04–06 against the new docs, owner says go                                                     |
 | 04  | Download header                    | Fable → Opus | Single session, `/model` switch after approval | 2026-12-17                                             | 03                         | build/lint/tsc pass; `/api/download/transcript` answers 302 to the newest `.zip`; Playwright shots of header at 375/1280 in light and dark; existing experiment headers unchanged |
 | 05  | Showcase visuals                   | Fable → Opus | Single session, `/model` switch after approval | 2026-12-18                                             | 02, 03                     | encoded MP4 + posters under `public/resource/projects/transcript/`; reduced-motion shows posters only                |
 | 06  | Assemble and launch                | Opus         | Single session                                 | 2026-12-19                                             | 01, 04, 05                 | full checklist passes; owner approves preview; push to `main`                                                        |
+
+## Run settings (binding, owner 2026-12-13)
+
+Run as a sprint chain by a conductor session (`andre-session-loop`). These settings win over §2 and §3 where they differ.
+
+| Unit | Skill | Model | Effort |
+|---|---|---|---|
+| 01 Story and copy | `andre-run-content` | Opus 5.5 | medium |
+| 02 Footage of real use (computer use) | `andre-run-ui` | Opus 5.5 | high |
+| 03 Re-sync with the design system | conductor does it itself, read-only | Opus 5.5 | medium |
+| 04 Download header | `andre-run-ui` | Opus 5.5 | high |
+| 05 Showcase visuals | `andre-run-ui` | Opus 5.5 | high |
+| 06 Assemble and launch | `andre-run-ui` | Opus 5.5 | medium |
+
+- One fresh session per unit, in table order, started by the conductor with `start_session` (model and effort from the table, own worktree). The brief points at the unit's plan file by its path and says to follow it exactly, gates included.
+- Fable is replaced by Opus 5.5 high wherever a plan says "Fable → Opus". No `/model` switch is needed.
+- Every unit merges into `feat/transcript-page`. No pull requests. Only 06 pushes to `main`, after the owner says "launch".
+- Owner gates are the "Ask me" sections in each plan. The unit session asks the owner there and records the result and the owner's answers in the plan's file, under "Changed during execution".
+- 03 changes plan files 04–06 only. The owner sees its diff before 04 starts.
+- After each unit the conductor reads its diff, runs its "Verify" commands itself, then starts the next unit, and confirms with `get_session` that the new session runs with the right effort.
+- The conductor can start a session only on a turn the owner began, or on the event turn right after a unit ends. Otherwise it shows a card and says so in one line.
 
 ## 3 · Model and orchestration reasoning
 
@@ -102,5 +123,4 @@ No `--project` was given, so Todoist was not read. Proposed new tasks:
 
 ## 6 · Open questions for the owner
 
-- When will the brand and design-system work land? 03's date assumes 2026-12-16.
 - Ludwig's credit on the page: the plan assumes "Made with Ludwig Cederberg" in the lead and the end callout, matching `README.md:51`. Ask Ludwig before launch if a link to a profile is wanted.
