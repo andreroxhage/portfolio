@@ -215,7 +215,7 @@ Most elements have no shadow. Elevation comes from surface colour.
 | ---------------------------- | ---------------------------------------------------------------------- |
 | `--inset-shadow-border-glow` | Inner catch-light on dark surfaces (`inset-shadow-border-glow`)        |
 | `--shadow-customShadow`      | Deep, directional shadow for rare emphasis (not used in `src` today)   |
-| `.shadow-soft-edge`          | Layered soft edge in place of a hard border                            |
+| `.shadow-soft-edge`          | Soft edge in place of a hard border: layered in light, one white ring in dark |
 | `.shadow-soft-edge-hover`    | Its hover step (not used in `src` today)                               |
 | `.image-depth-outline`       | Thin inset outline that gives an image an edge on a same-tone surface  |
 
