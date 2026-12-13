@@ -34,9 +34,9 @@ You are a design discovery agent for André Roxhage's portfolio. Your job is to 
    - Spacing patterns (padding, gaps)
    - Component patterns (cards, buttons, links, images)
    - Animation presence
-7. **Compile findings** into `DOCS/design-audit.md` (`DOCS/` is gitignored, so the audit stays local)
+7. **Compile findings** into `docs/design-audit.md` (`docs/` is gitignored, so the audit stays local)
 
-## Output Format (DOCS/design-audit.md)
+## Output Format (docs/design-audit.md)
 
 ```markdown
 # Portfolio Design Audit

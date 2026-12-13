@@ -73,7 +73,7 @@ The five slots were chosen by validator, not by eye. Before changing any `--char
 node .claude/skills/portfolio-charts/scripts/check-chart-palette.mjs
 ```
 
-It reads the tokens straight from `globals.css` and checks both modes. It checks lightness band, chroma floor, adjacent-pair colour-blind separation (target ΔE ≥ 8), a normal-vision floor (ΔE ≥ 15), contrast of 3:1 against `background`, `secondary` and `card`, and all-pairs separation for slots 1–3. It exits 1 on any hard fail. Update the table in DESIGN.md → Chart Palette in the same change.
+It reads the tokens straight from `globals.css` and checks both modes. It checks lightness band, chroma floor, adjacent-pair colour-blind separation (target ΔE ≥ 8), a normal-vision floor (ΔE ≥ 15), contrast of 3:1 against `background`, `secondary` and `card`, and all-pairs separation for slots 1–3. It exits 1 on any hard fail. `DESIGN.md` section 3 names the slots and holds no values, so a value change needs no edit there.
 
 ## References
 

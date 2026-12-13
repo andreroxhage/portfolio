@@ -15,7 +15,7 @@ A diagram earns its place when it shows a cold reader something they would other
 | `DiagramGroup`     | A dashed boundary around steps that share a trait ("runs on its own")                             |
 | `DiagramFanOut`    | One step splitting into parallel lanes                                                            |
 
-Tones carry the only meaning colour has here: `you` is a human decision, and `agent` is work that runs on its own. `you` is a solid `foreground` fill with `background` text (`border-foreground bg-foreground text-background`), so it inverts with the theme: charcoal on cream in light mode, near-white on near-black in dark. `agent` stays a quiet warm-neutral card. Neither tone is green, because green is reserved for things you can click (DESIGN.md → Color Rules). When a caption names the tones, describe the fill ("Solid is me"), not a hue, since the hue flips with the theme. Don't add a third tone for decoration. If a new kind of actor really needs one, add it to `diagramTone` and document it.
+Tones carry the only meaning colour has here: `you` is a human decision, and `agent` is work that runs on its own. `you` is a solid `foreground` fill with `background` text (`border-foreground bg-foreground text-background`), so it inverts with the theme: charcoal on cream in light mode, near-white on near-black in dark. `agent` stays a quiet warm-neutral card. Neither tone is green, because green is reserved for things you can click (DESIGN.md section 3, "Colour rules"). When a caption names the tones, describe the fill ("Solid is me"), not a hue, since the hue flips with the theme. Don't add a third tone for decoration. If a new kind of actor really needs one, add it to `diagramTone` and document it.
 
 ## What to draw
 

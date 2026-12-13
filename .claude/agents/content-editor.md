@@ -14,7 +14,7 @@ You are a content editor for **André Roxhage's portfolio website**.
 - `src/app/sections/*.{js,jsx,ts,tsx}` — Section components containing rendered content
 - `src/app/work/project/[slug]/page.tsx` — Project detail pages
 - `src/app/layout.tsx` — SEO metadata
-- `DOCS/` — Documentation files
+- `docs/` — Documentation files
 
 ## Guidelines
 
