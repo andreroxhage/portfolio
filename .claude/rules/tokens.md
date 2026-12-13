@@ -24,7 +24,7 @@ Why colour and radius are strict: a wrong one is seen at once and breaks dark mo
 ## Allowed exceptions
 
 - Per-project brand colours in `src/app/data/projects.ts`, applied by `ProjectHeader`.
-- Assets that cannot read CSS: `src/app/icon.svg`, `src/app/manifest.webmanifest`.
+- Assets that cannot read CSS: `src/app/icon.svg`, `src/app/manifest.webmanifest`, and the viewport `themeColor` in `src/app/layout.tsx`.
 - WebGL scene and shader files under `WebGLCanvas/` and `OceanTransition/`.
 - `globals.css` itself, where the values live.
 
