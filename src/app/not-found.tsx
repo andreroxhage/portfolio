@@ -13,13 +13,13 @@ export default function NotFound() {
         <div className="flex items-center gap-4">
           <Link
             href="/"
-            className="corner-squircle rounded-xl px-4 py-2 bg-foreground text-background text-sm font-medium"
+            className="corner-squircle rounded-[12px] px-4 py-2 bg-foreground text-background text-sm font-medium"
           >
             Home
           </Link>
           <Link
             href="/work"
-            className="corner-squircle rounded-xl px-4 py-2 border border-border text-sm font-medium text-foreground"
+            className="corner-squircle rounded-[12px] px-4 py-2 border border-border text-sm font-medium text-foreground"
           >
             Work
           </Link>

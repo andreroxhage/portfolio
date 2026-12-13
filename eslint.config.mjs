@@ -77,10 +77,17 @@ const config = [
       'design/named-radius': ['error', ...designRules.namedRadiusRules],
     },
   },
-  {
-    files: designBaseline.namedRadiusBaseline,
-    rules: { 'design/named-radius': ['warn', ...designRules.namedRadiusRules] },
-  },
+  // ESLint 9 refuses an empty files list, so the block drops out once the baseline is empty.
+  ...(designBaseline.namedRadiusBaseline.length
+    ? [
+        {
+          files: designBaseline.namedRadiusBaseline,
+          rules: {
+            'design/named-radius': ['warn', ...designRules.namedRadiusRules],
+          },
+        },
+      ]
+    : []),
   {
     files: [
       // Brand title colours have their one home here (tokens.md exceptions).
