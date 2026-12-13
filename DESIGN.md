@@ -252,7 +252,7 @@ Durations and easings for Framer Motion come from `src/app/lib/motion.ts`.
 
 ## 9. Components
 
-Look here before building something new. "Not imported" means no page uses the file today.
+Look here before building something new. "Not imported" means no page uses the file today, apart from the dev-only `/designsystem`.
 
 This section lists shared parts only. A piece that one content page uses (`src/app/work/**/content/`) lives with that page and is not listed until a second page uses it (`.claude/rules/design-system.md`, "Content pages are free ground").
 
@@ -335,7 +335,7 @@ Support files, not components to reuse: `OceanTransition/createOceanSceneV2.ts`,
 
 ## 10. Defined but not used today
 
-These names exist in `globals.css` and nothing in `src` uses them. They stay. Check `.claude/rules/tokens.md` before removing one.
+These names exist in `globals.css` and nothing in `src` uses them, apart from the dev-only `/designsystem` (`src/app/designsystem/`), which shows them. They stay. Check `.claude/rules/tokens.md` before removing one.
 
 - Colour steps: `--color-neutral-50`, `--color-neutral-400`, `--color-neutral-800`, `--color-neutral-950`, `--color-neutral-975`, `--color-primary-50`, `--color-primary-100`, `--color-primary-200`, `--color-primary-700`, `--color-primary-950`.
 - `--color-surface-footer`.
