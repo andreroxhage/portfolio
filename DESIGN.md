@@ -260,13 +260,15 @@ This section lists shared parts only. A piece that one content page uses (`src/a
 
 | Component                    | File             | Use                                                        |
 | ---------------------------- | ---------------- | ---------------------------------------------------------- |
-| `Badge`                      | `badge.tsx`      | Small status label. Not imported                           |
+| `Badge`                      | `badge.tsx`      | Small status label. Variants: `default`, `secondary`, `destructive`, `outline`. Not imported |
 | `Breadcrumb`                 | `breadcrumb.tsx` | Breadcrumb parts. Reached only through `ProjectBreadcrumb` |
-| `Button`                     | `button.tsx`     | Button with variants. Not imported                         |
+| `Button`                     | `button.tsx`     | Button. Variants: `default`, `destructive`, `outline`, `secondary`, `ghost`, `link`. Sizes: `default`, `sm`, `lg`, `icon`. Not imported |
 | `Card`                       | `card.tsx`       | Card with header and footer. Not imported                  |
 | `Select`                     | `select.tsx`     | Radix select. Not imported                                 |
-| `Separator`                  | `separator.tsx`  | Divider line. Not imported                                 |
+| `Separator`                  | `separator.tsx`  | Divider line, `horizontal` or `vertical`. Not imported     |
 | `Tabs`                       | `tabs.tsx`       | Tabs. Not imported                                         |
+
+A row names every variant and size, so check the row before you add one. `Card`, `Select`, `Tabs` and `Breadcrumb` have none.
 
 No page uses the `Button` primitive. Buttons on screen are styled where they are used, with `bg-primary text-primary-foreground`.
 
