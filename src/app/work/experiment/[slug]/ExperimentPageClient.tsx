@@ -64,7 +64,7 @@ export default function ExperimentPageClient({ slug }: { slug: string }) {
               <p className="text-lg mb-4">
                 {experiment.previewSubtitle || experiment.subtitle}
               </p>
-              <p className="text-sm text-surface-dark-muted/60">
+              <p className="text-sm text-surface-dark-muted">
                 Content coming soon.
               </p>
             </div>
