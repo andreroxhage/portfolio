@@ -129,7 +129,7 @@ const ProjectCardDesktop: React.FC<ProjectCardDesktopProps> = React.memo(
                 {(item.previewSubtitle || item.subtitle) && (
                   <>
                     .{' '}
-                    <span className="text-base md:text-lg font-thin text-surface-dark-foreground text-balance">
+                    <span className="text-base md:text-lg font-normal text-surface-dark-foreground text-pretty">
                       {item.previewSubtitle || item.subtitle}
                     </span>
                   </>
