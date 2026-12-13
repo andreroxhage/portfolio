@@ -9,6 +9,7 @@ export const experimentContentMap: Record<string, ComponentType> = {
     () => import('./[slug]/content/meal-planning-agents')
   ),
   varv: lazy(() => import('./[slug]/content/varv')),
+  transcript: lazy(() => import('./[slug]/content/transcript')),
   'spotify-events': lazy(() => import('./[slug]/content/spotify-events')),
   'usability-evaluation-of-microsoft-teams-calendar-feature': lazy(
     () =>
