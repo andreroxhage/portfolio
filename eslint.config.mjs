@@ -12,7 +12,13 @@ const compat = new FlatCompat({
 
 const config = [
   {
-    ignores: ['.next/**', 'node_modules/**', 'out/**', '.superpowers/**'],
+    ignores: [
+      '.next/**',
+      'node_modules/**',
+      'out/**',
+      '.superpowers/**',
+      '.claude/worktrees/**',
+    ],
   },
   ...compat.extends(
     'next/core-web-vitals',
