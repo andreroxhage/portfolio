@@ -7,6 +7,7 @@
 - **A name here, a value in one home.** To see or change a value, open its home. Do not copy values into this file.
 - **Keep it true.** A token or shared component that is added, renamed or removed changes this file in the same commit.
 - **Rules live elsewhere.** How strict each kind of token is: `.claude/rules/tokens.md`. Why something was chosen: `docs/decisions/`.
+- **See it live.** `/designsystem` (dev only, 404 in production) shows every token and component. A new token, component or variant is also shown on `/designsystem`.
 - **Lint refuses the checkable rules.** `eslint/design-rules.js` errors on a raw colour in brackets, a raw colour string, a Tailwind default palette class and a radius off the section 5 scale; files in `eslint/design-baseline.js` only warn.
 
 | Kind                                        | Home of the values                                                      |
