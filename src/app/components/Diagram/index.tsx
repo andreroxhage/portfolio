@@ -39,7 +39,7 @@ export function DiagramFrame({
       data-diagram
       aria-label={label}
       className={cn(
-        'mx-auto w-full max-w-xl rounded-[28px] md:rounded-[40px] corner-squircle border border-transparent bg-secondary p-4 sm:p-8',
+        'mx-auto w-full max-w-xl rounded-[28px] md:rounded-[40px] corner-squircle border border-transparent bg-secondary p-6 sm:p-8',
         className
       )}
     >
@@ -203,7 +203,7 @@ export function DiagramGroup({
   children: React.ReactNode;
 }) {
   return (
-    <div className="w-full rounded-[20px] corner-squircle border border-dashed border-foreground/20 p-3 sm:p-4">
+    <div className="w-full rounded-[28px] corner-squircle border border-dashed border-foreground/20 p-4">
       <p className="mb-3 flex items-center gap-1.5 text-xs tracking-wide text-surface-dark-muted">
         {Icon && <Icon size={14} stroke={1.5} className="shrink-0" />}
         {label}
