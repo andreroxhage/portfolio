@@ -39,3 +39,4 @@ Keep it to about 150 words. A list of cases may make it longer.
 | 2026-12-13 | [Raw values left after sprint 06](2026-12-13-raw-values-left-after-sprint-06.md) |
 | 2026-12-13 | [Content pages are free ground](2026-12-13-content-pages-are-free-ground.md) |
 | 2026-12-13 | [Named Tailwind radii are refused](2026-12-13-named-radii-are-refused.md) |
+| 2026-12-13 | [Contrast and focus fixes, batch A](2026-12-13-contrast-and-focus-fixes-batch-a.md) |
