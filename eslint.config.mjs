@@ -2,6 +2,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import js from '@eslint/js';
 import { FlatCompat } from '@eslint/eslintrc';
+import designRules from './eslint/design-rules.js';
+import designBaseline from './eslint/design-baseline.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,6 +53,25 @@ const config = [
       'react/jsx-uses-react': 'off',
       'react/jsx-uses-vars': 'error',
     },
+  },
+  // Design-system rules: errors everywhere in src, warnings in baseline files.
+  {
+    files: ['src/**/*.{js,jsx,ts,tsx}'],
+    rules: { 'no-restricted-syntax': ['error', ...designRules] },
+  },
+  {
+    files: designBaseline,
+    rules: { 'no-restricted-syntax': ['warn', ...designRules] },
+  },
+  {
+    files: [
+      // Brand title colours have their one home here (tokens.md exceptions).
+      'src/app/data/projects.ts',
+      // three.js scenes and shaders take numeric colours, not CSS tokens.
+      'src/app/components/WebGLCanvas/**',
+      'src/app/components/OceanTransition/**',
+    ],
+    rules: { 'no-restricted-syntax': 'off' },
   },
 ];
 
