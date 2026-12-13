@@ -65,7 +65,7 @@ export function DiagramChip({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-[140px] corner-squircle border px-3 py-1 text-xs whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-[140px] corner-squircle border px-3 py-1 text-xs max-w-full text-balance',
         diagramTone[tone]
       )}
     >
