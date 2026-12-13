@@ -152,7 +152,10 @@ const typeRoles = [
     'Section heading',
     'text-2xl md:text-4xl font-medium tracking-tight leading-tight',
   ],
-  ['Card title', 'text-xl md:text-2xl font-medium tracking-tight leading-snug'],
+  [
+    'Card title',
+    'text-xl md:text-2xl font-medium tracking-tight leading-tight',
+  ],
   ['Body', 'text-base md:text-lg font-normal tracking-normal leading-relaxed'],
   [
     'Small / meta',

@@ -157,7 +157,7 @@ Sizes, weights, tracking and leading are Tailwind's built-in classes.
 | Display hero    | `text-6xl`  | `text-8xl`              | `font-medium` | `tracking-tighter` | `leading-snug`    | Main name, hero moments         |
 | Page title      | `text-4xl`  | `text-6xl`              | `font-medium` | `tracking-tighter` | `leading-tight`   | Page headings, footer call      |
 | Section heading | `text-2xl`  | `text-4xl`              | `font-medium` | `tracking-tight`   | `leading-tight`   | Section intros                  |
-| Card title      | `text-xl`   | `text-2xl` – `text-3xl` | `font-medium` | `tracking-tight`   | `leading-snug`    | Project cards, list items       |
+| Card title      | `text-xl`   | `text-2xl` – `text-3xl` | `font-medium` | `tracking-tight`   | `leading-tight`   | Project cards, list items       |
 | Body            | `text-base` | `text-lg`               | `font-normal` | `tracking-normal`  | `leading-relaxed` | Descriptions, paragraphs        |
 | Small / meta    | `text-xs`   | `text-sm`               | `font-normal` | `tracking-normal`  | `leading-normal`  | Timestamps, metadata            |
 | Label           | `text-xs`   | `text-xs`               | `font-normal` | `tracking-wide`    | `leading-normal`  | Section labels in lists         |

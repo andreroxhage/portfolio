@@ -94,7 +94,7 @@ const ProjectCardDesktop: React.FC<ProjectCardDesktopProps> = React.memo(
           <div className="p-6">
             <div className="flex items-center gap-4">
               <PlusIcon className="w-5 h-5 text-surface-dark-muted shrink-0" />
-              <h3 className="text-base md:text-lg font-medium text-surface-dark-foreground w-fit">
+              <h3 className="text-base md:text-lg font-medium leading-tight text-surface-dark-foreground w-fit">
                 {item.title}
               </h3>
             </div>
