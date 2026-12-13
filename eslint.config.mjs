@@ -70,6 +70,8 @@ const config = [
       // three.js scenes and shaders take numeric colours, not CSS tokens.
       'src/app/components/WebGLCanvas/**',
       'src/app/components/OceanTransition/**',
+      // viewport themeColor is browser metadata; it cannot read CSS variables.
+      'src/app/layout.tsx',
     ],
     rules: { 'no-restricted-syntax': 'off' },
   },
