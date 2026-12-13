@@ -55,7 +55,7 @@ Use these first. Each flips with the theme.
 | `--color-accent`, `--color-accent-foreground`                | Accent surface and its text. Never `text-accent` for text           |
 | `--color-border`                                             | Hairline borders, used sparingly                                    |
 | `--color-input`                                              | Border of form inputs                                               |
-| `--color-ring`                                               | Focus ring; follows the action green                                |
+| `--color-ring`                                               | Focus ring; the action green's hue, darker in light mode for 3:1  |
 | `--color-surface-dark`                                       | Base of the immersive sections and the navigation                   |
 | `--color-surface-dark-card`                                  | Card on that surface                                                |
 | `--color-surface-dark-elevated`                              | Raised element on that surface                                      |
