@@ -10,7 +10,7 @@ function repoPath(url: string) {
 }
 
 const focusRing =
-  'outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
+  'outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 // Compact link that sits next to the page title. Icon-only on small
 // screens, where the title needs the width; the full callout at the
