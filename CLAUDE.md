@@ -76,6 +76,7 @@ src/components/
 - Values live in `src/app/globals.css` (tokens) and `src/app/lib/motion.ts` (motion). The radius scale is the one table of values in `DESIGN.md`.
 - `.claude/rules/design-system.md` loads for UI files: find before you build, tokens only, keep the map true.
 - `.claude/rules/tokens.md` is the token policy: how strict per kind, when a value becomes a token, do / don't.
+- Both rules load only when the `Read` tool opens a UI file, not with `cat` or `grep`. Before UI work, open them with `Read`.
 - `docs/decisions/` holds the reasons, one file per decision.
 
 ### Check a change
