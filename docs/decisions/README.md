@@ -40,3 +40,4 @@ Keep it to about 150 words. A list of cases may make it longer.
 | 2026-12-13 | [Content pages are free ground](2026-12-13-content-pages-are-free-ground.md) |
 | 2026-12-13 | [Named Tailwind radii are refused](2026-12-13-named-radii-are-refused.md) |
 | 2026-12-13 | [Contrast and focus fixes, batch A](2026-12-13-contrast-and-focus-fixes-batch-a.md) |
+| 2026-12-13 | [Surface, type and motion fixes, batch B](2026-12-13-surface-type-and-motion-fixes-batch-b.md) |
