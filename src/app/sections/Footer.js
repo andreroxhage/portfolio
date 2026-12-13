@@ -35,7 +35,7 @@ export default function Footer() {
                 <div className="w-full flex px-1 py-2 justify-end">
                   <MagneticWrapper>
                     <motion.a
-                      className="rounded-full h-16 w-16 bg-neutral-600 items-center justify-center text-neutral-200 hover:text-primary-500 hover:bg-neutral-600 transition-all duration-300 ease-in-out hover:scale-110 flex"
+                      className="rounded-full h-16 w-16 bg-neutral-600 items-center justify-center text-neutral-200 hover:text-primary-500 hover:bg-neutral-600 transition-[color,scale] duration-300 ease-in-out hover:scale-110 flex"
                       href={'#header'}
                       aria-label="Scroll to top"
                     >
