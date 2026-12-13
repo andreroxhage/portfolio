@@ -19,7 +19,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/work"
-            className="corner-squircle rounded-[12px] px-4 py-2 border border-border text-sm font-medium text-foreground"
+            className="corner-squircle rounded-[12px] px-4 py-2 border border-transparent shadow-soft-edge text-sm font-medium text-foreground"
           >
             Work
           </Link>

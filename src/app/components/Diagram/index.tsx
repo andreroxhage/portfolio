@@ -17,7 +17,8 @@ type TablerIcon = React.ComponentType<{
 }>;
 
 export const diagramTone: Record<Tone, string> = {
-  agent: 'border-foreground/10 bg-surface-dark-card text-surface-dark-muted',
+  agent:
+    'border-transparent shadow-soft-edge bg-surface-dark-card text-surface-dark-muted',
   you: 'border-foreground bg-foreground text-background',
 };
 
@@ -38,7 +39,7 @@ export function DiagramFrame({
       data-diagram
       aria-label={label}
       className={cn(
-        'mx-auto w-full max-w-xl rounded-[28px] md:rounded-[40px] corner-squircle border border-foreground/5 bg-secondary p-4 sm:p-8',
+        'mx-auto w-full max-w-xl rounded-[28px] md:rounded-[40px] corner-squircle border border-transparent bg-secondary p-4 sm:p-8',
         className
       )}
     >
@@ -90,7 +91,7 @@ export function DiagramNode({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="w-full rounded-[12px] corner-squircle border border-foreground/10 bg-surface-dark-card p-4">
+    <div className="w-full rounded-[12px] corner-squircle border border-transparent shadow-soft-edge bg-surface-dark-card p-4">
       <div className="flex items-start gap-3">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] corner-squircle bg-secondary text-surface-dark-muted">
           <Icon size={16} stroke={1.5} />
@@ -247,7 +248,7 @@ export function DiagramFanOut({ lanes }: { lanes: string[] }) {
       >
         {lanes.map(lane => (
           <li key={lane} className="px-1">
-            <span className="block truncate rounded-[8px] corner-squircle border border-foreground/10 bg-secondary px-1 py-1.5 text-center text-xs text-surface-dark-muted">
+            <span className="block truncate rounded-[8px] corner-squircle border border-transparent shadow-soft-edge bg-secondary px-1 py-1.5 text-center text-xs text-surface-dark-muted">
               {lane}
             </span>
           </li>
