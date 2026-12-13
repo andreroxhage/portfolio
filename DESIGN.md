@@ -254,6 +254,8 @@ Durations and easings for Framer Motion come from `src/app/lib/motion.ts`.
 
 Look here before building something new. "Not imported" means no page uses the file today.
 
+This section lists shared parts only. A piece that one content page uses (`src/app/work/**/content/`) lives with that page and is not listed until a second page uses it (`.claude/rules/design-system.md`, "Content pages are free ground").
+
 ### Primitives — `src/components/ui/` (shadcn/ui)
 
 | Component                    | File             | Use                                                        |

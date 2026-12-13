@@ -17,3 +17,11 @@ paths:
 6. **Write down the why.** A choice that a later session could undo by accident gets a file in `docs/decisions/` (format in its `README.md`).
 
 Where the map and the code disagree, say so and fix the map; do not change a token value to match the map.
+
+## Content pages are free ground
+
+Rules 1 and 3 are for shared UI. On a content page (`src/app/work/**/content/`), new layouts, visuals and interactions are welcome: inventing a new way to show a project is the point of the page.
+
+- A piece used on one page stays in that page's file or folder. It needs no entry in `DESIGN.md` and none on `/designsystem`.
+- It moves to shared components, and into the map, when a second page uses it.
+- Colour, radius, squircle and reduced motion (rules 2, 4 and 5) still apply everywhere, and lint checks them here too.
