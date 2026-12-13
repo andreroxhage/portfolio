@@ -93,6 +93,7 @@ Run as a sprint chain by a conductor session (`andre-session-loop`). These setti
 - Owner gates are the "Ask me" sections in each plan. The unit session asks the owner there and records the result and the owner's answers in the plan's file, under "Changed during execution".
 - 03 changes plan files 04–06 only. The owner sees its diff before 04 starts.
 - After each unit the conductor reads its diff, runs its "Verify" commands itself, then starts the next unit, and confirms with `get_session` that the new session runs with the right effort.
+- **Autonomous mode (owner, 2026-12-13: "assume what I want and don't ask questions… in the end of the sprints I might want to iterate instead").** Units do not stop at "Ask me". Each takes its own recommended option, records it under "Changed during execution" in its plan as "assumed (autonomous mode)", and continues to merge into `feat/transcript-page`. A unit that truly needs an answer asks the conductor, who answers for the owner. The one gate left is 06's push to `main`: it waits for the owner's "launch". The owner iterates on the result after 06's preview.
 - The conductor can start a session only on a turn the owner began, or on the event turn right after a unit ends. Otherwise it shows a card and says so in one line.
 
 ## 3 · Model and orchestration reasoning
