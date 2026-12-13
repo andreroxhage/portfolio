@@ -18,7 +18,7 @@ case "$REL" in
   src/app/globals.css)
     NOTE="You edited a token home. If a token was added, renamed or removed, update its section in DESIGN.md and /designsystem (src/app/designsystem/)." ;;
   src/app/lib/motion.ts)
-    NOTE="You edited the motion home. If a duration, easing or stagger name changed, update DESIGN.md section 8." ;;
+    NOTE="You edited the motion home. If a duration, easing or stagger name changed, update DESIGN.md section 8 and the motion rows on /designsystem (src/app/designsystem/)." ;;
   src/components/ui/*)
     NOTE="You edited a ui/ primitive. If one was added, renamed or removed, update DESIGN.md section 9 and show it on /designsystem (src/app/designsystem/)." ;;
   src/app/components/*|src/app/sections/*|src/components/experiment/*)
