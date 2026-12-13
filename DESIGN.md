@@ -76,7 +76,7 @@ Scale steps do not flip with the theme. Use a step only where a semantic token d
 | `--color-primary-200` | Not used                                                      |
 | `--color-primary-300` | Link hover on an always-dark surface; link underline          |
 | `--color-primary-400` | Link hover in dark mode                                       |
-| `--color-primary-500` | Link text in dark mode; focus ring of the select primitive    |
+| `--color-primary-500` | Link text in dark mode                                        |
 | `--color-primary-600` | Hover fill of a primary button                                |
 | `--color-primary-700` | Not used                                                      |
 | `--color-primary-800` | Link text on light surfaces                                   |
