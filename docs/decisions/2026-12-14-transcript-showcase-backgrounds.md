@@ -16,7 +16,7 @@ Date: 2026-12-14 · Status: active (replaces the warm clay cards of the first ve
 
 ## Why
 
-The owner picked it on the round-4 board: "lets use this background". It is the most Transcript of the options: the grille is the app's hero material, and the lit rows are how the app already shows a voice, so the page and the app read as one product. It holds in light and dark. Content pages are free ground (`2026-12-13-content-pages-are-free-ground.md`), so a page-specific background does not need new shared tokens.
+The owner picked it on the round-4 board: "lets use this background", and "I really like the background of this and it looks very realistic and cool." It is the most Transcript of the options: the grille is the app's hero material, and the lit rows are how the app already shows a voice, so the page and the app read as one product. It holds in light and dark. Content pages are free ground (`2026-12-13-content-pages-are-free-ground.md`), so a page-specific background does not need new shared tokens.
 
 ## Rejected
 
