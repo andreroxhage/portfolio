@@ -100,7 +100,7 @@ export default function TranscriptContent() {
           themed
           aspectRatio="16/10"
           alt="Transcribing a recording on the Mac: the progress, then the transcript with each turn under its speaker"
-          caption="Record, stop, and the transcript is written offline."
+          caption="Pick a recording and the transcript is written on the Mac, offline."
         />
         <Still
           name="summary"

@@ -19,8 +19,7 @@ export const experimentRegistry: ExperimentMeta[] = [
     },
     order: 0,
     type: 'experiment',
-    // Item 06 turns this on at launch
-    showInPreview: false,
+    showInPreview: true,
   },
   {
     id: 'i2',
