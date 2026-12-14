@@ -1,4 +1,4 @@
-# 04 · Download header (Fable → Opus)
+# 04 · Download header (Opus 5.5 high)
 
 ## Why
 
@@ -7,8 +7,14 @@ Transcript is something to use, not just read about, so the first thing on its p
 ## Non-negotiables
 
 - `.claude/rules/content.md:12` — the URL and labels live in the registry.
-- `DESIGN.md:104`, `:194`, `:369` — green only for clickable, primary button pattern, 44px targets (re-check these lines against item 03's result).
-- `CLAUDE.md:102`, `:103` — squircle with explicit radius; reduced motion.
+- `DESIGN.md:120`, `:133`, `:80`, `:207` — green only for clickable; primary action `bg-primary text-primary-foreground`, hover `primary-600`; 44px targets.
+- `DESIGN.md:273` — no page uses the `Button` primitive; buttons are styled where they are used. Follow `RepoLink.tsx`'s pattern, or say in the design message why `buttonVariants` is better.
+- `DESIGN.md:331` — Tabler icons, `currentColor`, 20px with body text.
+- `CLAUDE.md:129`, `:130` — squircle with a radius from `DESIGN.md` section 5; reduced motion.
+- `.claude/rules/design-system.md:10`, `:13` — this header is shared UI (every experiment page): find before you build, and a new or changed shared component updates `DESIGN.md` section 9 and `/designsystem` (`src/app/designsystem/`) in the same change.
+- `.claude/rules/design-system.md:17` — the download route and the header choice get a file in `docs/decisions/` (format in its `README.md`).
+- `.claude/rules/tokens.md` — colour and radius are strict; `npm run lint` refuses a raw colour or an off-scale radius.
+- `CLAUDE.md:82-93` — "Check a change": 1440 and 390 wide, light and dark, reduced motion, every page that imports a changed shared component, and `/designsystem`.
 - `.claude/rules/core.md:5` — other experiment pages unchanged.
 - `~/.claude/skills/taste-skill/SKILL.md:228` — one Download label everywhere on the page.
 - Owner, 2026-12-13 (index §1) — reusable field; the button downloads the newest release zip itself, not the release page.
@@ -20,16 +26,16 @@ Transcript is something to use, not just read about, so the first thing on its p
 - `src/app/work/experiment/[slug]/ExperimentPageClient.tsx`
 - `src/app/components/RepoLink.tsx` (`RepoHeaderLink`, `RepoCallout`)
 - `src/app/components/WorkBreadcrumb.tsx`
-- `DESIGN.md`, and the new design-system docs named in item 03
+- `DESIGN.md` (sections 3, 5, 9), `.claude/rules/design-system.md`, `.claude/rules/tokens.md` (open them with the `Read` tool: they load only then, `CLAUDE.md:79`), `docs/decisions/README.md`, `src/app/designsystem/`
 - `~/.claude/skills/impeccable/SKILL.md`, `~/.claude/skills/better-writing/SKILL.md`
 
 ## Design — one message, then ask, then build
 
-Run this part on Fable. One message, numbered decisions, each naming the file it lands in:
+Run this part on Opus 5.5 high (Run settings). One message, numbered decisions, each naming the file it lands in:
 
 0. How the button gets the newest zip. Asset names carry the version (`Transcript-1.0.0.zip`, from `gh release view -R andreroxhage/transcript --json assets`), so a fixed `releases/latest/download/<name>` URL cannot work. Decided by the owner: `new: src/app/api/download/[slug]/route.ts` reads the experiment's `repoUrl` from the registry, calls `https://api.github.com/repos/<owner>/<repo>/releases/latest`, picks the first `.zip` asset and answers 302 to its `browser_download_url`; the lookup is cached for 1 hour; on any failure it answers 302 to `<repoUrl>/releases/latest`, so the button never breaks. Only the details are open: cache length, the fallback, and how the route finds the repo.
 1. The fields (`src/app/types.ts`): the smallest set — for example `download?: { url: string; label: string; note: string }`. Reason about whether `note` ("Mac with Apple silicon · macOS 26") belongs in the registry or is derived.
-2. Hierarchy (`ExperimentPageClient.tsx`): primary Download vs secondary GitHub; on the title row or a new row under the title; how it looks at 375, 768 and 1280.
+2. Hierarchy (`ExperimentPageClient.tsx`): primary Download vs secondary GitHub; on the title row or a new row under the title; how it looks at 390, 768 and 1440.
 3. Mac-only on phones: what a phone visitor sees (same button, a "Mac app" note, or a different label). Reason it out.
 4. The end of the page (`RepoLink.tsx` or a new component): does `RepoCallout` gain the download, or does a separate callout come first.
 5. The Open Anyway fact: does the header say it, or only the release page. Keep it out unless there is a reason.
@@ -40,7 +46,7 @@ Run this part on Fable. One message, numbered decisions, each naming the file it
 1. Which sketch, and the button label.
 2. Whether the end-of-page callout changes.
 
-Ask nothing else. Then switch to Opus with `/model` for the build.
+Ask nothing else. Then build in the same session.
 
 ## Build
 
@@ -66,8 +72,8 @@ curl -sI http://localhost:3000/api/download/varv | rg -i "^HTTP"
 ```
 Expected: `302` with a location ending in `/Transcript-<version>.zip` (today `1.0.0`); `404` for `varv`. Then break the GitHub URL on purpose once (for example a wrong repo in a scratch copy of the route): it answers 302 to the releases page.
 
-With Playwright on `npm run dev`: screenshots of `/work/experiment/transcript` and `/work/experiment/varv` at 375 and 1280, light and dark. Clicking Download starts a download of `Transcript-*.zip` (Playwright download event). Tab through the header: focus order is Download, then GitHub, each with a visible ring. With reduced motion on, nothing in the header animates.
+With Playwright on `npm run dev`: screenshots of `/work/experiment/transcript` and `/work/experiment/varv` at 390 and 1440, light and dark, plus `/designsystem` showing the new header part. Clicking Download starts a download of `Transcript-*.zip` (Playwright download event). Tab through the header: focus order is Download, then GitHub, each with a visible ring. With reduced motion on, nothing in the header animates.
 
 ## Then stop
 
-Show the eight screenshots. After my yes: merge into `feat/transcript-page`, push that branch, give me the preview URL. Commit style `feat: …`. No push to `main`.
+Show the screenshots and the `docs/decisions/` file. After my yes: merge into `feat/transcript-page`, push that branch, give me the preview URL. Commit style `feat: …`. No push to `main`.
