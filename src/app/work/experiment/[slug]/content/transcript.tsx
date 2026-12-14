@@ -52,16 +52,16 @@ export default function TranscriptContent() {
         <Lead>
           I want my design decisions to rest on data. I collect, analyze, build
           and iterate. Transcript is a product of my own where I ran that loop
-          from the first need to the release. It&apos;s an offline
-          transcription app for Mac, made with Ludwig Cederberg.
+          from the first need to the release. It&apos;s an offline transcription
+          app for Mac, made with Ludwig Cederberg.
         </Lead>
         <P>
           I&apos;m a fan of the meeting transcripts in Notion, Google Meet and
           Granola. But many of my meetings can&apos;t go to a cloud service.
-          Client meetings, user research interviews and talks with advisers
-          have to stay compliant. It also builds trust. When I say I record a
-          meeting only for my own notes, and that the transcript is anonymized
-          and stays on my Mac, people find it much easier to say yes.
+          Client meetings, user research interviews and talks with advisers have
+          to stay compliant. It also builds trust. When I say I record a meeting
+          only for my own notes, and that the transcript is anonymized and stays
+          on my Mac, people find it much easier to say yes.
         </P>
         <P>
           So the text comes from Whisper, an open-source speech model that runs
@@ -131,8 +131,7 @@ export default function TranscriptContent() {
           decision that points back to the meeting it came from. Transcript is
           made for that step, with starred quotes, a summary of decisions and
           action items, and an anonymized copy that is safe to put in the repo.
-          I built the app the same way, one written plan and decision at a
-          time.
+          I built the app the same way, one written plan and decision at a time.
         </P>
       </MiddleSection>
 
@@ -203,8 +202,8 @@ export default function TranscriptContent() {
           Looking back, the most useful thing I made was the context. The notes
           on who the app is for, the design rules and the written plans let
           agents build fast and still build the right thing, and I could change
-          direction without losing what I had decided. That is also what the
-          app is for. Transcripts of real meetings give me the full context to
+          direction without losing what I had decided. That is also what the app
+          is for. Transcripts of real meetings give me the full context to
           design and build from. And as local AI models get better, every
           transcript will too.
         </P>
