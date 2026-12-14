@@ -1,19 +1,25 @@
-# Transcript showcase: the app window on baked warm cards
+# Transcript showcase: the app's grille as the background
 
-Date: 2026-12-14 · Status: active
+Date: 2026-12-14 · Status: active (replaces the warm clay cards of the first version)
 
 ## Decided
 
-- The Transcript page shows the app window on a warm card: a soft lamp light top left, a clay glow behind the window low right, fine grain, and a two-layer shadow under the window. Light: cream to clay. Dark: umber with a dim ember glow.
-- The gradient is baked into the media (WebP stills, H.264 MP4s and WebP posters under `public/resource/projects/transcript/`), one file per theme. No CSS gradient, so no colour literal or new token in the code.
-- The compose script is `~/Documents/transcript-footage/compose/compose.sh` (ffmpeg only), outside the repo with the raw footage.
-- `PageVideo` moved from `varv.tsx` to `src/app/components/PageVideo.tsx`, since a second page uses it.
+- The cards behind the Transcript app shots use the app's own microphone grille as the surface: the grille's holes curve round the cylinder, and the rows a voice lights glow in the app's call blue, from the middle out. Nothing is pasted on top: no microphone cut-out and no separate wave.
+- The grille is a port of `Grille` in TranscribeKit (`Drawings.swift`), so it moves the way the app does: loudness runs up and down the rows from the middle. Under reduced motion it is one still frame.
+- Light theme: brushed metal. Dark theme: black anodised metal. Inks are graphite and stone plus the call blue. No green (green means clickable) and no coral (coral is the app's record colour and stays inside the window).
+- Every image sits on a background, and the composition changes per shot: window high with the lit rows under it, window off the edges, or no window and just panels. There is also a 1600 × 800 full-screen card.
+- Windows, panels and crops come from the real captures. No UI text is redrawn.
+- The generator lives outside the repo with the raw footage: `~/Documents/transcript-footage/compose/r3-board/` (`v4.mjs`, `gen4.mjs`). Whether the page bakes the grille into the media or draws it live is settled in R4 of the review round.
+- `PageVideo` stays in `src/app/components/PageVideo.tsx`.
 
 ## Why
 
-The owner asked for the window on designed backgrounds. `DESIGN.md`'s "no complex gradients" is a shared-UI rule; content pages are free ground (`2026-12-13-content-pages-are-free-ground.md`). Earth tones keep it in the portfolio's palette. No green (it means clickable) and no coral (the app's own accent stays inside the window).
+The owner picked it on the round-4 board: "lets use this background". It is the most Transcript of the options: the grille is the app's hero material, and the lit rows are how the app already shows a voice, so the page and the app read as one product. It holds in light and dark. Content pages are free ground (`2026-12-13-content-pages-are-free-ground.md`), so a page-specific background does not need new shared tokens.
 
 ## Rejected
 
-- A CSS gradient behind plain window captures: needs colour literals or new tokens for one page.
-- A slow camera move in the videos: costs bitrate and competes with the state changes the clips show.
+- Warm clay cards (the first version): calm, but nothing in them is about sound or the app.
+- Photographic plates, grainy gradient, kinetic mesh (round 2): borrowed looks, not the app's own.
+- Instrument or mesh with the microphone and its waves pasted on top (round 3): the owner did not want the two combined.
+- Level meter, voice light, photo in the halftone (round 4): the meter reads as a chart, the voice light says little on its own, and the photos bring warm tones onto the page.
+- A CSS gradient behind plain captures: needs colour literals or new tokens for one page.

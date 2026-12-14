@@ -23,3 +23,11 @@ Gate C:
 
 **Verify:** every board image is made from the real shots; no text in the UI is redrawn. The board link works.
 **Stop:** after the round-2 pick. Write the pick into `docs/decisions/` (update the backgrounds decision).
+
+## Changed during execution
+
+- 2026-12-14, after round 2 (photo plates): André approved the six Unsplash photos; four were saved (silk and dunes, light and dark), leaf stayed a stand-in.
+- 2026-12-14, after round 2: "lets iterate on the kinetic mesh and the instrument versions. I do like the idea of included the microphone its sound waves effect as we animate it in th eplatform as well but maybe in combination with the background. Iterate". Round 3 combined the mesh or Instrument with the mic and its waves.
+- 2026-12-14, after round 3: "I didnt mean combining htem. rethink and use a taste skill in a new session /design-taste-frontend as well as the inspuratino links i gave before". Asked what he meant, he chose "Waves ARE the background". Round 4 made four directions where one of the app's sound drawings is the backdrop.
+- 2026-12-14, round 4 pick, in a comment on Grille: "lets use this background and now work on the product video." Decision updated: `docs/decisions/2026-12-14-transcript-showcase-backgrounds.md`. The same comment starts R6: a 3D film that opens on a single grille hole, pulls back to a grid that makes a sound wave, and turns into the app's microphone.
+- The board ran four rounds instead of two, so Gate C stopped at the round-4 pick.
