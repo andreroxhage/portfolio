@@ -7,7 +7,8 @@ Date: 2026-12-14 · Status: active (replaces the warm clay cards of the first ve
 - The cards behind the Transcript app shots use the app's own microphone grille as the surface: the grille's holes curve round the cylinder, and the rows a voice lights glow in the app's call blue, from the middle out. Nothing is pasted on top: no microphone cut-out and no separate wave.
 - The grille is a port of `Grille` in TranscribeKit (`Drawings.swift`), so it moves the way the app does: loudness runs up and down the rows from the middle. Under reduced motion it is one still frame.
 - Light theme: brushed metal. Dark theme: black anodised metal. Inks are graphite and stone plus the call blue. No green (green means clickable) and no coral (coral is the app's record colour and stays inside the window).
-- Every image sits on a background, and the composition changes per shot: window high with the lit rows under it, window off the edges, or no window and just panels. There is also a 1600 × 800 full-screen card.
+- Every image sits on a background, and the composition changes per shot, but each shot has one focus and a clear margin on all sides: a window high with the lit rows under it, or one panel alone. No window runs off the edges, and no shot shows a whole window full of content. There is also a 1600 × 800 full-screen card.
+- The owner on the Grille summary card, with the window off the right and bottom edges: "too much content at once and why no padding?"
 - Windows, panels and crops come from the real captures. No UI text is redrawn.
 - The generator lives outside the repo with the raw footage: `~/Documents/transcript-footage/compose/r3-board/` (`v4.mjs`, `gen4.mjs`). Whether the page bakes the grille into the media or draws it live is settled in R4 of the review round.
 - `PageVideo` stays in `src/app/components/PageVideo.tsx`.
