@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import {
   IconAdjustmentsHorizontal,
@@ -18,7 +18,7 @@ import {
   IconSunrise,
 } from '@tabler/icons-react';
 import { MiddleSection, WideSection } from '@/app/components/ProjectLayout';
-import { ProgressiveMedia } from '@/app/components/ProgressiveMedia';
+import { PageVideo } from '@/app/components/PageVideo';
 import {
   DiagramChip,
   DiagramConnector,
@@ -26,8 +26,6 @@ import {
   DiagramGroup,
   DiagramNode,
 } from '@/app/components/Diagram';
-import { useTheme } from '@/app/contexts/ThemeContext';
-import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 import { Lead, P, SectionHeading } from '@/components/experiment/Prose';
 import { cn } from '@/lib/utils';
 
@@ -244,85 +242,6 @@ const mediaFrame =
 const mediaCaption =
   'mt-3 text-balance text-center text-sm text-surface-dark-muted';
 
-// One entry per theme. The .dark class on <html> hides the other.
-const themeVariants = [
-  { theme: 'light', className: 'dark:hidden' },
-  { theme: 'dark', className: 'hidden dark:block' },
-] as const;
-
-type Theme = (typeof themeVariants)[number]['theme'];
-
-// A looping clip. Until the client knows the theme, only posters render (one
-// per theme for a themed clip, and the .dark class hides the other), which
-// keeps SSR and hydration in sync without a flash. After that, only the
-// active theme's ProgressiveMedia mounts, so only one MP4 downloads. With
-// reduced motion it gets no video at all and shows its poster.
-function PageVideo({
-  name,
-  themed = false,
-  aspectRatio,
-  alt,
-  caption,
-  priority = false,
-}: {
-  name: string;
-  themed?: boolean;
-  aspectRatio: string;
-  alt: string;
-  caption: string;
-  priority?: boolean;
-}) {
-  const { resolvedTheme, mounted } = useTheme();
-  const reducedMotion = useReducedMotion();
-  // useReducedMotion starts false and reads the real value in an effect. This
-  // page loads lazily, after the theme has mounted, so wait for this
-  // component's own first effect too: by then the motion preference is known
-  // and a reduced-motion visitor never gets a <video> or its MP4 request.
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
-  const file = (theme: Theme) => `${MEDIA}/${name}${themed ? `-${theme}` : ''}`;
-  const active = file(resolvedTheme);
-  const posters = themed ? themeVariants : [themeVariants[0]];
-
-  return (
-    <figure>
-      <div role="img" aria-label={alt}>
-        {mounted && ready ? (
-          <ProgressiveMedia
-            key={active}
-            videoSrc={reducedMotion ? undefined : `${active}.mp4`}
-            imageSrc={`${active}-poster.webp`}
-            imageAlt=""
-            aspectRatio={aspectRatio}
-            sizes="(max-width: 896px) 100vw, 896px"
-            priority={priority}
-            outline={false}
-            className="border border-foreground/10"
-          />
-        ) : (
-          posters.map(({ theme, className }) => (
-            <div
-              key={theme}
-              className={cn(mediaFrame, themed && className)}
-              style={{ aspectRatio }}
-            >
-              <Image
-                src={`${file(theme)}-poster.webp`}
-                alt=""
-                fill
-                priority={priority}
-                sizes="(max-width: 896px) 100vw, 896px"
-                className="object-contain"
-              />
-            </div>
-          ))
-        )}
-      </div>
-      <figcaption className={mediaCaption}>{caption}</figcaption>
-    </figure>
-  );
-}
-
 type StillImage = {
   src: string;
   alt: string;
@@ -459,7 +378,7 @@ export default function VarvContent() {
       {/* The whole loop in one clip */}
       <WideSection className="mb-20">
         <PageVideo
-          name="varv-loop-wide"
+          src={`${MEDIA}/varv-loop-wide`}
           themed
           aspectRatio="16/9"
           priority
@@ -602,7 +521,7 @@ export default function VarvContent() {
 
       <MiddleSection className="mb-20 space-y-12">
         <PageVideo
-          name="cmdk-jump"
+          src={`${MEDIA}/cmdk-jump`}
           aspectRatio="16/10"
           alt="Screen recording of the ⌘K palette jumping to the workout library"
           caption="⌘K jumps to any page, recent session or review."

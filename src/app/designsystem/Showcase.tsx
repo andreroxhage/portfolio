@@ -50,6 +50,7 @@ import ImageFader from '@/app/components/ImageFader';
 import { ListRow } from '@/app/components/ListRow';
 import MagneticWrapper from '@/app/components/MagneticWrapper';
 import MobilePhotoCollage from '@/app/components/MobilePhotoCollage';
+import { PageVideo } from '@/app/components/PageVideo';
 import { ProgressiveMedia } from '@/app/components/ProgressiveMedia';
 import ProjectBreadcrumb from '@/app/components/ProjectBreadcrumb';
 import ProjectHeader from '@/app/components/ProjectHeader';
@@ -607,6 +608,21 @@ export function Showcase() {
               rounded
               className="max-w-md"
             />
+          </Entry>
+          <Entry
+            name="PageVideo"
+            file="src/app/components/PageVideo.tsx"
+            use="Looping clip with a caption on a content page. One MP4 per theme with themed; posters only with reduced motion."
+          >
+            <div className="max-w-md">
+              <PageVideo
+                src="/resource/projects/transcript/naming"
+                themed
+                aspectRatio="16/10"
+                alt="Typing a name for a speaker in Transcript"
+                caption="A caption under the clip."
+              />
+            </div>
           </Entry>
           <Entry
             name="ProjectBreadcrumb"

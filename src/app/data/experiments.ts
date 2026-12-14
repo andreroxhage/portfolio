@@ -11,6 +11,7 @@ export const experimentRegistry: ExperimentMeta[] = [
       'Client meetings and research interviews should never leave my Mac. So I designed my own transcription app around how I do research, and shipped it one written plan at a time',
     date: '2026',
     tags: ['Interaction Design', 'System Design'],
+    posterImage: '/resource/projects/transcript/transcript-light.webp',
     repoUrl: 'https://github.com/andreroxhage/transcript',
     download: {
       label: 'Download for Mac',

@@ -286,6 +286,7 @@ No page uses the `Button` primitive. Buttons on screen are styled where they are
 | `OceanTransitionLoader`                        | `OceanTransition/OceanTransitionLoader.tsx` | Lazy loader; import this one                                   |
 | `PhotoCollage`                                 | `PhotoCollage/PhotoCollage.tsx`             | Hand-placed photo collage on desktop                           |
 | `ProgressiveMedia`                             | `ProgressiveMedia.tsx`                      | Image or video that loads blur-up                              |
+| `PageVideo`                                    | `PageVideo.tsx`                             | Looping clip with a caption on a content page, light and dark variants; posters only with reduced motion |
 | `ProjectBreadcrumb`                            | `ProjectBreadcrumb.tsx`                     | Breadcrumb on the shadcn primitive. Not imported               |
 | `ProjectHeader`                                | `ProjectHeader.tsx`                         | Title block of a project page, with the brand title colour     |
 | `MiddleSection`, `WideSection`, `SectionHeading`, `ProjectImage` | `ProjectLayout.tsx`       | Layout parts for detail-page content                           |

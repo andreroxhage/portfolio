@@ -72,3 +72,26 @@ With Playwright: the page at 390 and 1440, light and dark; then with reduced mot
 ## Then stop
 
 Show the screenshots and the file list with sizes. After my yes: merge into `feat/transcript-page`, push, give me the preview URL. Commit style `feat: …`. No push to `main`.
+
+## Changed during execution
+
+Status: done (2026-12-14), merged into `feat/transcript-page`. Autonomous mode: no design message, no gate; every choice below is "assumed (autonomous mode)".
+
+- 2026-12-14 · decision 1 and Ask me 1: one direction, "desk light". A warm card with a soft lamp light top left, a clay glow behind the window low right, fine static grain, and a two-layer shadow under the window. Light: cream to clay. Dark: umber with a dim ember glow. No published direction boards.
+- 2026-12-14 · decision 2: earth tones only, baked into the media. No green, no coral outside the window, no CSS gradient and no new token. Decision file: `docs/decisions/2026-12-14-transcript-showcase-backgrounds.md`.
+- 2026-12-14 · decision 3 and Ask me 2: window static on the card, no camera move. Loops at the clip's own length (12 to 20 s). No cursor (02's background input has none). Poster is the clip's last frame, so reduced motion shows the result.
+- 2026-12-14 · decision 4: ffmpeg overlay on a rendered background (`~/Documents/transcript-footage/compose/compose.sh`). The MOVs have no alpha, so the window's corners are cut with the alpha of a still of the same mode. Reproducible in about 40 s; no browser recording needed.
+- 2026-12-14 · decision 5: card 1920 × 1200 (16:10), window 1600 × 950. Stills WebP q82, budget 150 KB (largest 115 KB). MP4 H.264, CRF 26, 30 fps, no audio, faststart, budget 1 MB (largest 842 KB). Every file has a light and a dark card; videos shot in one mode keep that window in both.
+  - A `transcript-{light,dark}.webp` (09), B `transcribe-*` (07, light window), C `naming-*` (10, light window), D `summary-*.webp` (12), E `anonymize-*` (15, dark window), F `sample-*` (03, light window). Videos: `<name>-<theme>.mp4` and `-poster.webp`.
+- 2026-12-14 · `PageVideo` moved from `varv.tsx` to `src/app/components/PageVideo.tsx` (`src` prop instead of `name`), since a second page uses it (`.claude/rules/design-system.md:26`). Added to `DESIGN.md` section 9 and `/designsystem`. Varv renders the same.
+- 2026-12-14 · stills use a page-local `Still` in `transcript.tsx`: two images, the `.dark` class hides one, no theme state. Radius 20px for stills and videos, like varv's clips, so the page has one media edge (not 40px for videos).
+- 2026-12-14 · home card `posterImage`: `transcript-light.webp`. `showInPreview` stays false for 06.
+- 2026-12-14 · alt text rewritten for B and F to match the footage (B transcribes a file, F is Try a Sample). Captions untouched.
+- 2026-12-14 · built inline, not by subagents: one script and three small file edits.
+- 2026-12-14 · verified: lint (only the old `ProjectCardDesktop.tsx` warning), tsc and build pass. Playwright on the production build: 1440 and 390, light and dark; only the active theme's MP4s load; with reduced motion, 0 `<video>` and 0 `.mp4` requests. Shots in the conductor's notes folder, `05-shots/`.
+
+### For 06
+
+- Slot B's caption says "Record, stop, and the transcript is written offline", but the clip transcribes an existing file (record was dropped in 02). Reword the caption or accept it.
+- Clip B (07) shows Whisper's raw output: "Speaker 1/2" and once "Tidual" for Tidewell. The stills show the fixed text.
+- Set `showInPreview: true` at launch; the poster is in place.

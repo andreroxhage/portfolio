@@ -1,18 +1,42 @@
 import React from 'react';
+import Image from 'next/image';
 import { MiddleSection, WideSection } from '@/app/components/ProjectLayout';
+import { PageVideo } from '@/app/components/PageVideo';
 import { Lead, P, SectionHeading } from '@/components/experiment/Prose';
 
-// Media slots hold a plain box at the final aspect ratio until items 02 and 05
-// deliver the footage. Each keeps its alt text, so the page reads the same.
-function MediaSlot({ alt, caption }: { alt: string; caption: string }) {
+// The app window on a warm card, one per theme (unit 05, compose script in
+// ~/Documents/transcript-footage/compose/). Why the gradients are baked in:
+// docs/decisions/2026-12-14-transcript-showcase-backgrounds.md.
+const MEDIA = '/resource/projects/transcript';
+
+// A still with a light and a dark card. The .dark class on <html> hides the
+// other one, so it needs no theme state and never flashes.
+function Still({
+  name,
+  alt,
+  caption,
+  priority = false,
+}: {
+  name: string;
+  alt: string;
+  caption: string;
+  priority?: boolean;
+}) {
   return (
     <figure>
-      <div
-        role="img"
-        aria-label={alt}
-        className="w-full rounded-[20px] corner-squircle border border-dashed border-foreground/20 bg-secondary"
-        style={{ aspectRatio: '16/10' }}
-      />
+      <div className="relative w-full overflow-hidden rounded-[20px] corner-squircle border border-foreground/10 aspect-[16/10]">
+        {(['light', 'dark'] as const).map(theme => (
+          <Image
+            key={theme}
+            src={`${MEDIA}/${name}-${theme}.webp`}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes="(max-width: 896px) 100vw, 896px"
+            className={theme === 'light' ? 'dark:hidden' : 'hidden dark:block'}
+          />
+        ))}
+      </div>
       <figcaption className="mt-3 text-balance text-center text-sm text-surface-dark-muted">
         {caption}
       </figcaption>
@@ -42,7 +66,9 @@ export default function TranscriptContent() {
       </MiddleSection>
 
       <WideSection className="mb-20">
-        <MediaSlot
+        <Still
+          name="transcript"
+          priority
           alt="A meeting transcript in Transcript, with each turn under a named speaker"
           caption="A transcript with named speakers, made on the Mac."
         />
@@ -69,11 +95,15 @@ export default function TranscriptContent() {
       </MiddleSection>
 
       <MiddleSection className="mb-20 space-y-12">
-        <MediaSlot
-          alt="Recording a meeting, then the transcript being written on the Mac"
+        <PageVideo
+          src={`${MEDIA}/transcribe`}
+          themed
+          aspectRatio="16/10"
+          alt="Transcribing a recording on the Mac: the progress, then the transcript with each turn under its speaker"
           caption="Record, stop, and the transcript is written offline."
         />
-        <MediaSlot
+        <Still
+          name="summary"
           alt="A short local summary above the transcript"
           caption="The summary comes from a model that runs on the Mac too."
         />
@@ -120,11 +150,17 @@ export default function TranscriptContent() {
       </MiddleSection>
 
       <MiddleSection className="mb-20 space-y-12">
-        <MediaSlot
+        <PageVideo
+          src={`${MEDIA}/naming`}
+          themed
+          aspectRatio="16/10"
           alt="Typing a name for a speaker, and every turn of that speaker updating"
           caption="Name a speaker once and the whole transcript follows."
         />
-        <MediaSlot
+        <PageVideo
+          src={`${MEDIA}/anonymize`}
+          themed
+          aspectRatio="16/10"
           alt="The same transcript before and after Anonymize, with people, companies and places replaced by labels"
           caption="Anonymize writes a separate copy that is safe to share."
         />
@@ -146,8 +182,11 @@ export default function TranscriptContent() {
       </MiddleSection>
 
       <MiddleSection className="mb-20">
-        <MediaSlot
-          alt="First launch, with Try a Sample ready"
+        <PageVideo
+          src={`${MEDIA}/sample`}
+          themed
+          aspectRatio="16/10"
+          alt="Try a Sample on the start screen, then the sample meeting transcribed with its speakers"
           caption="Try a Sample shows what it does before you record anything."
         />
       </MiddleSection>
