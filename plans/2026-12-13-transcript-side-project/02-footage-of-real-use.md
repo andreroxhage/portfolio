@@ -60,3 +60,37 @@ Look at every still yourself and confirm: no real name, file or folder of the ow
 ## Then stop
 
 Show the contact sheet and a list of videos with their lengths. No commit, no push. Remove the made-up projects from Transcript only when I say so.
+
+## Changed during execution
+
+Run 2026-12-13/14 in autonomous mode. Footage: `~/Documents/transcript-footage/` (`SHOTS.md`, `raw/`, `contact-sheet.png`).
+
+- **Ask me 1, assumed (autonomous mode):** three made-up projects, shown in the app as Marlowe Bank, Tidewell study and Copperleaf
+  (folders Marlowe Bank onboarding, Tidewell booking study, Copperleaf design system). Nine scripted meetings voiced with macOS
+  `say` (`audio/make-audio.sh`); every person, company and place is invented. Shot list in `SHOTS.md`.
+- **App:** built from the public v1.0.0 tag (`51895d1`) into `~/Applications/Transcript Demo/Transcript.app`
+  (`build.sh` needs the app to be named `Transcript.app`), with its own bundle id `com.andreroxhage.transcript.demo.run`.
+  The plain `.run` copy shares the owner's Application Support folder and default library, so the demo copy got its own
+  defaults domain and a seeded project list that holds only the made-up projects. The owner's app, library and recordings
+  were never opened. No tracked file in the transcribe repo changed.
+- **Project names shortened** in the app (the long names were cut off in the sidebar); folders keep the long names.
+- **Light and dark per app, not system-wide:** `NSRequiresAquaSystemAppearance` / `AppleInterfaceStyle` in the demo app's
+  domain, so the owner's system appearance never changed.
+- **Second monitor, in the background (owner's request mid-run):** the window sits on the built-in display; all input went
+  through background accessibility actions. Two app launches took keyboard focus for a moment before `launch.sh` was changed
+  to `open -g`.
+- **Video:** a ScreenCaptureKit window recorder (`tools/record-window`). macOS draws a "window sharing" badge over the traffic
+  lights while recording; that corner is covered with the same corner from a clean still of the same mode. Cursor movement is
+  not natural (background input), so the videos show state changes, not a moving pointer.
+- **Onboarding:** the overlay closes on any background input, so only the welcome step (01) is shot live. 02 and 03 show
+  Try a Sample from the File menu instead of from the onboarding's last step.
+- **Record dropped (06):** the demo copy has no microphone permission, and granting it needs a system prompt. Slot B uses 07
+  (transcribing an existing recording) and 08 instead. Takes for 07 and 10 were reshot after the first takes showed no change.
+- **Added 16 anonymize-check** (light, dark): the names the local model found, before the copy is written.
+- **15 anonymize is cut:** the model takes about 20 s to find names; the video jumps over the waits to stay at 15 s.
+- **Transcript fixes:** Whisper wrote "Tidual" for Tidewell in Interview 4 (also with "Tidewell" in Vocabulary); the word was
+  fixed in the transcript file for the stills. The second star (1:34) and its Highlights quote were added in the file.
+  Video 10 shows the fixed text.
+- **Known limits:** 05 projects is the Settings window (1200 × 1800 px, not 16:10) and its folder paths show
+  `~/Documents/transcript-footage/library/...`. 01-dark has coloured traffic lights (window active); the rest are grey.
+- The made-up projects stay in the demo app until the owner says to remove them.
