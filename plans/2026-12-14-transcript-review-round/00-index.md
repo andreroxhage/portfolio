@@ -70,3 +70,16 @@ R1 and R2 run now. R3 starts now. R6's storyboard can start as soon as C is pick
 - All units merge into `feat/transcript-page`. Only R7 pushes to `main`, after André says "launch".
 - Made-up English data only (unit 02's demo projects). Never André's library or recordings.
 - `docs/decisions/` gets a file for the chosen background treatment and for the video approach.
+
+## Changed during execution
+
+- 2026-12-14, André's answers to the first gates:
+  - Gate A (install): "Yes, keep Demo for now". R1 done by the conductor the same day: v1.0.0 (build 202612131254)
+    is installed at `~/Applications/Transcript.app`, byte-identical to the release, and the signature verifies. The
+    0.1 app and `/Users/Shared/Transcript-test/` are in the Trash. `~/Library/Application Support/Transcript/` was
+    not touched. The Demo copy stays until R7.
+  - Gate B (tags): "Design Engineering · On-device AI". Set in `src/app/data/experiments.ts`.
+  - Higgsfield: "Code video, Higgsfield for plates". R6 uses Remotion over real footage. Higgsfield makes only
+    texture plates and b-roll, once André adds its connector and a plan.
+  - Home video: "Upload to R2 + Neon". R5 uploads the clip to the R2 bucket and adds a Neon row, the same path as the
+    other projects. It shows André the exact row and object key before it writes.
