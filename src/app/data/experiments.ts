@@ -12,6 +12,10 @@ export const experimentRegistry: ExperimentMeta[] = [
     date: '2026',
     tags: ['Interaction Design', 'System Design'],
     repoUrl: 'https://github.com/andreroxhage/transcript',
+    download: {
+      label: 'Download for Mac',
+      note: 'Free · Mac with Apple silicon · macOS 26 or later',
+    },
     order: 0,
     type: 'experiment',
     // Item 06 turns this on at launch

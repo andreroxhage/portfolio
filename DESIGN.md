@@ -291,7 +291,7 @@ No page uses the `Button` primitive. Buttons on screen are styled where they are
 | `MiddleSection`, `WideSection`, `SectionHeading`, `ProjectImage` | `ProjectLayout.tsx`       | Layout parts for detail-page content                           |
 | `ProjectsPageContent`                          | `ProjectsPageContent.tsx`                   | Old projects page body. Not imported                           |
 | `QueryProvider`                                | `QueryProvider.tsx`                         | React Query provider in the root layout                        |
-| `RepoHeaderLink`, `RepoCallout`                | `RepoLink.tsx`                              | Link to a GitHub repository: next to a title, or as a callout  |
+| `RepoHeaderLink`, `RepoCallout`, `DownloadLink` | `RepoLink.tsx`                             | Link to a GitHub repository: next to a title, or as a callout. `DownloadLink` is the primary Download button under an experiment title, shown when the registry entry has `download` |
 | `IsometricStack`                               | `SVGgraphics/IsometricStack.tsx`            | Isometric card stack with a spring hover                       |
 | `SimpleList`                                   | `SimpleList.tsx`                            | The list on `/work`                                            |
 | `ThemeToggle`                                  | `ThemeToggle.tsx`                           | Light and dark switch                                          |

@@ -1,9 +1,13 @@
 import React from 'react';
-import { IconArrowUpRight, IconBrandGithub } from '@tabler/icons-react';
+import {
+  IconArrowUpRight,
+  IconBrandGithub,
+  IconDownload,
+} from '@tabler/icons-react';
 import { cn } from '@/lib/utils';
 
 // "github.com/owner/repo" -> "owner/repo"
-function repoPath(url: string) {
+export function repoPath(url: string) {
   return url
     .replace(/^https?:\/\/(www\.)?github\.com\//, '')
     .replace(/\/$/, '');
@@ -44,6 +48,41 @@ export function RepoHeaderLink({
         aria-hidden
         className="hidden sm:inline transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
       />
+    </a>
+  );
+}
+
+// Primary action under an experiment title: downloads the newest release
+// through /api/download/<slug>. A plain <a>: the route answers with a
+// redirect to a file, not a page Next.js can route to.
+export function DownloadLink({
+  href,
+  label,
+  appName,
+  className,
+}: {
+  href: string;
+  label: string;
+  appName: string;
+  className?: string;
+}) {
+  return (
+    <a
+      href={href}
+      aria-label={`${label} (${appName}, zip)`}
+      className={cn(
+        'group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[12px] corner-squircle bg-primary px-4 py-2 font-medium tracking-tight text-primary-foreground hover:bg-primary-600 transition-colors duration-200',
+        focusRing,
+        className
+      )}
+    >
+      <IconDownload
+        size={20}
+        stroke={1.5}
+        aria-hidden
+        className="transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+      />
+      {label}
     </a>
   );
 }

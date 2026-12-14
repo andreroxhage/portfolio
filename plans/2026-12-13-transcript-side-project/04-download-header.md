@@ -77,3 +77,18 @@ With Playwright on `npm run dev`: screenshots of `/work/experiment/transcript` a
 ## Then stop
 
 Show the screenshots and the `docs/decisions/` file. After my yes: merge into `feat/transcript-page`, push that branch, give me the preview URL. Commit style `feat: …`. No push to `main`.
+
+## Changed during execution
+
+Status: done (2026-12-14), merged into `feat/transcript-page`.
+
+- 2026-12-14 · assumed (autonomous mode), decision 0: route as decided. Cache 1 hour through `fetch`'s `next.revalidate`, no token (`shortcut:` comment in the route). The repo comes from the entry's `repoUrl`. Fallback is a 302 to `<repo>/releases/latest`. The route only follows a `browser_download_url` on `https://github.com/`. 404 for a slug without `download` or without `repoUrl`.
+- 2026-12-14 · assumed, decision 1: `download?: { label, note }`. No `url`: it is always `/api/download/<slug>`. `note` lives in the registry, since requirements differ per app and cannot be derived. Transcript: "Download for Mac" and "Free · Mac with Apple silicon · macOS 26 or later".
+- 2026-12-14 · assumed, decision 2: a new row under the title with Download (primary) and the GitHub link (secondary, icon-only below `sm`), the note under both. Entries without `download` keep GitHub on the title row, unchanged.
+- 2026-12-14 · assumed, decision 3: phones see the same button and label; "for Mac" and the note say who it is for.
+- 2026-12-14 · assumed, decision 4 and Ask me 2: the end-of-page `RepoCallout` stays as it is.
+- 2026-12-14 · assumed, decision 5: no Open Anyway line in the header.
+- 2026-12-14 · assumed, decision 6 and Ask me 1: no sketches published; the owner asked for no questions, so the build went straight to the layout above. The owner iterates after 06's preview.
+- 2026-12-14 · `DownloadLink` lives in `RepoLink.tsx` (shares the focus ring and `repoPath`), not a new file. Accessible name: "Download for Mac (Transcript, zip)". Plain `<a>`, not `next/link`, because the target is a redirect to a file.
+- 2026-12-14 · built inline, not by subagents: five small edits. Decision file: `docs/decisions/2026-12-14-experiment-download-header.md`.
+- 2026-12-14 · verified: lint (one old warning in `ProjectCardDesktop.tsx`), tsc and build pass. `curl` gives 302 to `…/v1.0.0/Transcript-1.0.0.zip`; `varv` gives 404; a broken `repoUrl` gives 302 to the releases page. Playwright: transcript, varv and meal-planning-agents at 390 and 1440, light and dark, reduced motion on; `/designsystem` entry. Download click fires a download of `Transcript-1.0.0.zip`. Tab order Download then GitHub, 2px outline ring. Button is 44px tall.

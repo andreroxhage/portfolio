@@ -4,7 +4,11 @@ import { motion } from 'framer-motion';
 import { experimentRegistry } from '@/app/data/experiments';
 import WorkNavigation from '@/app/components/WorkNavigation';
 import WorkBreadcrumb from '@/app/components/WorkBreadcrumb';
-import { RepoCallout, RepoHeaderLink } from '@/app/components/RepoLink';
+import {
+  DownloadLink,
+  RepoCallout,
+  RepoHeaderLink,
+} from '@/app/components/RepoLink';
 import { DURATION, EASING, STAGGER } from '@/app/lib/motion';
 import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 import { experimentContentMap as contentMap } from '@/app/work/experiment/content-map';
@@ -45,8 +49,27 @@ export default function ExperimentPageClient({ slug }: { slug: string }) {
           >
             {experiment.title}
           </motion.h1>
-          {experiment.repoUrl && <RepoHeaderLink url={experiment.repoUrl} />}
+          {experiment.repoUrl && !experiment.download && (
+            <RepoHeaderLink url={experiment.repoUrl} />
+          )}
         </div>
+        {experiment.download && (
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <DownloadLink
+                href={`/api/download/${slug}`}
+                label={experiment.download.label}
+                appName={experiment.title}
+              />
+              {experiment.repoUrl && (
+                <RepoHeaderLink url={experiment.repoUrl} />
+              )}
+            </div>
+            <p className="text-sm text-surface-dark-muted">
+              {experiment.download.note}
+            </p>
+          </div>
+        )}
       </header>
 
       <Suspense
