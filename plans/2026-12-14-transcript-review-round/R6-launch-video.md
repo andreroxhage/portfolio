@@ -11,6 +11,14 @@ Approach (decision for `docs/decisions/`):
 - **Recommended:** code-driven with Remotion (React video) from the real screen recordings and stills: kinetic type
   beats from the page's copy, zoom-ins with motion blur on the real window, one cursor, end card with "Download for Mac".
   UI text stays real and sharp. Remotion is a dev dependency in a separate folder, not in the site bundle.
+- **HTML replicas for the close-ups (André, 2026-12-14):** rebuild a few parts of the UI in HTML/CSS (speaker
+  pill and name field, the star, the Anonymize labels "Person A / Company B", the summary list, the progress %), so
+  extreme zooms stay vector-sharp and every detail can animate (typing, a label swapping, a tick drawing in). Match
+  the real app 1:1 against the raw shots; wide shots stay real footage.
+- **Blender for 3D (André, 2026-12-14):** 3D shots in Transcript's Instrument language, e.g. the microphone and the
+  turntable from the app turned into real objects, the Mac window floating in a lit scene. Rendered as clips or
+  image sequences and cut into the Remotion timeline. Blender must be installed (`brew install --cask blender`, with
+  André's yes).
 - **Higgsfield, optional:** texture plates and short b-roll (paper, studio light, a turntable) only, never UI shots.
   Needs André's account and the Higgsfield connector; test one clip before relying on it.
 
