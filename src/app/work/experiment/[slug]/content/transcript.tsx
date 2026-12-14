@@ -50,18 +50,22 @@ export default function TranscriptContent() {
       {/* Hook */}
       <MiddleSection className="mb-10 space-y-4">
         <Lead>
-          I design by writing things down: who a product is for, what each
-          screen has to do, and the rules the build must follow. Transcript is
-          where I tried that on a whole product of my own, with me as its only
-          user. It&apos;s an offline transcription app for Mac, made with Ludwig
-          Cederberg.
+          I want my design decisions to rest on data. I collect, analyze, build
+          and iterate. Transcript is a product of my own where I ran that loop
+          from the first need to the release. It&apos;s an offline
+          transcription app for Mac, made with Ludwig Cederberg.
         </Lead>
         <P>
-          It started with a need from my own work. I record client meetings,
-          user research interviews and conversations with advisers, and none of
-          that audio should go to a cloud service. I needed transcripts I could
-          trust and share, made without anything leaving my Mac. The first
-          commit landed on 6 November 2026.
+          I&apos;m a fan of the meeting transcripts in Notion, Google Meet and
+          Granola. But many of my meetings can&apos;t go to a cloud service.
+          Client meetings, user research interviews and talks with advisers
+          have to stay compliant. It also builds trust. When I say I record a
+          meeting only for my own notes, and that the transcript is anonymized
+          and stays on my Mac, people find it much easier to say yes.
+        </P>
+        <P>
+          So the text comes from Whisper, an open-source speech model that runs
+          on the Mac itself. Nothing has to leave the room.
         </P>
       </MiddleSection>
 
@@ -88,9 +92,12 @@ export default function TranscriptContent() {
           short summary.
         </P>
         <P>
-          Being right mattered more than being fast. Transcript writes the text
-          after the recording ends, not live, and every view is there to help me
-          check and fix what was heard.
+          The accuracy isn&apos;t perfect, and it&apos;s still worth it. I stay
+          compliant, I don&apos;t take notes by hand, and I can give the meeting
+          my full attention. I also kept the app small on purpose, because more
+          features don&apos;t make a better tool. Old analog radios and vinyl
+          players inspired the look, with records and microphones as metaphors
+          for what the app does. That made it more fun to use, too.
         </P>
       </MiddleSection>
 
@@ -111,41 +118,37 @@ export default function TranscriptContent() {
 
       {/* How the work was run */}
       <MiddleSection className="mb-20 space-y-4">
-        <SectionHeading>Working from written plans</SectionHeading>
+        <SectionHeading>From meeting to decision</SectionHeading>
         <P>
-          I ran the project as sprints. Each one began as a written plan with
-          the goal, the decisions and what done looks like. Agent sessions built
-          from that plan, and I reviewed what came back. By the release the repo
-          held 444 commits.
+          In my current team, every project has a docs repo. Research notes,
+          user journeys, open questions and decisions live there as numbered
+          items, each with its source. The whole team works from it, and so do
+          our AI agents, which read the same files before they build anything.
         </P>
         <P>
-          I tried a look called Aurora, with gradients and glows, and threw it
-          away. On a design canvas I picked another direction, the Instrument: a
-          quiet machine where what you press stands up and what you read sits on
-          paper. Every screen became a board, and a script checks the built app
-          against 79 of them, one to one.
-        </P>
-        <P>
-          I also wrote my taste down as rules. When I caught the app
-          overexplaining itself, one rule became &ldquo;Show, don&apos;t
-          explain&rdquo;. A screen has to be clear from its controls and labels
-          alone, without hint lines that teach the flow.
+          Meetings are the raw material. An interview becomes a research note
+          where participants are codes like P01, and what we agree on becomes a
+          decision that points back to the meeting it came from. Transcript is
+          made for that step, with starred quotes, a summary of decisions and
+          action items, and an anonymized copy that is safe to put in the repo.
+          I built the app the same way, one written plan and decision at a
+          time.
         </P>
       </MiddleSection>
 
       {/* Measuring */}
       <MiddleSection className="mb-10 space-y-4">
-        <SectionHeading>Measuring instead of guessing</SectionHeading>
+        <SectionHeading>Tested on real meetings</SectionHeading>
         <P>
-          Naming a speaker was slow on long meetings, so I measured it before
-          changing anything. Each key took 85 ms. Now it takes 6 ms, and a check
-          keeps it there.
+          I ran Anonymize on my own real transcripts, in a private copy, and
+          looked at what it left in. Companies, places and names in other
+          spellings slipped through, so I fixed those leaks one by one.
         </P>
         <P>
-          Privacy got the same treatment. I ran Anonymize on my own real
-          transcripts, in a private copy, and looked at what it left in.
-          Companies, places and names in other spellings slipped through, so I
-          fixed those leaks one by one.
+          Whisper Large v3 Turbo writes the text, and a small open model writes
+          the summaries. Both run on the Mac. Small, specialized models like
+          these get better every few months, and each step makes every
+          transcript better without changing how the app works.
         </P>
       </MiddleSection>
 
@@ -168,10 +171,12 @@ export default function TranscriptContent() {
 
       {/* Shipping */}
       <MiddleSection className="mb-10 space-y-4">
-        <SectionHeading>Cutting to ship</SectionHeading>
+        <SectionHeading>Shipping version 1.0</SectionHeading>
         <P>
-          Shipping meant cutting. I deleted the iPhone app and renamed the app
-          from Transcribe to Transcript.
+          We had a bigger vision too. A prototype iPhone app recorded the
+          meeting, sent it encrypted over Wi-Fi to the Mac when you turned that
+          on, and got the finished transcript back. We left it out of version
+          1.0 to ship a Mac app we trust first.
         </P>
         <P>
           Version 1.0 came out on 13 December 2026. It&apos;s a signed zip on
@@ -195,13 +200,13 @@ export default function TranscriptContent() {
       <MiddleSection className="mb-20 space-y-4">
         <SectionHeading>What I learned</SectionHeading>
         <P>
-          Looking back, the most useful thing I made was the context: the notes
-          on who the app is for, the design rules and the written plans. With
-          that written down, agents could build fast and still build the right
-          thing, and I could change direction without losing what I had decided.
-          When AI does more of the building, that context is where my design
-          work goes. I&apos;m curious how far it carries on a product with more
-          users than me.
+          Looking back, the most useful thing I made was the context. The notes
+          on who the app is for, the design rules and the written plans let
+          agents build fast and still build the right thing, and I could change
+          direction without losing what I had decided. That is also what the
+          app is for. Transcripts of real meetings give me the full context to
+          design and build from. And as local AI models get better, every
+          transcript will too.
         </P>
         <P>Transcript is made by André Roxhage and Ludwig Cederberg.</P>
       </MiddleSection>
