@@ -43,6 +43,13 @@ export interface ExperimentMeta {
   tags?: string[];
   // Public source code, linked from the page header and footer
   repoUrl?: string;
+  // An app to download: the header gets a primary Download button that
+  // fetches the newest release .zip of repoUrl via /api/download/<slug>
+  download?: {
+    label: string;
+    // Requirements line under the button
+    note: string;
+  };
   order: number;
   type: 'experiment';
 }

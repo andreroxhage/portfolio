@@ -59,7 +59,11 @@ import {
   SectionHeading,
   WideSection,
 } from '@/app/components/ProjectLayout';
-import { RepoCallout, RepoHeaderLink } from '@/app/components/RepoLink';
+import {
+  DownloadLink,
+  RepoCallout,
+  RepoHeaderLink,
+} from '@/app/components/RepoLink';
 import IsometricStack from '@/app/components/SVGgraphics/IsometricStack';
 import VideoLoadingAnimation from '@/app/components/VideoLoadingAnimation';
 import WorkBreadcrumb from '@/app/components/WorkBreadcrumb';
@@ -649,12 +653,25 @@ export function Showcase() {
             use="React Query provider in the root layout. Nothing to see."
           />
           <Entry
-            name="RepoHeaderLink, RepoCallout"
+            name="RepoHeaderLink, RepoCallout, DownloadLink"
             file="src/app/components/RepoLink.tsx"
-            use="Link to a GitHub repository: next to a title, or as a callout."
+            use="Link to a GitHub repository: next to a title, or as a callout. DownloadLink is the primary Download button an experiment header shows when its registry entry has download."
           >
             <div className="flex flex-col gap-4">
               <RepoHeaderLink url="https://github.com/andreroxhage" />
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <DownloadLink
+                    href="/api/download/transcript"
+                    label="Download for Mac"
+                    appName="Transcript"
+                  />
+                  <RepoHeaderLink url="https://github.com/andreroxhage/transcript" />
+                </div>
+                <p className="text-sm text-surface-dark-muted">
+                  Free · Mac with Apple silicon · macOS 26 or later
+                </p>
+              </div>
               <RepoCallout url="https://github.com/andreroxhage" />
             </div>
           </Entry>
