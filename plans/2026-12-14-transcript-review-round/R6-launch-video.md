@@ -8,6 +8,7 @@ Hook → Integration → Demo → Outro, huge zooms on one control, typing in re
 Transcript's tone. Frames from both are in `index` §Facts.
 
 Approach (decision for `docs/decisions/`):
+
 - **Recommended:** code-driven with Remotion (React video) from the real screen recordings and stills: kinetic type
   beats from the page's copy, zoom-ins with motion blur on the real window, one cursor, end card with "Download for Mac".
   UI text stays real and sharp. Remotion is a dev dependency in a separate folder, not in the site bundle.
