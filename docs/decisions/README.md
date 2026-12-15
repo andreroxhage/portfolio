@@ -44,3 +44,4 @@ Keep it to about 150 words. A list of cases may make it longer.
 | 2026-12-13 | [Owner review: footer headings and the card shadow](2026-12-13-owner-review-footer-headings-and-card-shadow.md) |
 | 2026-12-14 | [The experiment download header and route](2026-12-14-experiment-download-header.md) |
 | 2026-12-14 | [Transcript showcase: the app window on baked warm cards](2026-12-14-transcript-showcase-backgrounds.md) |
+| 2026-12-15 | [The launch film: Remotion timeline, HTML UI, one Blender shot](2026-12-15-launch-film-pipeline.md) |

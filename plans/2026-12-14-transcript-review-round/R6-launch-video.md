@@ -29,3 +29,7 @@ Script idea for the hook: "Some meetings can't leave the room." → record → n
 Gate F: rough cut (720p) with one question per open choice; then the final at 1080p and 4K master.
 
 **Verify:** final MP4 under 8 MB at 1080p for the page; captions file; poster frame; reduced motion shows the poster.
+
+## Changed during execution
+
+- 2026-12-15: the approach above is replaced by `plans/2026-12-15-launch-film/spec.md` (grill rounds 1 and 2, André: "yes to all"). The UI is rebuilt in HTML, not filmed; Blender makes one opening shot; no end card or CTA. Decision: `docs/decisions/2026-12-15-launch-film-pipeline.md`. The Verify list above still holds.
