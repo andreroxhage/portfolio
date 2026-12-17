@@ -1,10 +1,11 @@
 /* The planned agent access (MCP) figure for the Transcript page, copied from the
-   launch film's MCP piece (round 4, "one Mac"). Its colours are the film's room palette on
+   launch film's MCP piece (round 6, André's pick D). Its colours are the film's room palette on
    purpose, an allowed exception: docs/decisions/2026-12-17-transcript-mcp-figure-colours.md.
    Do not swap in the site's green: in the film green means clickable.
    Theme: dark only (André, 2026-12-17). It stays dark on a light page, like the film it comes from.
-   Story (r4): one Mac. Transcript and the agent sit side by side inside it, joined by MCP (a pipe between two programs,
-   no network). The only thing outside is the agent's own AI model, which usually runs online.
+   Story: one Mac. Transcript and the agent sit side by side, joined by MCP (a pipe between two programs,
+   no network). The Mac is a span line under both, with its name on it. The agent's model is not shown, and the
+   figure names no product.
    Size: the wide layout is one 60 × 33.75 em canvas (16:9) whose em follows the container's width, so it scales like
    an image and the lit lane always sits on real holes of the grille. Under 50rem of container width, where its
    smallest text would drop under 11 px, it stacks.
@@ -31,7 +32,6 @@
   --mcp-coral: #f48a6e;
   --mcp-pill-bg: #0e0f11;
   --mcp-frame: rgb(255 255 255 / 0.2);
-  --mcp-frame-fill: rgb(255 255 255 / 0.018);
   --mcp-font:
     -apple-system, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
 
@@ -87,7 +87,7 @@
   position: absolute;
   left: calc(4.75 * var(--u));
   right: calc(4.75 * var(--u));
-  top: calc(3.9 * var(--u));
+  top: calc(6.4 * var(--u));
   margin: 0;
   font-size: 1.875em;
   font-weight: 600;
@@ -98,7 +98,7 @@
 
 .mcp-node {
   position: absolute;
-  top: 9.909em; /* two hole rows above r3, so the link stays on an odd row */
+  top: 13.355em;
   height: 12.25em;
   box-sizing: border-box;
   padding: 1.25em 1.375em 0.86em;
@@ -114,11 +114,11 @@
 }
 .mcp-node--app {
   left: 4.75em;
-  width: 21em;
+  width: 19em;
 }
 .mcp-node--agent {
-  left: 37.75em;
-  width: 17.5em;
+  left: 36.25em;
+  width: 19em;
 }
 .mcp-node__name {
   margin: 0;
@@ -176,12 +176,12 @@
   color: var(--mcp-coral);
 }
 
-/* The link: lit holes on hole row 11 (y 19.861 em), with MCP on it. */
+/* The link: lit holes on hole row 13 (y 23.307 em), with MCP on it. */
 .mcp-link {
   position: absolute;
   left: 0;
   right: 0;
-  top: 19.861em;
+  top: 23.307em;
   height: 0;
   margin: 0;
 }
@@ -199,7 +199,9 @@
 .mcp-link__pill {
   position: absolute;
   top: 0;
-  left: calc(31.7 * var(--u)); /* on a hole, midway between the boxes */
+  left: calc(
+    29.974 * var(--u)
+  ); /* on the centre hole, midway between the boxes */
   translate: -50% -50%;
   height: 1.875em;
   outline: 1px solid transparent;
@@ -217,73 +219,32 @@
   color: var(--mcp-call);
 }
 
-/* The Mac: one frame around both programs, its name on the top edge. */
+/* The Mac (r6, André's pick D): no box; a span line under both programs with its name on it, like a dimension in a
+   technical drawing. */
 .mcp-mac::before {
   content: '';
   position: absolute;
-  left: 3.25em;
-  top: 7.95em;
-  width: 53.5em;
-  height: 16.05em;
+  left: 4.75em;
+  top: 26.306em;
+  width: 50.5em;
+  height: 0.9em;
   box-sizing: border-box;
-  border-radius: 3.125em; /* node radius 1.625 + inset 1.5 */
-  background: var(--mcp-frame-fill);
-  box-shadow: inset 0 0 0 0.094em var(--mcp-frame);
-  outline: 1px solid transparent;
-  outline-offset: -1px;
+  border: 0.094em solid var(--mcp-frame);
+  border-top: 0;
 }
 .mcp-mac__tag {
   position: absolute;
-  left: calc(4.75 * var(--u));
-  top: calc(7.95 * var(--u));
-  translate: 0 -50%;
+  left: calc(30 * var(--u));
+  top: calc(27.206 * var(--u));
+  translate: -50% -50%;
   margin: 0;
   padding: 0.4em 0.85em;
   border-radius: 1em;
-  background: var(--mcp-pill-bg);
-  box-shadow: inset 0 0 0 0.115em var(--mcp-frame);
-  outline: 1px solid transparent;
-  outline-offset: -1px;
+  background: var(--mcp-plate-bottom);
   font-size: calc(0.8125 * var(--u));
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.02em;
-  color: var(--mcp-ink);
-}
-
-/* Outside the Mac: only the agent's own model, below the agent. */
-.mcp-model {
-  position: absolute;
-  left: 46.5em; /* the agent's centre */
-  top: 27em;
-  translate: -50% 0;
-  margin: 0;
-  padding: 0.7em 1.1em;
-  border-radius: 1.25em;
-  display: flex;
-  align-items: baseline;
-  gap: 0.6em;
-  white-space: nowrap;
-  background: var(--mcp-panel);
-  box-shadow: inset 0 0 0 1px var(--mcp-panel-edge);
-  outline: 1px solid transparent;
-  outline-offset: -1px;
-}
-.mcp-model::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  height: 4.84em; /* from the agent's bottom edge (22.16) to here */
-  border-left: 0.16em dotted var(--mcp-muted);
-  translate: -50% 0;
-}
-.mcp-model__name {
-  font-size: 0.9375em;
-  font-weight: 600;
-}
-.mcp-model__where {
-  font-size: 0.8125em;
   color: var(--mcp-muted);
 }
 
@@ -329,34 +290,28 @@
   .mcp-link {
     position: static;
   }
+  /* the span line under the stack, its name on it */
   .mcp-mac {
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
-    padding: 1.75em 0.625em 0.625em;
+    padding: 0 0 2.75em;
   }
   .mcp-mac::before {
+    z-index: -1;
     left: 0;
-    top: 0;
+    top: auto;
+    bottom: 1.35em;
     width: 100%;
-    height: 100%;
-    border-radius: 2.25em;
+    height: 0.8em;
   }
   .mcp-mac__tag {
-    left: 1.25em;
-    top: 0;
-    font-size: 0.8125em;
-  }
-  .mcp-model {
-    position: relative;
-    left: auto;
+    left: 50%;
     top: auto;
-    translate: none;
-    align-self: center;
-    margin-top: 3em;
-  }
-  .mcp-model::before {
-    height: 3em;
+    bottom: 1.35rem;
+    translate: -50% 50%;
+    font-size: 0.8125rem;
   }
   .mcp-path__title {
     font-size: 1.5em;
