@@ -75,7 +75,6 @@ export default function TranscriptContent() {
         <TranscriptFilm
           videoIdentifier="transcript-film"
           poster={`${MEDIA}/film-poster.webp`}
-          captions={`${MEDIA}/film-captions.vtt`}
           alt="The Transcript launch film: a meeting is recorded, transcribed with named speakers, anonymized and summarized, all on the Mac"
         />
         <Still

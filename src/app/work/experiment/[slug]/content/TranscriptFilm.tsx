@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { PointerEvent } from 'react';
+import type { MouseEvent, PointerEvent } from 'react';
 import Image from 'next/image';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useVideo } from '@/app/hooks/useVideo';
@@ -24,17 +24,15 @@ const TOUCH_REVEAL_MS = 3000;
 // reduced motion it does not autoplay: the poster shows until Play.
 // The controls sit in the middle and show, over a dimmed film, on hover, on
 // keyboard focus, on a tap (touch screens) and whenever the film is paused.
+// A click on the film itself also pauses or plays it.
 export function TranscriptFilm({
   videoIdentifier,
   poster,
-  captions,
   alt,
 }: {
   /** Row in project_videos, streamed from R2 via /api/videos */
   videoIdentifier: string;
   poster: string;
-  /** WebVTT of the spoken lines, served from the repo */
-  captions: string;
   alt: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -46,14 +44,20 @@ export function TranscriptFilm({
   const [focused, setFocused] = useState(false);
   const [tapped, setTapped] = useState(false);
   const tapTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // Whether the controls were already showing when this touch began: the
+  // first tap on a touch screen only reveals them.
+  const shownAtTouch = useRef(false);
+  const lastPointer = useRef('mouse');
   const shown = !playing || hovered || focused || tapped;
 
   useEffect(() => () => clearTimeout(tapTimer.current), []);
 
   const onPointerDown = (event: PointerEvent) => {
+    lastPointer.current = event.pointerType;
     if (event.pointerType === 'mouse') {
       return;
     }
+    shownAtTouch.current = shown;
     setTapped(true);
     clearTimeout(tapTimer.current);
     tapTimer.current = setTimeout(() => setTapped(false), TOUCH_REVEAL_MS);
@@ -97,12 +101,25 @@ export function TranscriptFilm({
     }
   };
 
+  // A click anywhere on the film pauses or plays it. The buttons handle
+  // their own clicks, and the first tap on a touch screen only shows them.
+  const onFigureClick = (event: MouseEvent) => {
+    if ((event.target as Element).closest('button')) {
+      return;
+    }
+    if (lastPointer.current !== 'mouse' && !shownAtTouch.current) {
+      return;
+    }
+    togglePlay();
+  };
+
   return (
     <figure
       aria-label={alt}
       onPointerEnter={e => e.pointerType === 'mouse' && setHovered(true)}
       onPointerLeave={() => setHovered(false)}
       onPointerDown={onPointerDown}
+      onClick={onFigureClick}
       onFocus={() => setFocused(true)}
       onBlur={e => {
         if (!e.currentTarget.contains(e.relatedTarget)) {
@@ -132,15 +149,7 @@ export function TranscriptFilm({
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           className="absolute inset-0 size-full object-cover"
-        >
-          <track
-            kind="captions"
-            src={captions}
-            srcLang="en"
-            label="English"
-            default
-          />
-        </video>
+        />
       )}
       <div
         aria-hidden
