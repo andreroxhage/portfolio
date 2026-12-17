@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent } from 'react';
 import Image from 'next/image';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useVideo } from '@/app/hooks/useVideo';
@@ -10,14 +11,19 @@ import { cn } from '@/lib/utils';
 const focusRing =
   'outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 const control = cn(
-  'flex size-11 items-center justify-center rounded-full bg-surface-dark/60 text-surface-dark-foreground backdrop-blur-md transition-colors hover:bg-surface-dark/80',
+  'flex items-center justify-center rounded-full bg-surface-dark/60 text-surface-dark-foreground backdrop-blur-md transition-colors hover:bg-surface-dark/80',
   focusRing
 );
+
+// How long the controls stay after a tap on a touch screen.
+const TOUCH_REVEAL_MS = 3000;
 
 // The launch film: a seamless loop with sound. It autoplays muted (browsers
 // allow nothing else) and the sound button unmutes it without a restart.
 // Pause is there because it moves for longer than 5 s (WCAG 2.2.2). With
 // reduced motion it does not autoplay: the poster shows until Play.
+// The controls sit in the middle and show, over a dimmed film, on hover, on
+// keyboard focus, on a tap (touch screens) and whenever the film is paused.
 export function TranscriptFilm({
   videoIdentifier,
   poster,
@@ -33,6 +39,22 @@ export function TranscriptFilm({
   const { video_url: src } = useVideo(videoIdentifier);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [tapped, setTapped] = useState(false);
+  const tapTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const shown = !playing || hovered || focused || tapped;
+
+  useEffect(() => () => clearTimeout(tapTimer.current), []);
+
+  const onPointerDown = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') {
+      return;
+    }
+    setTapped(true);
+    clearTimeout(tapTimer.current);
+    tapTimer.current = setTimeout(() => setTapped(false), TOUCH_REVEAL_MS);
+  };
 
   // useReducedMotion reads the real value in an effect, so start or stop
   // playback here rather than with the autoPlay attribute.
@@ -75,6 +97,15 @@ export function TranscriptFilm({
   return (
     <figure
       aria-label={alt}
+      onPointerEnter={e => e.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onPointerDown={onPointerDown}
+      onFocus={() => setFocused(true)}
+      onBlur={e => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setFocused(false);
+        }
+      }}
       className="relative w-full overflow-hidden rounded-[20px] corner-squircle surface-lock-dark border border-foreground/10 bg-surface-dark aspect-video"
     >
       <Image
@@ -100,15 +131,33 @@ export function TranscriptFilm({
           className="absolute inset-0 size-full object-cover"
         />
       )}
-      <div className="absolute bottom-4 right-4 flex gap-2">
+      <div
+        aria-hidden
+        className={cn(
+          'pointer-events-none absolute inset-0 bg-surface-dark/50',
+          !reducedMotion && 'transition-opacity duration-300',
+          shown ? 'opacity-100' : 'opacity-0'
+        )}
+      />
+      <div
+        className={cn(
+          'absolute inset-0 flex items-center justify-center gap-4',
+          !reducedMotion && 'transition-opacity duration-300',
+          shown ? 'opacity-100' : 'pointer-events-none opacity-0'
+        )}
+      >
         <button
           type="button"
           onClick={togglePlay}
           disabled={!src}
           aria-label={playing ? 'Pause film' : 'Play film'}
-          className={control}
+          className={cn(control, 'size-16 md:size-20')}
         >
-          {playing ? <Pause size={18} /> : <Play size={18} />}
+          {playing ? (
+            <Pause className="size-7 md:size-8" />
+          ) : (
+            <Play className="ml-1 size-7 md:size-8" />
+          )}
         </button>
         <button
           type="button"
@@ -116,9 +165,13 @@ export function TranscriptFilm({
           disabled={!src}
           aria-label="Sound"
           aria-pressed={!muted}
-          className={control}
+          className={cn(control, 'size-12 md:size-14')}
         >
-          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+          {muted ? (
+            <VolumeX className="size-5 md:size-6" />
+          ) : (
+            <Volume2 className="size-5 md:size-6" />
+          )}
         </button>
       </div>
     </figure>
