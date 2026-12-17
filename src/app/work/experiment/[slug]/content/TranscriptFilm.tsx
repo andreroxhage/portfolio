@@ -27,11 +27,14 @@ const TOUCH_REVEAL_MS = 3000;
 export function TranscriptFilm({
   videoIdentifier,
   poster,
+  captions,
   alt,
 }: {
   /** Row in project_videos, streamed from R2 via /api/videos */
   videoIdentifier: string;
   poster: string;
+  /** WebVTT of the spoken lines, served from the repo */
+  captions: string;
   alt: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -129,7 +132,15 @@ export function TranscriptFilm({
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           className="absolute inset-0 size-full object-cover"
-        />
+        >
+          <track
+            kind="captions"
+            src={captions}
+            srcLang="en"
+            label="English"
+            default
+          />
+        </video>
       )}
       <div
         aria-hidden
