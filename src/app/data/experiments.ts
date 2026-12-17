@@ -15,7 +15,7 @@ export const experimentRegistry: ExperimentMeta[] = [
     repoUrl: 'https://github.com/andreroxhage/transcript',
     download: {
       label: 'Download for Mac',
-      note: 'Free · Mac with Apple silicon · macOS 26 or later',
+      note: 'Mac with Apple silicon · macOS 26 or later',
     },
     order: 0,
     type: 'experiment',

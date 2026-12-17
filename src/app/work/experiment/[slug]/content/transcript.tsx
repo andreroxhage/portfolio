@@ -4,7 +4,6 @@ import { MiddleSection, WideSection } from '@/app/components/ProjectLayout';
 import { PageVideo } from '@/app/components/PageVideo';
 import { Lead, P, SectionHeading } from '@/components/experiment/Prose';
 import { TranscriptAgentPath } from './TranscriptAgentPath';
-import { TranscriptFilm } from './TranscriptFilm';
 
 // The app window on a warm card, one per theme (unit 05, compose script in
 // ~/Documents/transcript-footage/compose/). Why the gradients are baked in:
@@ -71,12 +70,7 @@ export default function TranscriptContent() {
         </P>
       </MiddleSection>
 
-      <WideSection className="mb-20 space-y-12">
-        <TranscriptFilm
-          videoIdentifier="transcript-film"
-          poster={`${MEDIA}/film-poster.webp`}
-          alt="The Transcript launch film: a meeting is recorded, transcribed with named speakers, anonymized and summarized, all on the Mac"
-        />
+      <WideSection className="mb-20">
         <Still
           name="transcript"
           alt="A meeting transcript in Transcript, with each turn under a named speaker"
