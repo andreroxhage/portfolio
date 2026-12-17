@@ -215,7 +215,7 @@ export default function TranscriptContent() {
       </MiddleSection>
 
       <WideSection className="mb-20">
-        <TranscriptAgentPath caption="Planned for a coming version: the agent reads the anonymized copy through MCP." />
+        <TranscriptAgentPath caption="Planned for a coming version: on the same Mac, the agent reads the anonymized copy through MCP." />
       </WideSection>
 
       {/* Closer */}

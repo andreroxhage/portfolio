@@ -1,8 +1,10 @@
 /* The planned agent access (MCP) figure for the Transcript page, copied from the
-   launch film's MCP piece (round 3). Its colours are the film's room palette on
+   launch film's MCP piece (round 4, "one Mac"). Its colours are the film's room palette on
    purpose, an allowed exception: docs/decisions/2026-12-17-transcript-mcp-figure-colours.md.
    Do not swap in the site's green: in the film green means clickable.
    Theme: dark only (André, 2026-12-17). It stays dark on a light page, like the film it comes from.
+   Story (r4): one Mac. Transcript and the agent sit side by side inside it, joined by MCP (a pipe between two programs,
+   no network). The only thing outside is the agent's own AI model, which usually runs online.
    Size: the wide layout is one 60 × 33.75 em canvas (16:9) whose em follows the container's width, so it scales like
    an image and the lit lane always sits on real holes of the grille. Under 50rem of container width, where its
    smallest text would drop under 11 px, it stacks.
@@ -28,6 +30,8 @@
   --mcp-glow: rgb(157 182 236 / 0.75);
   --mcp-coral: #f48a6e;
   --mcp-pill-bg: #0e0f11;
+  --mcp-frame: rgb(255 255 255 / 0.2);
+  --mcp-frame-fill: rgb(255 255 255 / 0.018);
   --mcp-font:
     -apple-system, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
 
@@ -83,7 +87,7 @@
   position: absolute;
   left: calc(4.75 * var(--u));
   right: calc(4.75 * var(--u));
-  top: calc(8.7 * var(--u));
+  top: calc(3.9 * var(--u));
   margin: 0;
   font-size: 1.875em;
   font-weight: 600;
@@ -94,7 +98,7 @@
 
 .mcp-node {
   position: absolute;
-  top: 13.355em;
+  top: 9.909em; /* two hole rows above r3, so the link stays on an odd row */
   height: 12.25em;
   box-sizing: border-box;
   padding: 1.25em 1.375em 0.86em;
@@ -108,7 +112,7 @@
   display: flex;
   flex-direction: column;
 }
-.mcp-node--mac {
+.mcp-node--app {
   left: 4.75em;
   width: 21em;
 }
@@ -172,12 +176,12 @@
   color: var(--mcp-coral);
 }
 
-/* The link: lit holes on hole row 13 (y 23.307 em), with MCP on it. */
+/* The link: lit holes on hole row 11 (y 19.861 em), with MCP on it. */
 .mcp-link {
   position: absolute;
   left: 0;
   right: 0;
-  top: 23.307em;
+  top: 19.861em;
   height: 0;
   margin: 0;
 }
@@ -211,6 +215,76 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--mcp-call);
+}
+
+/* The Mac: one frame around both programs, its name on the top edge. */
+.mcp-mac::before {
+  content: '';
+  position: absolute;
+  left: 3.25em;
+  top: 7.95em;
+  width: 53.5em;
+  height: 16.05em;
+  box-sizing: border-box;
+  border-radius: 3.125em; /* node radius 1.625 + inset 1.5 */
+  background: var(--mcp-frame-fill);
+  box-shadow: inset 0 0 0 0.094em var(--mcp-frame);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+.mcp-mac__tag {
+  position: absolute;
+  left: calc(4.75 * var(--u));
+  top: calc(7.95 * var(--u));
+  translate: 0 -50%;
+  margin: 0;
+  padding: 0.4em 0.85em;
+  border-radius: 1em;
+  background: var(--mcp-pill-bg);
+  box-shadow: inset 0 0 0 0.115em var(--mcp-frame);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--mcp-ink);
+}
+
+/* Outside the Mac: only the agent's own model, below the agent. */
+.mcp-model {
+  position: absolute;
+  left: 46.5em; /* the agent's centre */
+  top: 27em;
+  translate: -50% 0;
+  margin: 0;
+  padding: 0.7em 1.1em;
+  border-radius: 1.25em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  white-space: nowrap;
+  background: var(--mcp-panel);
+  box-shadow: inset 0 0 0 1px var(--mcp-panel-edge);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+.mcp-model::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 4.84em; /* from the agent's bottom edge (22.16) to here */
+  border-left: 0.16em dotted var(--mcp-muted);
+  translate: -50% 0;
+}
+.mcp-model__name {
+  font-size: 0.9375em;
+  font-weight: 600;
+}
+.mcp-model__where {
+  font-size: 0.8125em;
+  color: var(--mcp-muted);
 }
 
 /* What the agent can do. */
@@ -254,6 +328,35 @@
   .mcp-node,
   .mcp-link {
     position: static;
+  }
+  .mcp-mac {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.75em 0.625em 0.625em;
+  }
+  .mcp-mac::before {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 2.25em;
+  }
+  .mcp-mac__tag {
+    left: 1.25em;
+    top: 0;
+    font-size: 0.8125em;
+  }
+  .mcp-model {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    align-self: center;
+    margin-top: 3em;
+  }
+  .mcp-model::before {
+    height: 3em;
   }
   .mcp-path__title {
     font-size: 1.5em;
