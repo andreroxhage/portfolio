@@ -5,9 +5,10 @@ import { PageVideo } from '@/app/components/PageVideo';
 import { Lead, P, SectionHeading } from '@/components/experiment/Prose';
 import { TranscriptAgentPath } from './TranscriptAgentPath';
 
-// The app window on a warm card, one per theme (unit 05, compose script in
-// ~/Documents/transcript-footage/compose/). Why the gradients are baked in:
-// docs/decisions/2026-12-14-transcript-showcase-backgrounds.md.
+// The app window on the launch film's perforated plate, one dark plate for both
+// themes (round 2, compose-plate.sh in ~/Documents/transcript-footage/compose/).
+// Stills keep a light and a dark window; each clip is one file. Why:
+// docs/decisions/2026-12-17-transcript-showcase-film-plate.md.
 const MEDIA = '/resource/projects/transcript';
 
 // A still with a light and a dark card. The .dark class on <html> hides the
@@ -104,7 +105,6 @@ export default function TranscriptContent() {
       <MiddleSection className="mb-20 space-y-12">
         <PageVideo
           src={`${MEDIA}/transcribe`}
-          themed
           aspectRatio="16/10"
           alt="Transcribing a recording on the Mac: the progress, then the transcript with each turn under its speaker"
           caption="Pick a recording and the transcript is written on the Mac, offline."
@@ -152,16 +152,19 @@ export default function TranscriptContent() {
       </MiddleSection>
 
       <MiddleSection className="mb-20 space-y-12">
+        <Still
+          name="find"
+          alt="Find in Transcript with the word car, every match marked in the turns, 1 of 6"
+          caption="Find in Transcript jumps to every place a word was said."
+        />
         <PageVideo
           src={`${MEDIA}/naming`}
-          themed
           aspectRatio="16/10"
           alt="Typing a name for a speaker, and every turn of that speaker updating"
           caption="Name a speaker once and the whole transcript follows."
         />
         <PageVideo
           src={`${MEDIA}/anonymize`}
-          themed
           aspectRatio="16/10"
           alt="The same transcript before and after Anonymize, with people, companies and places replaced by labels"
           caption="Anonymize writes a separate copy that is safe to share."
@@ -188,7 +191,6 @@ export default function TranscriptContent() {
       <MiddleSection className="mb-20">
         <PageVideo
           src={`${MEDIA}/sample`}
-          themed
           aspectRatio="16/10"
           alt="Try a Sample on the start screen, then the sample meeting transcribed with its speakers"
           caption="Try a Sample shows what it does before you record anything."
@@ -212,6 +214,14 @@ export default function TranscriptContent() {
           real names stays on the Mac, and the agent reads Person A and Place A
           instead.
         </P>
+      </MiddleSection>
+
+      <MiddleSection className="mb-12">
+        <Still
+          name="agents"
+          alt="Settings, AI tab: connect Claude Code or Claude Desktop, and per project choose whether Claude can read nothing, the anonymized copies or everything"
+          caption="From the coming version: per project, you choose what an agent can read."
+        />
       </MiddleSection>
 
       <WideSection className="mb-20">

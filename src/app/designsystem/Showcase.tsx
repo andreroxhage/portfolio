@@ -617,7 +617,6 @@ export function Showcase() {
             <div className="max-w-md">
               <PageVideo
                 src="/resource/projects/transcript/naming"
-                themed
                 aspectRatio="16/10"
                 alt="Typing a name for a speaker in Transcript"
                 caption="A caption under the clip."

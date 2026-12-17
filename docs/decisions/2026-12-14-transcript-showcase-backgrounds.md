@@ -1,6 +1,6 @@
 # Transcript showcase: the app's grille as the background
 
-Date: 2026-12-14 · Status: active (replaces the warm clay cards of the first version)
+Date: 2026-12-14 · Status: replaced by `2026-12-17-transcript-showcase-film-plate.md`
 
 ## Decided
 

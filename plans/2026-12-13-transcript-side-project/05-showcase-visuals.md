@@ -95,3 +95,11 @@ Status: done (2026-12-14), merged into `feat/transcript-page`. Autonomous mode: 
 - Slot B's caption says "Record, stop, and the transcript is written offline", but the clip transcribes an existing file (record was dropped in 02). Reword the caption or accept it.
 - Clip B (07) shows Whisper's raw output: "Speaker 1/2" and once "Tidual" for Tidewell. The stills show the fixed text.
 - Set `showInPreview: true` at launch; the poster is in place.
+- **2026-12-17, recapture (owner):** "we now need to redo the images of the applicatino". Asked where from: "Release first"
+  (a new public release from main with the grey look, then capture from that build, so the Download and the screens match).
+  Scope: "All 6 + 2 new" (transcript, transcribe, summary, naming, anonymize, sample, plus Find in Transcript and Agents in
+  Settings). Background: "lets use the same beckground etc that the video uses for reuse" / "and coherense": the cards move
+  from the curved microphone grille to the launch film's dark perforated plate.
+- **2026-12-17, later (owner):** the dispatch session proposed capturing from the app's `dev` branch now. Owner: "Dev now"
+  (replaces "Release first"). Screens are ahead of the v1.0.0 download until the next release; the shots the coming polish
+  changes get retaken when it lands.
