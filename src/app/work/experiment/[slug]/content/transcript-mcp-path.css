@@ -1,0 +1,320 @@
+/* The planned agent access (MCP) figure for the Transcript page, copied from the
+   launch film's MCP piece (round 3). Its colours are the film's room palette on
+   purpose, an allowed exception: docs/decisions/2026-12-17-transcript-mcp-figure-colours.md.
+   Do not swap in the site's green: in the film green means clickable.
+   Theme: light, dark under the site's .dark class (no prefers-color-scheme block).
+   Size: the wide layout is one 60 × 33.75 em canvas (16:9) whose em follows the container's width, so it scales like
+   an image and the lit lane always sits on real holes of the grille. Under 50rem of container width, where its
+   smallest text would drop under 11 px, it stacks.
+   Geometry is the film's grille (remotion/src/board.mjs GRID), in board units / 16: pitch 27.57, rows from 14.5,
+   holes at x 24.75 (even rows) and 10.9 (odd rows), 4.9 across the radius. */
+
+.mcp-path {
+  /* Light (default) */
+  --mcp-plate-top: #f1f1ee;
+  --mcp-plate-bottom: #dcdcd7;
+  --mcp-hole: rgb(38 40 46 / 0.2);
+  --mcp-lip: rgb(255 255 255 / 0.9);
+  --mcp-ink: #25272c;
+  --mcp-muted: #5a5d65;
+  --mcp-faint: #64676f;
+  --mcp-panel: rgb(251 251 250 / 0.97);
+  --mcp-panel-edge: rgb(20 22 28 / 0.1);
+  --mcp-panel-shadow: 0 0.6em 1.6em rgb(30 32 40 / 0.1);
+  --mcp-item: rgb(20 22 28 / 0.045);
+  --mcp-call: #3c5ea8;
+  --mcp-call-soft: rgb(60 94 168 / 0.1);
+  --mcp-lit: #3c5ea8;
+  --mcp-glow: rgb(60 94 168 / 0.45);
+  --mcp-coral: #a4422b;
+  --mcp-pill-bg: #ffffff;
+  --mcp-font:
+    -apple-system, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+
+  container-type: inline-size;
+  color-scheme: light;
+  font-family: var(--mcp-font);
+  color: var(--mcp-ink);
+  margin: 0;
+}
+
+.mcp-path.is-dark,
+.dark .mcp-path {
+  --mcp-plate-top: #1d1e22;
+  --mcp-plate-bottom: #050506;
+  --mcp-hole: #000;
+  --mcp-lip: rgb(255 255 255 / 0.07);
+  --mcp-ink: #e4e1da;
+  --mcp-muted: #a9a69f;
+  --mcp-faint: #8f8c86;
+  --mcp-panel: rgb(14 15 17 / 0.95);
+  --mcp-panel-edge: rgb(255 255 255 / 0.09);
+  --mcp-panel-shadow: 0 1.25em 3.1em rgb(0 0 0 / 0.45);
+  --mcp-item: rgb(255 255 255 / 0.045);
+  --mcp-call: #9db6ec;
+  --mcp-call-soft: rgb(157 182 236 / 0.13);
+  --mcp-lit: #b9cbf2;
+  --mcp-glow: rgb(157 182 236 / 0.75);
+  --mcp-coral: #f48a6e;
+  --mcp-pill-bg: #0e0f11;
+  color-scheme: dark;
+}
+
+/* The plate: 60 × 33.75 em; 1 em = 16 board units, so the container's width / 60. */
+.mcp-path__canvas {
+  --p: 1.7231em; /* hole pitch, 27.57 board units */
+  --r: 0.3063em; /* hole radius, 4.9 */
+  --u: calc(
+    100cqi / 60
+  ); /* the canvas em, for children with their own font size */
+  position: relative;
+  font-size: calc(100cqi / 60);
+  width: 60em;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.75em;
+  background:
+    radial-gradient(
+        circle at 1.5469em 0.9063em,
+        var(--mcp-hole) var(--r),
+        transparent calc(var(--r) + 0.04em)
+      )
+      0 0 / var(--p) calc(2 * var(--p)),
+    radial-gradient(
+        circle at 0.6813em 2.6294em,
+        var(--mcp-hole) var(--r),
+        transparent calc(var(--r) + 0.04em)
+      )
+      0 0 / var(--p) calc(2 * var(--p)),
+    radial-gradient(
+        circle at 1.5469em 0.99em,
+        var(--mcp-lip) var(--r),
+        transparent calc(var(--r) + 0.04em)
+      )
+      0 0 / var(--p) calc(2 * var(--p)),
+    radial-gradient(
+        circle at 0.6813em 2.7131em,
+        var(--mcp-lip) var(--r),
+        transparent calc(var(--r) + 0.04em)
+      )
+      0 0 / var(--p) calc(2 * var(--p)),
+    linear-gradient(180deg, var(--mcp-plate-top), var(--mcp-plate-bottom));
+}
+
+.mcp-path__title {
+  position: absolute;
+  left: calc(4.75 * var(--u));
+  right: calc(4.75 * var(--u));
+  top: calc(8.7 * var(--u));
+  margin: 0;
+  font-size: 1.875em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.mcp-node {
+  position: absolute;
+  top: 13.355em;
+  height: 12.25em;
+  box-sizing: border-box;
+  padding: 1.25em 1.375em 0.86em;
+  border-radius: 1.625em; /* item radius 0.625 + inset 1 */
+  outline: 1px solid transparent; /* an edge in forced-colors mode, where shadows drop */
+  outline-offset: -1px;
+  background: var(--mcp-panel);
+  box-shadow:
+    inset 0 0 0 1px var(--mcp-panel-edge),
+    var(--mcp-panel-shadow);
+  display: flex;
+  flex-direction: column;
+}
+.mcp-node--mac {
+  left: 4.75em;
+  width: 21em;
+}
+.mcp-node--agent {
+  left: 37.75em;
+  width: 17.5em;
+}
+.mcp-node__name {
+  margin: 0;
+  font-size: 1.3125em;
+  font-weight: 600;
+  line-height: 1;
+}
+.mcp-node__where {
+  margin: 0.44em 0 0;
+  font-size: 0.8125em;
+  line-height: 1.2;
+  color: var(--mcp-muted);
+}
+
+/* The transcript's two versions: the original (not shared) and the anonymized copy (shared). */
+.mcp-items {
+  list-style: none;
+  margin: auto -0.375em 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.mcp-item {
+  height: 2.875em;
+  box-sizing: border-box;
+  padding: 0 0.75em;
+  border-radius: 0.625em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  background: var(--mcp-item);
+  white-space: nowrap;
+}
+.mcp-item__name {
+  font-size: 1em;
+  font-weight: 500;
+}
+.mcp-item__sample {
+  font-size: 0.875em;
+  color: var(--mcp-muted);
+}
+.mcp-item--kept .mcp-item__name,
+.mcp-item--kept .mcp-item__sample {
+  color: var(--mcp-faint);
+}
+.mcp-item--shared {
+  background: var(--mcp-call-soft);
+  box-shadow: inset 0 0 0 0.094em var(--mcp-call);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+.mcp-place {
+  color: var(--mcp-coral);
+}
+
+/* The link: lit holes on hole row 13 (y 23.307 em), with MCP on it. */
+.mcp-link {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 23.307em;
+  height: 0;
+  margin: 0;
+}
+.mcp-link__hole {
+  position: absolute;
+  top: 0;
+  width: calc(0.4em * var(--k));
+  height: calc(0.4em * var(--k));
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--mcp-lit);
+  box-shadow: 0 0 0.5em 0.12em var(--mcp-glow);
+  opacity: var(--o);
+}
+.mcp-link__pill {
+  position: absolute;
+  top: 0;
+  left: calc(31.7 * var(--u)); /* on a hole, midway between the boxes */
+  translate: -50% -50%;
+  height: 1.875em;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  padding: 0 1.05em;
+  box-sizing: border-box;
+  border-radius: 0.9375em;
+  display: flex;
+  align-items: center;
+  background: var(--mcp-pill-bg);
+  box-shadow: inset 0 0 0 0.094em var(--mcp-call);
+  font-size: 0.875em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--mcp-call);
+}
+
+/* What the agent can do. */
+.mcp-verbs {
+  margin: auto 0 0.55em;
+  display: grid;
+  grid-template-columns: 4.6em 1fr;
+  row-gap: 0.95em;
+  align-items: baseline;
+}
+.mcp-verbs dt {
+  font-size: 1em;
+  font-weight: 600;
+}
+.mcp-verbs dd {
+  margin: 0;
+  font-size: 0.875em;
+  color: var(--mcp-muted);
+}
+
+.mcp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Narrow: stack the two boxes with the link between them, at a fixed readable size. */
+@container (max-width: 50rem) {
+  .mcp-path__canvas {
+    font-size: 1rem;
+    width: auto;
+    aspect-ratio: auto;
+    padding: 1.75em 1.25em 2em;
+    display: flex;
+    flex-direction: column;
+  }
+  .mcp-path__title,
+  .mcp-node,
+  .mcp-link {
+    position: static;
+  }
+  .mcp-path__title {
+    font-size: 1.5em;
+    margin-bottom: 1.25em;
+  }
+  .mcp-node {
+    width: auto;
+    height: auto;
+  }
+  .mcp-items,
+  .mcp-verbs {
+    margin-top: 1.25em;
+  }
+  .mcp-link {
+    position: relative;
+    inset: auto;
+    height: 4.5em;
+  }
+  .mcp-link__hole {
+    display: none;
+  }
+  .mcp-link::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0.5em;
+    bottom: 0.5em;
+    border-left: 0.2em dotted var(--mcp-call);
+    translate: -50% 0;
+  }
+  .mcp-link__pill {
+    left: 50%;
+    top: 50%;
+  }
+  .mcp-item {
+    white-space: normal;
+    height: auto;
+    min-height: 2.875em;
+    padding-block: 0.5em;
+    flex-wrap: wrap;
+  }
+}

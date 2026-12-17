@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { MiddleSection, WideSection } from '@/app/components/ProjectLayout';
 import { PageVideo } from '@/app/components/PageVideo';
 import { Lead, P, SectionHeading } from '@/components/experiment/Prose';
+import { TranscriptAgentPath } from './TranscriptAgentPath';
 import { TranscriptFilm } from './TranscriptFilm';
 
 // The app window on a warm card, one per theme (unit 05, compose script in
@@ -199,6 +200,29 @@ export default function TranscriptContent() {
           caption="Try a Sample shows what it does before you record anything."
         />
       </MiddleSection>
+
+      {/* Planned: agent access over MCP (not in 1.0) */}
+      <MiddleSection className="mb-10 space-y-4">
+        <SectionHeading>Next, agents that read my meetings</SectionHeading>
+        <P>
+          My agents already read the docs repo. Meetings are the part they
+          can&apos;t reach yet, so the next version is planned to open
+          Transcript to them through MCP, the protocol that tools like Claude
+          Code use to talk to other apps. In Settings you&apos;ll choose which
+          projects an agent may read, and you can keep it to their anonymized
+          copies. It isn&apos;t in version 1.0.
+        </P>
+        <P>
+          An agent&apos;s model may run outside the Mac, so this is where
+          Anonymize earns its place. With that setting on, the original with
+          real names stays on the Mac, and the agent reads Person A and Place A
+          instead.
+        </P>
+      </MiddleSection>
+
+      <WideSection className="mb-20">
+        <TranscriptAgentPath caption="Planned for a coming version: the agent reads the anonymized copy through MCP." />
+      </WideSection>
 
       {/* Closer */}
       <MiddleSection className="mb-20 space-y-4">

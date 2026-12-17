@@ -45,3 +45,4 @@ Keep it to about 150 words. A list of cases may make it longer.
 | 2026-12-14 | [The experiment download header and route](2026-12-14-experiment-download-header.md) |
 | 2026-12-14 | [Transcript showcase: the app window on baked warm cards](2026-12-14-transcript-showcase-backgrounds.md) |
 | 2026-12-15 | [The launch film: Remotion timeline, HTML UI, one Blender shot](2026-12-15-launch-film-pipeline.md) |
+| 2026-12-17 | [The Transcript MCP figure keeps the film's colours](2026-12-17-transcript-mcp-figure-colours.md) |
