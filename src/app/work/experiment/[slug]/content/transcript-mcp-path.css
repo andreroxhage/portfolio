@@ -2,7 +2,7 @@
    launch film's MCP piece (round 3). Its colours are the film's room palette on
    purpose, an allowed exception: docs/decisions/2026-12-17-transcript-mcp-figure-colours.md.
    Do not swap in the site's green: in the film green means clickable.
-   Theme: light, dark under the site's .dark class (no prefers-color-scheme block).
+   Theme: dark only (André, 2026-12-17). It stays dark on a light page, like the film it comes from.
    Size: the wide layout is one 60 × 33.75 em canvas (16:9) whose em follows the container's width, so it scales like
    an image and the lit lane always sits on real holes of the grille. Under 50rem of container width, where its
    smallest text would drop under 11 px, it stacks.
@@ -10,36 +10,7 @@
    holes at x 24.75 (even rows) and 10.9 (odd rows), 4.9 across the radius. */
 
 .mcp-path {
-  /* Light (default) */
-  --mcp-plate-top: #f1f1ee;
-  --mcp-plate-bottom: #dcdcd7;
-  --mcp-hole: rgb(38 40 46 / 0.2);
-  --mcp-lip: rgb(255 255 255 / 0.9);
-  --mcp-ink: #25272c;
-  --mcp-muted: #5a5d65;
-  --mcp-faint: #64676f;
-  --mcp-panel: rgb(251 251 250 / 0.97);
-  --mcp-panel-edge: rgb(20 22 28 / 0.1);
-  --mcp-panel-shadow: 0 0.6em 1.6em rgb(30 32 40 / 0.1);
-  --mcp-item: rgb(20 22 28 / 0.045);
-  --mcp-call: #3c5ea8;
-  --mcp-call-soft: rgb(60 94 168 / 0.1);
-  --mcp-lit: #3c5ea8;
-  --mcp-glow: rgb(60 94 168 / 0.45);
-  --mcp-coral: #a4422b;
-  --mcp-pill-bg: #ffffff;
-  --mcp-font:
-    -apple-system, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
-
-  container-type: inline-size;
-  color-scheme: light;
-  font-family: var(--mcp-font);
-  color: var(--mcp-ink);
-  margin: 0;
-}
-
-.mcp-path.is-dark,
-.dark .mcp-path {
+  /* Dark only: the film's room, whatever the page's theme. */
   --mcp-plate-top: #1d1e22;
   --mcp-plate-bottom: #050506;
   --mcp-hole: #000;
@@ -57,7 +28,14 @@
   --mcp-glow: rgb(157 182 236 / 0.75);
   --mcp-coral: #f48a6e;
   --mcp-pill-bg: #0e0f11;
+  --mcp-font:
+    -apple-system, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+
+  container-type: inline-size;
   color-scheme: dark;
+  font-family: var(--mcp-font);
+  color: var(--mcp-ink);
+  margin: 0;
 }
 
 /* The plate: 60 × 33.75 em; 1 em = 16 board units, so the container's width / 60. */
