@@ -159,18 +159,9 @@ export default function TranscriptContent() {
         </P>
       </MiddleSection>
 
-      <WideSection className="mb-10">
+      <WideSection className="mb-12">
         <TranscriptAgentPath caption="The agent reads the anonymized copy through MCP. The original stays on the Mac." />
       </WideSection>
-
-      <MiddleSection className="mb-10">
-        <P>
-          An agent&apos;s model may run outside the Mac, so this is where
-          Anonymize earns its place. With that setting on, the original with
-          real names stays on the Mac, and the agent reads Person A and Place A
-          instead.
-        </P>
-      </MiddleSection>
 
       <MiddleSection className="mb-20">
         <PageVideo
