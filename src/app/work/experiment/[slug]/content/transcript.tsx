@@ -87,7 +87,8 @@ export default function TranscriptContent() {
           them, so Anonymize makes a separate copy where every person becomes a
           label like Person A, and so do the companies and places you pick.
           Meetings need decisions and action items, so a local model can write a
-          short summary.
+          short summary. And since my AI agents already read our project docs, I
+          want them to read my meetings too, through MCP.
         </P>
         <P>
           The accuracy isn&apos;t perfect, but a little help goes a long way.
@@ -95,6 +96,12 @@ export default function TranscriptContent() {
           a clear difference. I can also give each recording a short context,
           and when I fix a misheard name once, the app offers to fix it
           everywhere.
+        </P>
+        <P>
+          Whisper Large v3 Turbo writes the text, and a small open model writes
+          the summaries. Both run on the Mac. Small, specialized models like
+          these get better every few months, and each step makes every
+          transcript better without changing how the app works.
         </P>
         <P>
           Even with a word or two wrong, it&apos;s worth it. I stay compliant, I
@@ -140,19 +147,29 @@ export default function TranscriptContent() {
         </P>
       </MiddleSection>
 
-      {/* Measuring */}
+      {/* Agents over MCP: the docs repo above is why, Anonymize is how */}
       <MiddleSection className="mb-10 space-y-4">
-        <SectionHeading>Tested on real meetings</SectionHeading>
+        <SectionHeading>Next, agents that read my meetings</SectionHeading>
         <P>
-          I ran Anonymize on my own real transcripts, in a private copy, and
-          looked at what it left in. Companies, places and names in other
-          spellings slipped through, so I fixed those leaks one by one.
+          My agents already read the docs repo. Meetings are the part they
+          can&apos;t reach yet, so the coming version opens Transcript to them
+          through MCP, the protocol that tools like Claude Code use to talk to
+          other apps. In Settings you&apos;ll choose which projects an agent may
+          read, and you can keep it to their anonymized copies. It isn&apos;t in
+          version 1.0.
         </P>
+      </MiddleSection>
+
+      <WideSection className="mb-10">
+        <TranscriptAgentPath caption="Planned for a coming version: on the same Mac, the agent reads the anonymized copy through MCP." />
+      </WideSection>
+
+      <MiddleSection className="mb-10">
         <P>
-          Whisper Large v3 Turbo writes the text, and a small open model writes
-          the summaries. Both run on the Mac. Small, specialized models like
-          these get better every few months, and each step makes every
-          transcript better without changing how the app works.
+          An agent&apos;s model may run outside the Mac, so this is where
+          Anonymize earns its place. With that setting on, the original with
+          real names stays on the Mac, and the agent reads Person A and Place A
+          instead.
         </P>
       </MiddleSection>
 
@@ -164,29 +181,6 @@ export default function TranscriptContent() {
           caption="Anonymize writes a separate copy that is safe to share."
         />
       </MiddleSection>
-
-      {/* Planned: agent access over MCP (not in 1.0) */}
-      <MiddleSection className="mb-10 space-y-4">
-        <SectionHeading>Next, agents that read my meetings</SectionHeading>
-        <P>
-          My agents already read the docs repo. Meetings are the part they
-          can&apos;t reach yet, so the coming version opens Transcript to them
-          through MCP, the protocol that tools like Claude Code use to talk to
-          other apps. In Settings you&apos;ll choose which projects an agent may
-          read, and you can keep it to their anonymized copies. It isn&apos;t in
-          version 1.0.
-        </P>
-        <P>
-          An agent&apos;s model may run outside the Mac, so this is where
-          Anonymize earns its place. With that setting on, the original with
-          real names stays on the Mac, and the agent reads Person A and Place A
-          instead.
-        </P>
-      </MiddleSection>
-
-      <WideSection className="mb-20">
-        <TranscriptAgentPath caption="Planned for a coming version: on the same Mac, the agent reads the anonymized copy through MCP." />
-      </WideSection>
 
       {/* Closer */}
       <MiddleSection className="mb-20 space-y-4">
