@@ -19,11 +19,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${BASE_URL}/work/project/${project.projectSlug}`,
   }));
 
-  const experimentRoutes: MetadataRoute.Sitemap = experimentRegistry.map(
-    experiment => ({
+  const experimentRoutes: MetadataRoute.Sitemap = experimentRegistry
+    .filter(experiment => !experiment.hidden)
+    .map(experiment => ({
       url: `${BASE_URL}/work/experiment/${experiment.experimentSlug}`,
-    })
-  );
+    }));
 
   const writingRoutes: MetadataRoute.Sitemap = writingRegistry.map(writing => ({
     url: `${BASE_URL}/work/writing/${writing.writingSlug}`,

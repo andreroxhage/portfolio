@@ -6,9 +6,10 @@ import ExperimentPageClient from './ExperimentPageClient';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return experimentRegistry.map(experiment => ({
-    slug: experiment.experimentSlug,
-  }));
+  // Hidden experiments are a 404 here: they open under /work/all
+  return experimentRegistry
+    .filter(experiment => !experiment.hidden)
+    .map(experiment => ({ slug: experiment.experimentSlug }));
 }
 
 export async function generateMetadata({
@@ -19,7 +20,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const experiment = experimentRegistry.find(e => e.experimentSlug === slug);
 
-  if (!experiment) {
+  if (!experiment || experiment.hidden) {
     return {};
   }
 
@@ -46,7 +47,7 @@ export default async function ExperimentPage({
   const { slug } = await params;
   const experiment = experimentRegistry.find(e => e.experimentSlug === slug);
 
-  if (!experiment) {
+  if (!experiment || experiment.hidden) {
     notFound();
   }
 

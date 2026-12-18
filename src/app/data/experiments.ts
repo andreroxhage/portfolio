@@ -35,6 +35,7 @@ export const experimentRegistry: ExperimentMeta[] = [
     tags: ['Interaction Design', 'Spatial UX'],
     order: 8,
     type: 'experiment',
+    hidden: true,
     showInPreview: false,
   },
   {
@@ -108,6 +109,7 @@ export const experimentRegistry: ExperimentMeta[] = [
     tags: ['UX Research', 'Productivity Tools'],
     order: 6,
     type: 'experiment',
+    hidden: true,
     showInPreview: false,
   },
   {
@@ -123,6 +125,7 @@ export const experimentRegistry: ExperimentMeta[] = [
     tags: ['UX Research', 'Spatial UX'],
     order: 7,
     type: 'experiment',
+    hidden: true,
     showInPreview: false,
   },
 ];

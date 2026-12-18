@@ -32,7 +32,9 @@ export interface ExperimentMeta {
   subtitle: string;
   previewSubtitle?: string;
   showInPreview?: boolean;
-  // Left out of /work and the prev/next links. The page still opens by its URL
+  // Left out of /work, the prev/next links and the sitemap, and its page is a
+  // 404 at /work/experiment/<slug>. /work/all lists it, and its page opens
+  // at /work/all/experiment/<slug> (noindex).
   hidden?: boolean;
   date: string;
   image?: string;
@@ -127,4 +129,11 @@ export function galleryItemToGridItem(item: GalleryItem): GridItem {
     order: item.order,
     href: `/work/experiment/${item.experimentSlug}`,
   };
+}
+
+// Where an experiment's page lives: hidden ones only under /work/all
+export function experimentHref(item: ExperimentMeta): string {
+  return item.hidden
+    ? `/work/all/experiment/${item.experimentSlug}`
+    : `/work/experiment/${item.experimentSlug}`;
 }

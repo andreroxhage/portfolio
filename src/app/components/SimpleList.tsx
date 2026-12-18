@@ -3,14 +3,16 @@ import { experimentRegistry } from '@/app/data/experiments';
 import { writingRegistry } from '@/app/data/writing';
 import { ListRow } from '@/app/components/ListRow';
 import Link from 'next/link';
+import { experimentHref } from '@/app/types';
 
 const sectionHeading =
   'text-base leading-tight tracking-wide font-medium text-foreground mb-2 md:mb-4';
 
-export function SimpleList() {
+// showAll (/work/all) also lists the hidden experiments
+export function SimpleList({ showAll = false }: { showAll?: boolean }) {
   const projects = [...projectRegistry].sort((a, b) => a.order - b.order);
   const experiments = experimentRegistry
-    .filter(e => !e.hidden)
+    .filter(e => showAll || !e.hidden)
     .sort((a, b) => a.order - b.order);
   const writing = [...writingRegistry].sort((a, b) => a.order - b.order);
 
@@ -92,7 +94,7 @@ export function SimpleList() {
               <ListRow
                 title={e.title}
                 description={e.subtitle}
-                href={`/work/experiment/${e.experimentSlug}`}
+                href={experimentHref(e)}
               />
             </li>
           ))}
