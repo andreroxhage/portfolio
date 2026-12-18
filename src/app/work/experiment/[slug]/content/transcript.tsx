@@ -60,10 +60,10 @@ export default function TranscriptContent() {
         <P>
           I&apos;m a fan of the meeting transcripts in Notion, Google Meet and
           Granola. But many of my meetings can&apos;t go to a cloud service.
-          Client meetings, user research interviews and talks with advisers have
-          to stay compliant. It also builds trust. When I say I record a meeting
-          only for my own notes, and that the transcript is anonymized and stays
-          on my Mac, people find it much easier to say yes.
+          Client meetings and user research interviews have to stay compliant.
+          It also builds trust. When I say I record a meeting only for my own
+          notes, and that the transcript is anonymized and stays on my Mac,
+          people find it much easier to say yes.
         </P>
         <P>
           So the text comes from Whisper, an open-source speech model that runs
@@ -75,7 +75,7 @@ export default function TranscriptContent() {
         <Still
           name="transcript"
           alt="A meeting transcript in Transcript, with each turn under a named speaker"
-          caption="A transcript with named speakers, made on the Mac."
+          caption="A user research interview, with a starred quote and how much each person talks."
         />
       </WideSection>
 
@@ -93,26 +93,32 @@ export default function TranscriptContent() {
           short summary.
         </P>
         <P>
-          The accuracy isn&apos;t perfect, and it&apos;s still worth it. I stay
-          compliant, I don&apos;t take notes by hand, and I can give the meeting
-          my full attention. I also kept the app small on purpose, because more
-          features don&apos;t make a better tool. Old analog radios and vinyl
-          players inspired the look, with records and microphones as metaphors
-          for what the app does. That made it more fun to use, too.
+          The accuracy isn&apos;t perfect, but a little help goes a long way.
+          Telling the app how many people speak, and adding the names and terms
+          Whisper should know, makes a clear difference. The coming version
+          takes it further. You can give each recording a short context, like
+          who takes part and what it&apos;s about. When you correct a misheard
+          word, the app offers to fix it everywhere else or add it to the
+          vocabulary, and after each run it suggests fixes for near misses of
+          your terms that you accept or reject in one sheet. Find in Transcript
+          jumps to every place a word was said.
+        </P>
+        <P>
+          Even with a word or two wrong, it&apos;s worth it. I stay compliant, I
+          don&apos;t take notes by hand, and I can give the meeting my full
+          attention. I also kept the app small on purpose, because more features
+          don&apos;t make a better tool. Old analog radios and vinyl players
+          inspired the look, with records and microphones as metaphors for what
+          the app does. That made it more fun to use, too.
         </P>
       </MiddleSection>
 
-      <MiddleSection className="mb-20 space-y-12">
+      <MiddleSection className="mb-20">
         <PageVideo
           src={`${MEDIA}/transcribe`}
           aspectRatio="16/10"
           alt="Transcribing a recording on the Mac: the progress, then the transcript with each turn under its speaker"
           caption="Choose a recording and Whisper writes the transcript on the Mac, speaker by speaker."
-        />
-        <Still
-          name="summary"
-          alt="A short local summary above the transcript"
-          caption="The summary comes from a model that runs on the Mac too."
         />
       </MiddleSection>
 
@@ -165,11 +171,11 @@ export default function TranscriptContent() {
         <SectionHeading>Next, agents that read my meetings</SectionHeading>
         <P>
           My agents already read the docs repo. Meetings are the part they
-          can&apos;t reach yet, so the next version is planned to open
-          Transcript to them through MCP, the protocol that tools like Claude
-          Code use to talk to other apps. In Settings you&apos;ll choose which
-          projects an agent may read, and you can keep it to their anonymized
-          copies. It isn&apos;t in version 1.0.
+          can&apos;t reach yet, so the coming version opens Transcript to them
+          through MCP, the protocol that tools like Claude Code use to talk to
+          other apps. In Settings you&apos;ll choose which projects an agent may
+          read, and you can keep it to their anonymized copies. It isn&apos;t in
+          version 1.0.
         </P>
         <P>
           An agent&apos;s model may run outside the Mac, so this is where
