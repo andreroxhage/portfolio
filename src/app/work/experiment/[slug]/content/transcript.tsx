@@ -55,7 +55,7 @@ export default function TranscriptContent() {
           I want my design decisions to rest on data. I collect, analyze, build
           and iterate. Transcript is a product of my own where I ran that loop
           from the first need to the release. It&apos;s an offline transcription
-          app for Mac, made with Ludwig Cederberg.
+          app for Mac.
         </Lead>
         <P>
           I&apos;m a fan of the meeting transcripts in Notion, Google Meet and
@@ -197,7 +197,10 @@ export default function TranscriptContent() {
           design and build from. And as local AI models get better, every
           transcript will too.
         </P>
-        <P>Transcript is made by André Roxhage and Ludwig Cederberg.</P>
+        <P>
+          I designed and built the Mac app. Ludwig Cederberg built the first
+          iPhone version and helped split the code into a shared core.
+        </P>
       </MiddleSection>
     </>
   );
