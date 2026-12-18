@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react';
 import './transcript-mcp-path.css';
 
-// The planned agent access (MCP), drawn on the launch film's grille: one Mac,
+// Agent access (MCP), drawn on the launch film's grille: one Mac,
 // with Transcript and the agent side by side, joined by MCP. The agent reads
 // only the anonymized copy. The figure names no product.
 // Markup and CSS come from the film's MCP piece, round 6 (André's pick D). The
 // sample labels follow what Anonymize writes ("Person A", "Place A").
-// The caption and the copy next to it say the feature is planned; the drawing
-// itself carries no "planned" label (André's call).
+// It ships with the release the page goes live with (André, 2026-12-18), so
+// no "planned" label in the caption or the copy.
 const hole = (left: number, k: number, o: number) =>
   ({ left: `${left}em`, '--k': k, '--o': o }) as CSSProperties;
 

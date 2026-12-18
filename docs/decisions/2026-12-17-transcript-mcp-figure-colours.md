@@ -4,7 +4,7 @@ Date: 2026-12-17 · Status: active
 
 ## Decided
 
-The planned agent access (MCP) figure on the Transcript page uses the launch film's own palette: grey plates, call blue and coral, always in the film's dark look, on light and dark pages (André, 2026-12-17: "lets only use the dark mode ones"). Its CSS, `src/app/work/experiment/[slug]/content/transcript-mcp-path.css`, holds these as raw values. Its radii are in `em` and scale with the drawing. It is an allowed exception in `.claude/rules/tokens.md`. André chose this on 2026-12-17.
+The agent access (MCP) figure on the Transcript page uses the launch film's own palette: grey plates, call blue and coral, always in the film's dark look, on light and dark pages (André, 2026-12-17: "lets only use the dark mode ones"). Its CSS, `src/app/work/experiment/[slug]/content/transcript-mcp-path.css`, holds these as raw values. Its radii are in `em` and scale with the drawing. It is an allowed exception in `.claude/rules/tokens.md`. André chose this on 2026-12-17.
 
 ## Why
 

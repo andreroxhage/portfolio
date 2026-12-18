@@ -87,8 +87,8 @@ export default function TranscriptContent() {
           them, so Anonymize makes a separate copy where every person becomes a
           label like Person A, and so do the companies and places you pick.
           Meetings need decisions and action items, so a local model can write a
-          short summary. And since my AI agents already read our project docs, I
-          want them to read my meetings too, through MCP.
+          short summary. My AI agents already read our project docs, so
+          Transcript lets them read my meetings too, through MCP.
         </P>
         <P>
           The accuracy isn&apos;t perfect, but a little help goes a long way.
@@ -149,19 +149,18 @@ export default function TranscriptContent() {
 
       {/* Agents over MCP: the docs repo above is why, Anonymize is how */}
       <MiddleSection className="mb-10 space-y-4">
-        <SectionHeading>Next, agents that read my meetings</SectionHeading>
+        <SectionHeading>Agents that read my meetings</SectionHeading>
         <P>
-          My agents already read the docs repo. Meetings are the part they
-          can&apos;t reach yet, so the coming version opens Transcript to them
-          through MCP, the protocol that tools like Claude Code use to talk to
-          other apps. In Settings you&apos;ll choose which projects an agent may
-          read, and you can keep it to their anonymized copies. It isn&apos;t in
-          version 1.0.
+          My agents already read the docs repo. Meetings were the part they
+          couldn&apos;t reach, so Transcript opens to them through MCP, the
+          protocol that tools like Claude Code use to talk to other apps. In
+          Settings you choose which projects an agent may read, and you can keep
+          it to their anonymized copies.
         </P>
       </MiddleSection>
 
       <WideSection className="mb-10">
-        <TranscriptAgentPath caption="Planned for a coming version: on the same Mac, the agent reads the anonymized copy through MCP." />
+        <TranscriptAgentPath caption="The agent reads the anonymized copy through MCP. The original stays on the Mac." />
       </WideSection>
 
       <MiddleSection className="mb-10">
@@ -191,8 +190,7 @@ export default function TranscriptContent() {
           agents build fast and still build the right thing, and I could change
           direction without losing what I had decided. That is also what the app
           is for. Transcripts of real meetings give me the full context to
-          design and build from. And as local AI models get better, every
-          transcript will too.
+          design and build from.
         </P>
       </MiddleSection>
     </>
