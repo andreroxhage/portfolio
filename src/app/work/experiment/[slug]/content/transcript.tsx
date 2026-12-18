@@ -94,14 +94,10 @@ export default function TranscriptContent() {
         </P>
         <P>
           The accuracy isn&apos;t perfect, but a little help goes a long way.
-          Telling the app how many people speak, and adding the names and terms
-          Whisper should know, makes a clear difference. The coming version
-          takes it further. You can give each recording a short context, like
-          who takes part and what it&apos;s about. When you correct a misheard
-          word, the app offers to fix it everywhere else or add it to the
-          vocabulary, and after each run it suggests fixes for near misses of
-          your terms that you accept or reject in one sheet. Find in Transcript
-          jumps to every place a word was said.
+          Telling the app how many people speak and which names to expect makes
+          a clear difference. In the coming version I can also give each
+          recording a short context, and when I fix a misheard name once, the
+          app offers to fix it everywhere.
         </P>
         <P>
           Even with a word or two wrong, it&apos;s worth it. I stay compliant, I
