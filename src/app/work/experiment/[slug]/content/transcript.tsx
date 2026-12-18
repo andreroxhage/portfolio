@@ -103,9 +103,12 @@ export default function TranscriptContent() {
           Even with a word or two wrong, it&apos;s worth it. I stay compliant, I
           don&apos;t take notes by hand, and I can give the meeting my full
           attention. I also kept the app small on purpose, because more features
-          don&apos;t make a better tool. Old analog radios and vinyl players
-          inspired the look, with records and microphones as metaphors for what
-          the app does. That made it more fun to use, too.
+          don&apos;t make a better tool. Ludwig Cederberg helped by testing the
+          app and trying out an iPhone version, where you record on the phone
+          and the Mac transcribes it over the local network. We decided to leave
+          it out. Old analog radios and vinyl players inspired the look, with
+          records and microphones as metaphors for what the app does. That made
+          it more fun to use, too.
         </P>
       </MiddleSection>
 
@@ -196,10 +199,6 @@ export default function TranscriptContent() {
           is for. Transcripts of real meetings give me the full context to
           design and build from. And as local AI models get better, every
           transcript will too.
-        </P>
-        <P>
-          I designed and built the Mac app. Ludwig Cederberg built the first
-          iPhone version and helped split the code into a shared core.
         </P>
       </MiddleSection>
     </>
