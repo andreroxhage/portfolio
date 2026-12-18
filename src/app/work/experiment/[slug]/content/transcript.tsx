@@ -106,9 +106,7 @@ export default function TranscriptContent() {
           don&apos;t make a better tool. Ludwig Cederberg helped by testing the
           app and trying out an iPhone version, where you record on the phone
           and the Mac transcribes it over the local network. We decided to leave
-          it out. Old analog radios and vinyl players inspired the look, with
-          records and microphones as metaphors for what the app does. That made
-          it more fun to use, too.
+          it out.
         </P>
       </MiddleSection>
 
