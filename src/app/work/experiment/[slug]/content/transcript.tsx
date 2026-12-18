@@ -50,13 +50,18 @@ export default function TranscriptContent() {
   return (
     <>
       {/* Hook */}
-      <MiddleSection className="mb-10 space-y-4">
+      <MiddleSection className="mb-10">
         <Lead>
           I want my design decisions to rest on data. I collect, analyze, build
           and iterate. Transcript is a product of my own where I ran that loop
           from the first need to the release. It&apos;s an offline transcription
           app for Mac.
         </Lead>
+      </MiddleSection>
+
+      {/* Why: text first, no image before the reader is in */}
+      <MiddleSection className="mb-20 space-y-4">
+        <SectionHeading>Why it runs offline</SectionHeading>
         <P>
           I&apos;m a fan of the meeting transcripts in Notion, Google Meet and
           Granola. But many of my meetings can&apos;t go to a cloud service.
@@ -70,14 +75,6 @@ export default function TranscriptContent() {
           on the Mac itself. Nothing has to leave the room.
         </P>
       </MiddleSection>
-
-      <WideSection className="mb-20">
-        <Still
-          name="transcript"
-          alt="A meeting transcript in Transcript, with each turn under a named speaker"
-          caption="A user research interview, with a starred quote and how much each person talks."
-        />
-      </WideSection>
 
       {/* The features come from research work */}
       <MiddleSection className="mb-10 space-y-4">
@@ -110,12 +107,17 @@ export default function TranscriptContent() {
         </P>
       </MiddleSection>
 
-      <MiddleSection className="mb-20">
+      <MiddleSection className="mb-20 space-y-12">
         <PageVideo
           src={`${MEDIA}/transcribe`}
           aspectRatio="16/10"
           alt="Transcribing a recording on the Mac: the progress, then the transcript with each turn under its speaker"
           caption="Choose a recording and Whisper writes the transcript on the Mac, speaker by speaker."
+        />
+        <Still
+          name="transcript"
+          alt="A meeting transcript in Transcript, with each turn under a named speaker"
+          caption="A user research interview, with a starred quote and how much each person talks."
         />
       </MiddleSection>
 
