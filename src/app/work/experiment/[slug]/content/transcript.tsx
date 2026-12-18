@@ -107,7 +107,7 @@ export default function TranscriptContent() {
           src={`${MEDIA}/transcribe`}
           aspectRatio="16/10"
           alt="Transcribing a recording on the Mac: the progress, then the transcript with each turn under its speaker"
-          caption="Pick a recording and the transcript is written on the Mac, offline."
+          caption="Choose a recording and Whisper writes the transcript on the Mac, speaker by speaker."
         />
         <Still
           name="summary"
@@ -151,49 +151,12 @@ export default function TranscriptContent() {
         </P>
       </MiddleSection>
 
-      <MiddleSection className="mb-20 space-y-12">
-        <Still
-          name="find"
-          alt="Find in Transcript with the word car, every match marked in the turns, 1 of 6"
-          caption="Find in Transcript jumps to every place a word was said."
-        />
-        <PageVideo
-          src={`${MEDIA}/naming`}
-          aspectRatio="16/10"
-          alt="Typing a name for a speaker, and every turn of that speaker updating"
-          caption="Name a speaker once and the whole transcript follows."
-        />
+      <MiddleSection className="mb-20">
         <PageVideo
           src={`${MEDIA}/anonymize`}
           aspectRatio="16/10"
           alt="The same transcript before and after Anonymize, with people, companies and places replaced by labels"
           caption="Anonymize writes a separate copy that is safe to share."
-        />
-      </MiddleSection>
-
-      {/* Shipping */}
-      <MiddleSection className="mb-10 space-y-4">
-        <SectionHeading>Shipping version 1.0</SectionHeading>
-        <P>
-          We had a bigger vision too. A prototype iPhone app recorded the
-          meeting, sent it encrypted over Wi-Fi to the Mac when you turned that
-          on, and got the finished transcript back. We left it out of version
-          1.0 to ship a Mac app we trust first.
-        </P>
-        <P>
-          Version 1.0 came out on 13 December 2026. It&apos;s a signed zip on
-          GitHub, not notarized by Apple. That was a choice, so the first time
-          you open it you click Open Anyway once. It needs a Mac with Apple
-          silicon and macOS 26 or later.
-        </P>
-      </MiddleSection>
-
-      <MiddleSection className="mb-20">
-        <PageVideo
-          src={`${MEDIA}/sample`}
-          aspectRatio="16/10"
-          alt="Try a Sample on the start screen, then the sample meeting transcribed with its speakers"
-          caption="Try a Sample shows what it does before you record anything."
         />
       </MiddleSection>
 
@@ -214,14 +177,6 @@ export default function TranscriptContent() {
           real names stays on the Mac, and the agent reads Person A and Place A
           instead.
         </P>
-      </MiddleSection>
-
-      <MiddleSection className="mb-12">
-        <Still
-          name="agents"
-          alt="Settings, AI tab: connect Claude Code or Claude Desktop, and per project choose whether Claude can read nothing, the anonymized copies or everything"
-          caption="From the coming version: per project, you choose what an agent can read."
-        />
       </MiddleSection>
 
       <WideSection className="mb-20">
