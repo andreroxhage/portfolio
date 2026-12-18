@@ -9,7 +9,9 @@ const sectionHeading =
 
 export function SimpleList() {
   const projects = [...projectRegistry].sort((a, b) => a.order - b.order);
-  const experiments = [...experimentRegistry].sort((a, b) => a.order - b.order);
+  const experiments = experimentRegistry
+    .filter(e => !e.hidden)
+    .sort((a, b) => a.order - b.order);
   const writing = [...writingRegistry].sort((a, b) => a.order - b.order);
 
   return (

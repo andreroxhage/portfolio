@@ -39,7 +39,7 @@ const activeWritings: NavItem[] = [...writingRegistry]
   }));
 
 const activeExperiments: NavItem[] = [...experimentRegistry]
-  .filter(e => experimentContentSlugs.includes(e.experimentSlug))
+  .filter(e => !e.hidden && experimentContentSlugs.includes(e.experimentSlug))
   .sort((a, b) => a.order - b.order)
   .map(e => ({
     slug: e.experimentSlug,

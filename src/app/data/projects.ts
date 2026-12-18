@@ -15,7 +15,7 @@ export const projectRegistry: ProjectMeta[] = [
     intervalTime: 5000,
     roundedCorners: false,
     tags: ['Design Engineering', 'SaaS'],
-    order: 0,
+    order: 1,
     type: 'project',
     // Dark-mode title: the light value (0.387) was about 2:1 on the dark
     // surface, so it is lifted to 0.7 at the same hue and chroma
@@ -35,8 +35,9 @@ export const projectRegistry: ProjectMeta[] = [
       'Abstract representation of artificial intelligence and cognitive science',
     imageFader: ['/resource/projects/fenrir_1.png'],
     tags: ['System Design', 'Investigative AI'],
-    order: 1,
+    order: 2,
     type: 'project',
+    showInPreview: false,
     titleColor: 'oklch(0.6856 0.0518 149.31)',
     titleColorLight: 'oklch(0.4588 0.0518 149.31)',
   },
@@ -48,7 +49,7 @@ export const projectRegistry: ProjectMeta[] = [
       'A controlled study with 51 clinicians on when AI should surface its suggestion. Show it too early and it quietly takes over their reasoning; hold it back and judgment stays sharp',
     date: '2025',
     tags: ['UX Research', 'Clinical AI'],
-    order: 2,
+    order: 3,
     type: 'project',
     titleColor: 'oklch(0.64 0.07 232)',
     titleColorLight: 'oklch(0.46 0.07 232)',

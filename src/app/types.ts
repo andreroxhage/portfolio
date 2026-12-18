@@ -32,6 +32,8 @@ export interface ExperimentMeta {
   subtitle: string;
   previewSubtitle?: string;
   showInPreview?: boolean;
+  // Left out of /work and the prev/next links. The page still opens by its URL
+  hidden?: boolean;
   date: string;
   image?: string;
   imageAlt?: string;
