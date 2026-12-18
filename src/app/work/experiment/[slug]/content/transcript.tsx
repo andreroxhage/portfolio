@@ -95,9 +95,9 @@ export default function TranscriptContent() {
         <P>
           The accuracy isn&apos;t perfect, but a little help goes a long way.
           Telling the app how many people speak and which names to expect makes
-          a clear difference. In the coming version I can also give each
-          recording a short context, and when I fix a misheard name once, the
-          app offers to fix it everywhere.
+          a clear difference. I can also give each recording a short context,
+          and when I fix a misheard name once, the app offers to fix it
+          everywhere.
         </P>
         <P>
           Even with a word or two wrong, it&apos;s worth it. I stay compliant, I
