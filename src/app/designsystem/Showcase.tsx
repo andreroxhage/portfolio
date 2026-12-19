@@ -684,7 +684,7 @@ export function Showcase() {
                   <RepoHeaderLink url="https://github.com/andreroxhage/transcript" />
                 </div>
                 <p className="text-sm text-surface-dark-muted">
-                  Free · Mac with Apple silicon · macOS 26 or later
+                  Mac with Apple silicon · macOS 26 or later
                 </p>
               </div>
               <RepoCallout url="https://github.com/andreroxhage" />

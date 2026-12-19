@@ -43,6 +43,8 @@ Keep it to about 150 words. A list of cases may make it longer.
 | 2026-12-13 | [Surface, type and motion fixes, batch B](2026-12-13-surface-type-and-motion-fixes-batch-b.md) |
 | 2026-12-13 | [Owner review: footer headings and the card shadow](2026-12-13-owner-review-footer-headings-and-card-shadow.md) |
 | 2026-12-14 | [The experiment download header and route](2026-12-14-experiment-download-header.md) |
-| 2026-12-14 | [Transcript showcase: the app window on baked warm cards](2026-12-14-transcript-showcase-backgrounds.md) |
+| 2026-12-14 | [Transcript showcase: the app's grille as the background](2026-12-14-transcript-showcase-backgrounds.md) (replaced) |
 | 2026-12-15 | [The launch film: Remotion timeline, HTML UI, one Blender shot](2026-12-15-launch-film-pipeline.md) |
 | 2026-12-17 | [The Transcript MCP figure keeps the film's colours](2026-12-17-transcript-mcp-figure-colours.md) |
+| 2026-12-17 | [Transcript showcase: the launch film's plate behind the app](2026-12-17-transcript-showcase-film-plate.md) |
+| 2026-12-19 | [The launch film plays without captions, poster frame 110](2026-12-19-launch-film-without-captions.md) |

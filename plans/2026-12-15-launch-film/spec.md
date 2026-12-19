@@ -125,3 +125,7 @@ Each session uses `tdd` where a test is possible, runs `code-review` on its diff
 - Gate F: André reviews the animatic and the 720p rough cut on the board before the 1080p and 4K renders.
 - An images-only version later (André, round 1, Q5) is the animatic above, kept as its own render.
 - Remotion's licence is free for individuals; check it still is before relying on it.
+
+## Changed during execution
+
+- 2026-12-17, André: "no caption in the video". The captions file is gone (`83c65ac`) and the poster is frame 110 (`6be040b`). Stories 3 and 4 and the Captions line above no longer hold. See `docs/decisions/2026-12-19-launch-film-without-captions.md`.

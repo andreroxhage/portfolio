@@ -127,7 +127,7 @@ export function galleryItemToGridItem(item: GalleryItem): GridItem {
     intervalTime: item.intervalTime,
     roundedCorners: item.roundedCorners,
     order: item.order,
-    href: `/work/experiment/${item.experimentSlug}`,
+    href: experimentHref(item),
   };
 }
 

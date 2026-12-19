@@ -160,7 +160,7 @@ export default function TranscriptContent() {
       </MiddleSection>
 
       <WideSection className="mb-12">
-        <TranscriptAgentPath caption="The agent reads the anonymized copy through MCP. The original stays on the Mac." />
+        <TranscriptAgentPath caption="With anonymized copies only, the agent reads the anonymized copy through MCP. The original stays on the Mac." />
       </WideSection>
 
       <MiddleSection className="mb-20">

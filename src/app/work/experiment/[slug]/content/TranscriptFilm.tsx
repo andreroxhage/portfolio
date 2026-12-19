@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent, PointerEvent } from 'react';
 import Image from 'next/image';
-import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import {
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconVolume,
+  IconVolumeOff,
+} from '@tabler/icons-react';
 import { useVideo } from '@/app/hooks/useVideo';
 import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 import { cn } from '@/lib/utils';
@@ -174,9 +179,9 @@ export function TranscriptFilm({
           className={cn(control, 'size-16 md:size-20')}
         >
           {playing ? (
-            <Pause className="size-7 md:size-8" />
+            <IconPlayerPause aria-hidden className="size-7 md:size-8" />
           ) : (
-            <Play className="ml-1 size-7 md:size-8" />
+            <IconPlayerPlay aria-hidden className="ml-1 size-7 md:size-8" />
           )}
         </button>
         <button
@@ -188,9 +193,9 @@ export function TranscriptFilm({
           className={cn(control, 'size-12 md:size-14')}
         >
           {muted ? (
-            <VolumeX className="size-5 md:size-6" />
+            <IconVolumeOff aria-hidden className="size-5 md:size-6" />
           ) : (
-            <Volume2 className="size-5 md:size-6" />
+            <IconVolume aria-hidden className="size-5 md:size-6" />
           )}
         </button>
       </div>

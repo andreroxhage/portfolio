@@ -1,6 +1,6 @@
 # The Transcript launch film: Remotion timeline, HTML UI, one Blender shot
 
-Date: 2026-12-15 · Status: active
+Date: 2026-12-15 · Status: active; captions and poster replaced by `2026-12-19-launch-film-without-captions.md`
 
 ## Decided
 

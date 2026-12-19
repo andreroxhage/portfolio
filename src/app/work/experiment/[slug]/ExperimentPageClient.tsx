@@ -44,6 +44,7 @@ export default function ExperimentPageClient({ slug }: { slug: string }) {
             title={experiment.title}
             year={experiment.date}
             tags={experiment.tags}
+            backHref={experiment.hidden ? '/work/all' : undefined}
           />
           <div className="flex w-full items-center justify-between gap-4">
             <motion.h1

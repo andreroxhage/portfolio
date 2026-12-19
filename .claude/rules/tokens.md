@@ -26,7 +26,7 @@ Why colour and radius are strict: a wrong one is seen at once and breaks dark mo
 - Per-project brand colours in `src/app/data/projects.ts`, applied by `ProjectHeader`.
 - Assets that cannot read CSS: `src/app/icon.svg`, `src/app/manifest.webmanifest`, and the viewport `themeColor` in `src/app/layout.tsx`.
 - WebGL scene and shader files under `WebGLCanvas/` and `OceanTransition/`.
-- The Transcript MCP figure's CSS, `transcript-mcp-path.css` beside the Transcript page: the launch film's palette (`docs/decisions/2026-12-17-transcript-mcp-figure-colours.md`).
+- The Transcript MCP figure's CSS, `transcript-mcp-path.css` beside the Transcript page: the launch film's palette, and its radii in `em` so they scale with the drawing (`docs/decisions/2026-12-17-transcript-mcp-figure-colours.md`).
 - `globals.css` itself, where the values live.
 
 ## When a value becomes a token

@@ -8,8 +8,6 @@ import { DURATION, EASING, STAGGER } from '@/app/lib/motion';
 import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 import { TranscriptFilm } from './TranscriptFilm';
 
-const MEDIA = '/resource/projects/transcript';
-
 // The Transcript page's own header (one page only, André 2026-12-17, layout 2
 // of the header board): the title and the download in one row, then the
 // launch film as large as the first screen allows. The header is as wide as
@@ -65,11 +63,13 @@ export default function TranscriptHero({
           </div>
         )}
       </div>
-      <TranscriptFilm
-        videoIdentifier="transcript-film"
-        poster={`${MEDIA}/film-poster.webp`}
-        alt="The Transcript launch film: a meeting is recorded, transcribed with named speakers, anonymized and summarized, all on the Mac"
-      />
+      {experiment.videoIdentifier && experiment.posterImage && (
+        <TranscriptFilm
+          videoIdentifier={experiment.videoIdentifier}
+          poster={experiment.posterImage}
+          alt="The Transcript launch film: a meeting is recorded, transcribed with named speakers, anonymized and summarized, all on the Mac"
+        />
+      )}
     </header>
   );
 }

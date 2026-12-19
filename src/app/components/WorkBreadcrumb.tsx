@@ -11,12 +11,15 @@ interface WorkBreadcrumbProps {
   title: string;
   year?: string;
   tags?: string[];
+  /** Where the back link goes: /work/all for a hidden experiment */
+  backHref?: string;
 }
 
 export default function WorkBreadcrumb({
   title,
   year,
   tags,
+  backHref = '/work',
 }: WorkBreadcrumbProps) {
   const reducedMotion = useReducedMotion();
 
@@ -31,7 +34,7 @@ export default function WorkBreadcrumb({
       <ol className="flex items-center min-w-0">
         <li>
           <Link
-            href="/work"
+            href={backHref}
             className="group -my-3 flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-primary-800 dark:hover:text-primary-400 transition-colors duration-200"
           >
             <IconArrowLeft
