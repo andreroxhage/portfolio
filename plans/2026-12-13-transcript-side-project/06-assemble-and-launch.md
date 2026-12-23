@@ -69,7 +69,7 @@ Show the screenshots, the preview URL and the metadata. Only after my explicit "
 
 ## Changed during execution
 
-Status: on `feat/transcript-page`, waiting for the owner's "launch". Autonomous mode: every choice below is "assumed (autonomous mode)".
+Status: done. Launched 2026-12-23 as `2ce3282` on `main`. Autonomous mode: every choice below is "assumed (autonomous mode)".
 
 - 2026-12-14 · decision 1: `showInPreview: true`, `order: 0` kept (set by 01), no other `order` changed. The home grid sorts projects and experiments together and keeps registry order on a tie, so Join CX (project, `order: 0`) stays first and Transcript is the first side project, second overall. The plan's "`order: 1`, others move down" is dropped: the brief said order 0, first side project.
 - 2026-12-14 · decision 2: metadata unchanged. `generateMetadata` gives "Transcript | André Roxhage" and the registry subtitle. No Open Graph image added (none of the other experiments has one).
@@ -79,3 +79,4 @@ Status: on `feat/transcript-page`, waiting for the owner's "launch". Autonomous 
 - 2026-12-14 · light posters: at 4x zoom there is a faint darker line on the window's top edge. At page size (1440, device scale 1) it is not visible. Not re-encoded.
 - 2026-12-14 · `origin/main` had nothing new over the branch, so no merge was needed.
 - 2026-12-14 · verified on `next start` (dummy env): lint (only the old `ProjectCardDesktop.tsx` warning), tsc and build pass. `/api/download/transcript` gives 302 to `…/v1.0.0/Transcript-1.0.0.zip`, and v1.0.0 is the newest release. Sitemap holds the page once. `/`, `/work`, `/work/experiment/transcript`, `/work/experiment/varv` and `/work/project/join-cx` at 1440 and 390, light and dark, reduced motion on: no horizontal overflow, no broken images, 0 `<video>`. With motion on, varv's two clips and Transcript's four clips play (light MP4s only). `/api/videos` answers 500 locally because the DB env is a dummy; this is not new.
+- 2026-12-23 · launched. The owner typed "launch" in the conductor session ("no need for changing any text"). The Transcript session published v1.1.0 and pushed `2ce3282` to `main`. Checked live: the page answers 200, the download gives `Transcript-1.1.0.zip` with the release's SHA-256, the film streams, the page media match the commit, and hidden experiments show only under `/work/all`.
