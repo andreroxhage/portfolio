@@ -55,13 +55,15 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 0.75em;
+  /* Even rows: the hole sits mid-tile and the tile is shifted to x 1.5469em. At
+     1.5469em in the tile it would cross the tile's edge and be cut. */
   background:
     radial-gradient(
-        circle at 1.5469em 0.9063em,
+        circle at 0.8616em 0.9063em,
         var(--mcp-hole) var(--r),
         transparent calc(var(--r) + 0.04em)
       )
-      0 0 / var(--p) calc(2 * var(--p)),
+      0.6853em 0 / var(--p) calc(2 * var(--p)),
     radial-gradient(
         circle at 0.6813em 2.6294em,
         var(--mcp-hole) var(--r),
@@ -69,11 +71,11 @@
       )
       0 0 / var(--p) calc(2 * var(--p)),
     radial-gradient(
-        circle at 1.5469em 0.99em,
+        circle at 0.8616em 0.99em,
         var(--mcp-lip) var(--r),
         transparent calc(var(--r) + 0.04em)
       )
-      0 0 / var(--p) calc(2 * var(--p)),
+      0.6853em 0 / var(--p) calc(2 * var(--p)),
     radial-gradient(
         circle at 0.6813em 2.7131em,
         var(--mcp-lip) var(--r),
