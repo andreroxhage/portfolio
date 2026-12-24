@@ -15,10 +15,8 @@ export const experimentRegistry: ExperimentMeta[] = [
     videoIdentifier: 'transcript-film',
     posterImage: '/resource/projects/transcript/film-poster.webp',
     repoUrl: 'https://github.com/andreroxhage/transcript',
-    siteUrl: 'https://transcript.andreroxhage.com',
     download: {
       label: 'Download for Mac',
-      note: 'Mac with Apple silicon · macOS 26 or later',
     },
     order: 0,
     type: 'experiment',

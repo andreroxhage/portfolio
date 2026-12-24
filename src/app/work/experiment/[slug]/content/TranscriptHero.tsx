@@ -57,17 +57,6 @@ export default function TranscriptHero({
                 <RepoHeaderLink url={experiment.repoUrl} />
               )}
             </div>
-            <p className="text-sm text-surface-dark-muted">
-              {experiment.download.note}
-            </p>
-            {experiment.siteUrl && (
-              <a
-                href={experiment.siteUrl}
-                className="inline-flex min-h-11 items-center text-sm text-primary-800 underline decoration-primary-300 underline-offset-4 outline-none transition-colors duration-200 hover:text-primary-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring dark:text-primary-500 dark:hover:text-primary-400"
-              >
-                {new URL(experiment.siteUrl).host}
-              </a>
-            )}
           </div>
         )}
       </div>

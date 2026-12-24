@@ -183,6 +183,16 @@ export default function TranscriptContent() {
           is for. Transcripts of real meetings give me the full context to
           design and build from.
         </P>
+        <P>
+          Read more about the app at{' '}
+          <a
+            href="https://transcript.andreroxhage.com"
+            className="text-primary-800 underline decoration-primary-300 underline-offset-4 outline-none transition-colors duration-200 hover:text-primary-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring dark:text-primary-500 dark:hover:text-primary-400"
+          >
+            transcript.andreroxhage.com
+          </a>
+          .
+        </P>
       </MiddleSection>
     </>
   );

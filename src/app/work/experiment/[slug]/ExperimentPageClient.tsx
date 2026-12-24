@@ -75,9 +75,6 @@ export default function ExperimentPageClient({ slug }: { slug: string }) {
                   <RepoHeaderLink url={experiment.repoUrl} />
                 )}
               </div>
-              <p className="text-sm text-surface-dark-muted">
-                {experiment.download.note}
-              </p>
             </div>
           )}
         </header>
