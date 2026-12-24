@@ -144,7 +144,7 @@ The action green is `--color-primary`. It has its own value per theme and is not
 
 ### Font
 
-`--font-sans` is the only family. It resolves to the platform's default sans-serif: no web font is loaded. There is no display and text split.
+`--font-sans` is the only family. It resolves to the platform's default sans-serif: no web font is loaded. There is no display and text split. The Transcript landing page is the exception: its titles use Special Gothic.
 
 `--font-size-8\.5xl` and `--font-size-9\.5xl` are defined but produce no class (see section 10).
 
@@ -301,7 +301,7 @@ No page uses the `Button` primitive. Buttons on screen are styled where they are
 | `WebGLCanvasLoader`                            | `WebGLCanvas/WebGLCanvasLoader.tsx`         | Lazy loader; import this one                                   |
 | `WorkBreadcrumb`                               | `WorkBreadcrumb.tsx`                        | Back link on detail pages                                      |
 | `WorkNavigation`                               | `WorkNavigation.tsx`                        | Previous and next links between detail pages                   |
-| `ZoomParallax`                                 | `ZoomParallax/ZoomParallax.js`              | Scroll-driven zoom; legacy, with the only CSS module           |
+| `ZoomParallax`                                 | `ZoomParallax/ZoomParallax.js`              | Scroll-driven zoom; legacy, with its own CSS module            |
 | `ProjectCard`                                  | `projectHoverEffect/ProjectCard.tsx`        | Mobile project card. Not imported                              |
 | `ProjectCardDesktop`                           | `projectHoverEffect/ProjectCardDesktop.tsx` | Desktop project card                                           |
 | `ProjectsGrid`                                 | `projectHoverEffect/ProjectsGrid.tsx`       | Home project grid with a hover preview                         |
@@ -331,7 +331,7 @@ Support files, not components to reuse: `OceanTransition/createOceanSceneV2.ts`,
 - **Navigation.** The pill carries `surface-lock-dark`. Its background alpha stays high enough that the light label keeps 4.5:1 over the cream page. The menu marks the current page with `aria-current` and medium weight.
 - **Icons.** `@tabler/icons-react` for new work. `@heroicons/react` is legacy; do not add more. Icons take `currentColor`. Sizes: 16px with small text, 20px with body, 24px with headings.
 - **Classes** are merged with `cn()` from `@/lib/utils`.
-- **No CSS modules** in new components.
+- **No CSS modules** in new components. The Transcript landing page is the exception.
 - **No textures or complex gradients.** Solid semantic colours; the shimmer and aurora effects are the exceptions.
 
 ## 10. Defined but not used today

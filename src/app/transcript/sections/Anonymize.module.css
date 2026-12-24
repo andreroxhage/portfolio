@@ -1,0 +1,179 @@
+/* The band the light reads: the whole width, and a little above and below */
+.lines {
+  position: absolute;
+  inset: -110px 0;
+}
+
+/* Three layers of one page. The light is the edge between the copy above it and
+   the original below it. --ly is its height in this part. At the end of the
+   scene, without the light and with reduced motion, --light is 1 and the edge
+   lies past the foot. */
+.sheet {
+  --top: 1.4em;
+  --edge-y: max(
+    calc(var(--ly) + var(--fy, 0px)),
+    calc((var(--light, 1) - 0.999) * 9999999px)
+  );
+  display: grid;
+  padding-top: var(--top);
+}
+.copy,
+.original,
+.savedBar {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.copy {
+  clip-path: inset(-2em -2em calc(100% + var(--top) - var(--edge-y)) -2em);
+}
+.original {
+  clip-path: inset(calc(var(--edge-y) - var(--top)) -2em -2em -2em);
+}
+/* Selecting the page gives its text once */
+.original,
+.savedBar {
+  user-select: none;
+}
+/* The copy is called Anonymized when the last label shows, not before: --pass on
+   the part is the one of its last name. The link follows its status. */
+.savedBar {
+  visibility: hidden;
+}
+.savedBar .docBar {
+  visibility: visible;
+}
+.savedBar .docBar > * {
+  --after: 0.6;
+  --saved: clamp(0, (var(--pass, 1) - var(--after)) * 4.5, 1);
+  opacity: var(--saved);
+  translate: 0 calc((1 - var(--saved)) * 0.35em);
+}
+.savedBar .docBar > .link {
+  --after: 0.75;
+}
+:is(.copy, .original) .docBar {
+  opacity: 0;
+}
+.original .label,
+.copy .name {
+  visibility: hidden;
+}
+
+/* The light on the part itself: one thin line, behind the words */
+.beam {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  corner-shape: squircle;
+  pointer-events: none;
+}
+.beam::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 180px;
+  transform: translateY(calc(var(--edge-y) - 50%));
+  background:
+    linear-gradient(rgb(245 233 213 / 0.45), rgb(245 233 213 / 0.45)) center /
+      100% 2px no-repeat,
+    linear-gradient(
+      transparent,
+      rgb(245 233 213 / 0.05) 25%,
+      rgb(245 233 213 / 0.17) 50%,
+      transparent 72%
+    );
+}
+
+.docTitle {
+  font-size: 1.65em;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.docBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 0.9em 0 1.1em;
+}
+/* Part of the picture, not a link on this page */
+.link {
+  color: var(--blue);
+  cursor: default;
+  user-select: none;
+}
+.bullets {
+  margin-top: 0.4em;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.bullets li {
+  padding: 0.15em 0;
+}
+.slot {
+  display: inline-grid;
+  white-space: nowrap;
+}
+.slot > span {
+  grid-area: 1 / 1;
+}
+/* Every name has its own moment. --pass, from light/stage.ts, is 0 when the light
+   is on it, -1 a little before and 1 when the light has gone. First the name takes
+   the colour of its voice. Then a bar covers it, and opens to the label. */
+.slot {
+  --near: clamp(0, 1 + var(--pass, 1), 1);
+  --gone: clamp(0, var(--pass, 1), 1);
+  --tone: var(--voice, #f5e9d5);
+}
+.original .name {
+  color: color-mix(
+    in oklab,
+    var(--tone) calc(var(--near) * 100%),
+    var(--part-ink)
+  );
+}
+.copy .label {
+  position: relative;
+  color: color-mix(
+    in oklab,
+    var(--part-ink) calc(var(--gone) * 100%),
+    var(--tone)
+  );
+}
+.copy .label::after {
+  content: '';
+  position: absolute;
+  inset: 0.08em -0.1em 0.04em 0;
+  border-radius: 0.2em;
+  corner-shape: squircle;
+  background: var(--tone);
+  /* Cut, not scaled: the corners keep their shape while it opens */
+  clip-path: inset(
+    0 0 0 calc(100% - clamp(0, (1 - var(--gone)) * 1.5, 1) * 100%) round 0.2em
+  );
+}
+
+/* With the system's own colours there is no light to open the bars */
+@media (forced-colors: active) {
+  .copy .label::after {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  /* Room above the text, where the light can use the whole width */
+  .section {
+    margin-top: 90px;
+    padding-top: 130px;
+  }
+  .lines {
+    inset: 0 0 -40px;
+  }
+  .sheet {
+    --top: 1.1em;
+  }
+  .docTitle {
+    font-size: 1.45em;
+  }
+}

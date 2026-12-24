@@ -1,0 +1,50 @@
+.turns > div {
+  display: grid;
+  grid-template-columns: 5.2em 1fr;
+  padding: 0.5em 0;
+}
+.turns dt {
+  font-weight: 600;
+}
+.turns dt span {
+  display: block;
+  font-size: 0.86em;
+  font-weight: 400;
+}
+.turns dt {
+  color: var(--voice);
+}
+/* A line comes up when its voice talks: TURNS in light/scenes/who.ts */
+.turns > div {
+  --on: clamp(0, (var(--light, 1) - var(--said)) * 9, 1);
+}
+/* and its words follow one by one */
+.turns dd span {
+  --word: clamp(0, (var(--light, 1) - var(--said) - var(--i) * 0.011) * 22, 1);
+}
+/* Not lower, or the text falls below 4.5:1 where the part is in the dark */
+.turns dt {
+  opacity: calc(0.8 + 0.2 * var(--on));
+}
+.turns dd span {
+  opacity: calc(0.7 + 0.3 * var(--word));
+}
+.turns > div:nth-child(1) {
+  --said: 0.12;
+}
+.turns > div:nth-child(2) {
+  --said: 0.34;
+}
+.turns > div:nth-child(3) {
+  --said: 0.54;
+}
+
+@media (max-width: 767px) {
+  .section {
+    row-gap: 96px;
+    margin-top: 190px;
+  }
+  .turns > div {
+    grid-template-columns: 4.8em 1fr;
+  }
+}

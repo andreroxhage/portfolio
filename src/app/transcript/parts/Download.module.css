@@ -1,0 +1,19 @@
+/* Room for the two lines after a click, so nothing below moves */
+.note {
+  width: 100%;
+  min-height: 46px;
+  text-wrap: balance;
+}
+/* What a click answers arrives, and is not just there */
+@media (prefers-reduced-motion: no-preference) {
+  .answer {
+    display: block;
+    transition:
+      opacity 250ms ease-out,
+      translate 250ms var(--press);
+    @starting-style {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}

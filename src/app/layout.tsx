@@ -62,8 +62,11 @@ export default function RootLayout({
         <ThemeProvider>
           <QueryProvider>
             <ProjectHoverProvider>
-              <FloatingNav />
-              <ThemeToggle />
+              {/* The Transcript landing page hides this wrapper (transcript/page.css) */}
+              <div data-site-chrome>
+                <FloatingNav />
+                <ThemeToggle />
+              </div>
               {children}
             </ProjectHoverProvider>
           </QueryProvider>

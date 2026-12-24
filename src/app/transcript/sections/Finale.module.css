@@ -1,0 +1,134 @@
+/* The button stands in the tray of the arrow above it: the two are one large
+   download icon. Arrow, button and footer fill the last screen. */
+.get {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-areas:
+    'title arrow'
+    'story download';
+  column-gap: 40px;
+  margin-top: 220px;
+  padding: 0 var(--pad);
+}
+.get h2 {
+  grid-area: title;
+  align-self: end;
+  justify-self: start;
+  margin-bottom: 48px;
+  /* As wide as its words: the plate is dark behind this box */
+  max-width: 7.4em;
+}
+.arrow {
+  grid-area: arrow;
+  height: clamp(300px, calc(100svh - 322px), 780px);
+}
+.download {
+  grid-area: download;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 14px;
+  text-align: center;
+}
+/* The arrow shines close to this note, so it is as light as a title */
+.download :global(.tl-small) {
+  color: var(--ink);
+}
+.story {
+  grid-area: story;
+  place-self: center start;
+  display: grid;
+  font-size: 1.0625rem;
+  line-height: 1.53;
+  color: var(--ink-2);
+}
+.story strong {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 150ms ease;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 64px;
+  padding: 72px var(--pad) 40px;
+  font-size: 0.9375rem;
+  line-height: 1.53;
+  color: var(--ink-2);
+}
+.footer p + p {
+  margin-top: 8px;
+}
+.footer nav {
+  display: flex;
+  flex: none;
+  align-self: start;
+  gap: 24px;
+  /* The links are taller than their words, which line up with the text */
+  margin-top: -10px;
+  color: var(--ink);
+}
+.footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .story:hover strong {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Upright tablets: as high as its column is wide, so no dark gap above it */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .arrow {
+    height: min(clamp(300px, calc(100svh - 322px), 780px), calc(50vw - 20px));
+  }
+}
+
+@media (max-width: 767px) {
+  .get {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'arrow' 'download' 'story';
+    margin-top: 150px;
+  }
+  .get h2 {
+    margin-bottom: 0;
+  }
+  .arrow {
+    height: clamp(300px, 44svh, 400px);
+    margin-top: 28px;
+  }
+  .story {
+    margin-top: 16px;
+  }
+  .story strong {
+    font-size: 1.1875rem;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 40px;
+  }
+  .footer nav {
+    margin-top: 0;
+  }
+}
+
+/* No light, no arrow */
+:global(.tl:has(> .tl-light[data-off])) .arrow {
+  height: 64px;
+}
+@media (scripting: none), (forced-colors: active) {
+  .arrow {
+    height: 64px;
+  }
+}

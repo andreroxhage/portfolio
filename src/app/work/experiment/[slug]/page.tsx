@@ -30,6 +30,10 @@ export async function generateMetadata({
   return {
     title: `${experiment.title} | André Roxhage`,
     description,
+    // The app may have a page of its own. This one stands for itself in search.
+    alternates: {
+      canonical: `https://www.andreroxhage.com/work/experiment/${slug}`,
+    },
     openGraph: {
       title: `${experiment.title} | André Roxhage`,
       description,

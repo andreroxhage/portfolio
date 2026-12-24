@@ -1,0 +1,105 @@
+.questions {
+  /* Starts softer than --press, so a list this tall doesn't jump off */
+  --slide: cubic-bezier(0.3, 0, 0.1, 1);
+  display: grid;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 0.86fr);
+  column-gap: clamp(48px, 7vw, 110px);
+  margin-top: clamp(150px, 13vw, 200px);
+  padding: 0 var(--pad);
+}
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 66px;
+  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.questions summary:active svg {
+  opacity: 0.55;
+}
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+.questions summary svg {
+  flex: none;
+  width: 18px;
+  margin-right: -2px;
+  color: var(--ink-2);
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  transition:
+    transform 260ms var(--slide),
+    opacity 150ms ease-out;
+}
+.questions details[open] svg {
+  transform: rotate(45deg);
+}
+.questions details p {
+  max-width: 31em;
+  padding: 8px 0 24px;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.questions details::details-content {
+  opacity: 0;
+}
+.questions details[open]::details-content {
+  opacity: 1;
+  transition: opacity 200ms var(--press);
+}
+/* One closes while the other opens, so the list slides and nothing jumps */
+@supports (interpolate-size: allow-keywords) {
+  .questions details {
+    interpolate-size: allow-keywords;
+  }
+  .questions details::details-content {
+    height: 0;
+    /* Only up and down: a link at the start of a line keeps its whole ring */
+    overflow: visible clip;
+    transition:
+      height 300ms var(--slide),
+      opacity 120ms ease-out,
+      content-visibility 300ms allow-discrete;
+  }
+  .questions details[open]::details-content {
+    height: auto;
+    transition:
+      height 300ms var(--slide),
+      opacity 220ms ease-out 60ms,
+      content-visibility 300ms allow-discrete;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .questions summary:hover svg {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 767px) {
+  .questions {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    margin-top: 90px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .questions summary svg,
+  .questions details::details-content,
+  .questions details[open]::details-content {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .questions summary svg {
+    color: CanvasText;
+  }
+}

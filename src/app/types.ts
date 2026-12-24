@@ -47,6 +47,8 @@ export interface ExperimentMeta {
   tags?: string[];
   // Public source code, linked from the page header and footer
   repoUrl?: string;
+  // The app's own page, linked from the page header
+  siteUrl?: string;
   // An app to download: the header gets a primary Download button that
   // fetches the newest release .zip of repoUrl via /api/download/<slug>
   download?: {

@@ -1,0 +1,38 @@
+/* The Mac is the picture, so its side is wider than a part of the app needs */
+.section {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 0.5fr);
+}
+/* The room under the screen is for the keyboard, which is wider */
+.mac {
+  margin: 0 calc(var(--pad) * -0.5);
+  padding: 0 11% 23%;
+}
+.screen {
+  aspect-ratio: 1.5;
+}
+
+@media (min-width: 900px) {
+  .section {
+    margin-top: clamp(150px, 15vw, 240px);
+  }
+}
+@media (max-width: 767px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 210px;
+  }
+  .mac {
+    order: -1;
+    margin: 0 -14px;
+    padding: 0 8% 25%;
+  }
+}
+/* No light, no Mac */
+@media (scripting: none), (forced-colors: active) {
+  .mac {
+    display: none;
+  }
+}
+:global(.tl:has(> .tl-light[data-off])) .mac {
+  display: none;
+}

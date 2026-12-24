@@ -1,0 +1,137 @@
+/* Room under the card for what comes through the gate */
+.section {
+  padding-bottom: 110px;
+}
+/* Lets the keys wrap when the text is large */
+.section fieldset {
+  min-width: 0;
+}
+.choiceProject {
+  margin: 0.8em 0 0.9em;
+}
+/* Three keys side by side, round only at the outer ends */
+.joined {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.joined label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+/* Over its own words, so focus never scrolls the page away, and a little outside
+   the key: 44 pixels for a finger */
+.joined input {
+  position: absolute;
+  z-index: 1;
+  inset: min(0px, calc((2.3em - 46px) / 2)) 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.joined span {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  min-height: 2.3em;
+  padding: 0 0.8em;
+  border-radius: 0.15em;
+  corner-shape: squircle;
+}
+.joined label:first-child span {
+  border-radius: 0.6em 0.15em 0.15em 0.6em;
+}
+.joined label:last-child span {
+  border-radius: 0.15em 0.6em 0.6em 0.15em;
+}
+/* The chosen word is heavier. Its width is kept from the start. */
+.joined span::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
+/* The ivory face lies over the dark one and fades: gradients can't change slowly */
+.joined span::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: var(--ivory);
+  box-shadow:
+    inset 0 1px 0 #fffff8,
+    inset 0 -3px 3px -1px rgb(30 26 20 / 0.22);
+  opacity: 0;
+}
+.joined input:checked + span {
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    inset 0 1px 0 transparent,
+    0 0.22em 0 #5a5650;
+  color: #121318;
+  font-weight: 600;
+}
+.joined input:checked + span::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .joined span {
+    transition:
+      transform 120ms var(--press),
+      box-shadow 120ms var(--press),
+      /* The words turn when the face is half way, so they are never grey on grey */
+        color 40ms linear 35ms;
+  }
+  .joined span::before {
+    transition: opacity 120ms ease-out;
+  }
+}
+/* The ring lies over the next key */
+.joined label:has(:focus-visible) {
+  z-index: 1;
+}
+.joined input:focus-visible + span {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .joined label:hover input:not(:checked) + span {
+    background: linear-gradient(#3b3c43, #323339 55%, #292a30);
+  }
+}
+.joined label:active input:not(:checked) + span {
+  background: linear-gradient(#1b1c20, #222328);
+  /* Down into its wall, like the large keys */
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    inset 0 1px 0 transparent,
+    0 0.05em 0 #050506;
+  transform: translateY(0.17em);
+}
+@media (forced-colors: active) {
+  .joined span::before {
+    display: none;
+  }
+  .joined input:checked + span {
+    background: Highlight;
+    box-shadow: none;
+    color: HighlightText;
+    forced-color-adjust: none;
+    outline-color: CanvasText;
+  }
+}
+/* The gate hangs right under the card, so the card ends where the text ends and
+   the gate runs on under both */
+@media (min-width: 768px) {
+  .section {
+    align-items: end;
+  }
+  .section > :global(.tl-copy) {
+    margin-bottom: 14px;
+  }
+}

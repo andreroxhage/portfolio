@@ -1,3 +1,21 @@
+// The Transcript landing page has its own host name. Everything here matches
+// only that host, and is temporary until the domain is checked.
+const onTranscriptHost = [
+  { type: 'host', value: 'transcript.andreroxhage.com' },
+];
+const portfolio = 'https://www.andreroxhage.com';
+
+// Portfolio pages asked for on the Transcript host. Files, /api, /_next,
+// robots.txt and sitemap.xml are not listed, so they answer on both hosts.
+const transcriptRedirects = [
+  ...['work', 'projects', 'ideas', 'writing', 'designsystem'].map(section => ({
+    source: `/${section}/:path*`,
+    destination: `${portfolio}/${section}/:path*`,
+  })),
+  // The page itself lives at / on this host
+  { source: '/transcript', destination: '/' },
+].map(rule => ({ ...rule, has: onTranscriptHost, permanent: false }));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
@@ -16,8 +34,24 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return {
+      // Before the files, or the portfolio's home page would answer /
+      beforeFiles: [
+        { source: '/', destination: '/transcript', has: onTranscriptHost },
+        // Browsers ask for this on their own, and it is the portfolio's icon
+        {
+          source: '/favicon.ico',
+          destination: '/transcript/icon.png',
+          has: onTranscriptHost,
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
+      // First, so the permanent portfolio redirects below never answer this host
+      ...transcriptRedirects,
       {
         source: '/projects',
         destination: '/work',

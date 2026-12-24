@@ -1,0 +1,139 @@
+/* Room above the card for the whole recording */
+.section {
+  margin-top: clamp(240px, 23vw, 370px);
+}
+.partTitle {
+  margin: 0 0 0.4em;
+  font-size: 1.15em;
+  font-weight: 600;
+}
+.partNamed {
+  max-width: 500px;
+}
+/* A speaker lights up when the voice arrives: ARRIVE in light/scenes/named.ts */
+.speaker {
+  --in: clamp(0, (var(--light, 1) - var(--from)) * 9, 1);
+  --from: 0.4;
+  /* Then the app's own label is selected, and the name is typed over it */
+  --picked: clamp(0, (var(--light, 1) - var(--from)) * 24, 1);
+  --typing: clamp(0, (var(--light, 1) - var(--from) - 0.06) * 8, 1);
+  padding: 0.5em 0;
+}
+.speaker[data-voice='2'] {
+  --from: 0.54;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.row + .row {
+  margin-top: 0.7em;
+}
+.field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 2.2em;
+  padding: 0 0.8em;
+  border-radius: 0.6em;
+  corner-shape: squircle;
+  background: #121317;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--voice) calc(var(--in) * 100%), #9e9b96);
+}
+/* They look like the app's controls and do nothing here */
+.field,
+.play {
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.before {
+  position: absolute;
+  color: color-mix(
+    in oklab,
+    var(--part-ink) calc(var(--picked) * 100%),
+    var(--part-ink-2)
+  );
+  background: linear-gradient(
+      color-mix(in srgb, var(--voice) 34%, transparent) 0 0
+    )
+    0 / calc(var(--picked) * 100%) 100% no-repeat;
+  opacity: calc(1 - var(--typing) * 1000);
+}
+.typed i {
+  --at: calc(var(--typing) * var(--letters) - var(--i));
+  position: relative;
+  font-style: normal;
+  opacity: calc(var(--at) * 1000);
+}
+/* The caret stands after the newest letter and leaves with the last one */
+.typed i::after {
+  content: '';
+  position: absolute;
+  inset: 0.1em auto 0.05em calc(100% + 1px);
+  width: 1.5px;
+  background: var(--voice);
+  opacity: calc((1 - var(--at)) * 1000);
+}
+.play {
+  display: grid;
+  place-items: center;
+  width: 2.3em;
+  height: 2.05em;
+  border-radius: 0.6em;
+  corner-shape: squircle;
+}
+.play svg {
+  width: 0.95em;
+  fill: currentColor;
+}
+.ticks {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.3em;
+  padding: 0 0.3em;
+  border-radius: 0.3em;
+  corner-shape: squircle;
+  background: #0d0e12;
+}
+.ticks i {
+  width: 0.13em;
+  height: 0.86em;
+  background: #47484d;
+}
+.ticks i[data-on] {
+  /* From the left, like the voice itself */
+  --tick: clamp(0, (var(--light, 1) - var(--from) - var(--i) * 0.0014) * 24, 1);
+  background: color-mix(
+    in srgb,
+    var(--voice) calc(var(--tick) * 100%),
+    #47484d
+  );
+}
+
+@media (forced-colors: active) {
+  .field,
+  .ticks {
+    border: 1px solid CanvasText;
+  }
+  .ticks i {
+    forced-color-adjust: none;
+    background: transparent;
+  }
+  .ticks i[data-on] {
+    background: CanvasText;
+  }
+}
+@media (max-width: 767px) {
+  .section {
+    row-gap: 96px;
+    margin-top: 190px;
+  }
+  .partNamed {
+    max-width: none;
+  }
+}

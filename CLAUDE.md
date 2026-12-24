@@ -32,6 +32,7 @@ src/app/
 ├── sitemap.ts, robots.ts # SEO endpoints (generated from registries)
 ├── globals.css           # Tailwind 4 tokens, theme definitions
 ├── types.ts              # Registry types (ProjectMeta, ExperimentMeta, WritingMeta, GridItem)
+├── transcript/           # Landing page for transcript.andreroxhage.com (own look, see docs/decisions)
 ├── data/                 # Static content registries — edit here first
 │   ├── home.ts           # Hero + about copy
 │   ├── projects.ts       # projectRegistry

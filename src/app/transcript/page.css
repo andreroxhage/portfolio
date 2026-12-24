@@ -1,0 +1,450 @@
+/* The Transcript landing page: the app's own colours on a pitch black plate, the
+   same in light and dark. Every class starts with tl-. Why its own palette:
+   docs/decisions/2026-12-23-transcript-landing-page.md. */
+
+/* Close to the title font in width and height, so little moves when it arrives */
+@font-face {
+  font-family: 'Title Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 580;
+  size-adjust: 110.6%;
+  ascent-override: 90.9%;
+  descent-override: 26.7%;
+  line-gap-override: 0%;
+}
+body:has(.tl) {
+  background: #000;
+}
+body:has(.tl) [data-site-chrome] {
+  display: none;
+}
+.tl {
+  --ink: #efece6;
+  --ink-2: #aba8a2;
+  --part-ink: #ece8e2;
+  --part-ink-2: #b2aea9;
+  --blue: #9db6ec;
+  --voice-1: #8fb1ee;
+  --voice-2: #d9a066;
+  --edge: rgb(243 239 233 / 0.2);
+  --rim: rgb(243 239 233 / 0.34);
+  --key: linear-gradient(#303137, #28292e 55%, #1f2025);
+  --ivory: linear-gradient(#f9f5ef, #ece8e2 55%, #d7d3ce);
+  --press: cubic-bezier(0.23, 1, 0.32, 1);
+  /* One icon for another */
+  --swap: cubic-bezier(0.2, 0, 0, 1);
+  --pad: clamp(20px, 5.55vw, 80px);
+  /* One step of the holes: `pitch` in light/stage.ts */
+  --hole: 8px;
+  position: relative;
+  overflow: clip;
+  background: #000;
+  color: var(--ink);
+  color-scheme: dark;
+  font-family:
+    -apple-system, 'SF Pro Display', 'SF Pro Text', system-ui, 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.tl ::selection {
+  background: #5e4227;
+  color: var(--ink);
+}
+.tl-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tl-light canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.tl-page {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+:where(.tl) :is(h1, h2) {
+  margin: 0;
+  font-family: var(--font-title), 'Title Fallback', system-ui, sans-serif;
+  font-weight: 580;
+  text-wrap: balance;
+  color: var(--ink);
+}
+/* Text answers to the light: --glow is 1 when the light is near, and light/stage.ts
+   sets it on each of these. Titles go to 98% lightness, body text follows less.
+   Without the light everything is lit. */
+.tl :is(h1, h1 ~ p, h2, [data-dim]) {
+  --ink: oklch(calc(0.86 + 0.12 * var(--glow, 1)) 0.009 85);
+  --ink-2: oklch(calc(0.72 + 0.09 * var(--glow, 1)) 0.009 85);
+}
+/* A title is cut from the plate's own metal. light/plate.ts draws the light that
+   falls on its letters and along their edges, and the text here adds to it, so it is
+   a little darker of its own. */
+@media (prefers-contrast: no-preference) and (forced-colors: none) {
+  .tl-light[data-plate='metal'] ~ .tl-page :is(h1, h2) {
+    --ink: oklch(calc(0.76 + 0.06 * var(--glow, 1)) 0.009 85);
+    mix-blend-mode: plus-lighter;
+  }
+}
+@media (prefers-contrast: more) {
+  .tl {
+    --ink-2: oklch(0.9 0.009 85);
+    --part-ink-2: oklch(0.88 0.009 78);
+    --edge: rgb(243 239 233 / 0.5);
+    --rim: rgb(243 239 233 / 0.6);
+  }
+  .tl :is(h1, h1 ~ p, h2, [data-dim]) {
+    --ink: oklch(0.98 0.009 85);
+    --ink-2: oklch(0.9 0.009 85);
+  }
+  .tl-sheet::after {
+    display: none;
+  }
+  /* The light's own edge is too faint here */
+  .tl-sheet {
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+}
+:where(.tl) h1 {
+  font-size: clamp(37px, 3.9vw, 70px);
+  line-height: 1.05;
+  letter-spacing: -0.027em;
+}
+:where(.tl) h2 {
+  font-size: clamp(33px, 3.35vw, 55px);
+  line-height: 1.1;
+  letter-spacing: -0.008em;
+}
+@media (max-width: 359px) {
+  :where(.tl) h1 {
+    font-size: 34px;
+  }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  :where(.tl) h2 {
+    font-size: 31px;
+  }
+}
+:where(.tl) :is(p, dd, li, summary) {
+  text-wrap: pretty;
+}
+:where(.tl) a {
+  text-underline-offset: 4px;
+}
+.tl a:not(.tl-button) {
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  touch-action: manipulation;
+  transition:
+    color 150ms ease,
+    opacity 150ms ease-out,
+    text-decoration-color 150ms ease;
+}
+.tl a:not(.tl-button):active {
+  opacity: 0.6;
+}
+/* A focus ring is never cut at the edge of the screen */
+.tl :is(a, button, input, summary) {
+  scroll-margin-block: 24px;
+}
+.tl :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.tl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.tl-small {
+  margin: 16px 0 0;
+  max-width: 400px;
+  font-size: 0.9375rem;
+  line-height: 1.53;
+  color: var(--ink-2);
+}
+.tl-small a,
+.tl-text-link {
+  position: relative;
+  color: var(--ink);
+  text-decoration-line: underline;
+  white-space: nowrap;
+}
+/* Inside a sentence the ring stays off the word before */
+.tl .tl-small a:focus-visible,
+.tl .tl-text-link:focus-visible {
+  outline-offset: 1px;
+}
+/* Room for a finger */
+.tl-small a::before,
+.tl-text-link::before {
+  content: '';
+  position: absolute;
+  inset: -13px -8px;
+}
+/* Keys that press in, like the app's own */
+.tl-button {
+  --wall: #5a5650;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-bottom: 6px;
+  padding: 0 28px;
+  border-radius: 26px;
+  background: var(--ivory);
+  box-shadow:
+    inset 0 2px 1px #fffff8,
+    inset 0 -7px 7px -2px rgb(30 26 20 / 0.28),
+    0 6px 0 var(--wall),
+    0 9px 2px rgb(0 0 0 / 0.6);
+  color: #08080c;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--press),
+    box-shadow 120ms var(--press);
+}
+/* What answers a press is the whole key with its wall, and it stays put while the
+   key goes down */
+.tl-button::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -6px;
+  border-radius: inherit;
+}
+.tl-button:active::before {
+  inset: -5px 0 -1px;
+}
+/* A quick tap: no zoom wait, no grey flash, no selected label */
+.tl-button,
+.tl-sheet label {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tl-button svg {
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tl-button:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.45),
+    inset 0 0 0 0 rgb(30 26 20 / 0),
+    0 1px 0 var(--wall),
+    0 2px 2px rgb(0 0 0 / 0.6);
+}
+.tl-button-dark {
+  --wall: #030303;
+  background: linear-gradient(#2b2b2d, #222224 55%, #19191b);
+  box-shadow:
+    inset 0 2px 1px rgb(243 239 233 / 0.2),
+    inset 0 -6px 6px -2px rgb(0 0 0 / 0.34),
+    0 0 0 0.5px rgb(243 239 233 / 0.3),
+    0 6px 0 var(--wall),
+    0 9px 2px rgb(0 0 0 / 0.6);
+  color: var(--ink);
+}
+.tl-button-dark:active {
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.45),
+    inset 0 0 0 0 rgb(0 0 0 / 0),
+    0 0 0 0.5px rgb(243 239 233 / 0.3),
+    0 1px 0 var(--wall),
+    0 2px 2px rgb(0 0 0 / 0.6);
+}
+.tl .tl-button:focus-visible {
+  border-radius: 26px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tl a:not(.tl-button):hover {
+    text-decoration-color: currentColor;
+  }
+  .tl-button:hover {
+    background: linear-gradient(#fffdf6, #f4f0ea 55%, #e3dfda);
+  }
+  .tl-button-dark:hover {
+    background: linear-gradient(#353537, #2a2a2c 55%, #202022);
+  }
+}
+/* With the system's own colours there is no light, and keys get an outline */
+@media (forced-colors: active) {
+  .tl-light {
+    display: none;
+  }
+  .tl-button,
+  .tl-raised {
+    border: 1px solid ButtonText;
+  }
+  .tl-sheet {
+    border: 1px solid CanvasText;
+  }
+}
+/* Sections: text on one side, a part of the app on the other, with room
+   between them for the light to travel. */
+:where(.tl-section) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 0.7fr);
+  align-items: center;
+  column-gap: clamp(48px, 7vw, 110px);
+  margin-top: clamp(200px, 21vw, 330px);
+  padding: 0 var(--pad);
+}
+:where(.tl-section[data-side='left']) {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 0.5fr);
+}
+:where(.tl-section[data-side='right']) > .tl-sheet {
+  justify-self: end;
+}
+.tl-section[data-side='left'] > .tl-copy {
+  order: 2;
+}
+.tl-copy p {
+  margin: 20px 0 0;
+  max-width: 22em;
+  font-size: clamp(1.125rem, 1.46vw, 1.4375rem);
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+/* Parts of the app stand in the plate: a smooth face in the same metal, where the
+   rows of holes stop. light/plate.ts draws the face and lights its edge from the
+   holes beside it. ::before is the face without WebGL and before the light has
+   loaded. It lies on the lines between the holes, a few pixels off this box. */
+:where(.tl-sheet) {
+  --lx: 0px;
+  --ly: 0px;
+  --lr: 9999px;
+  --la: 0;
+  --fx: 0px;
+  --fy: 0px;
+  --fw: 100%;
+  --fh: 100%;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 560px;
+  padding: 1.35em 1.6em;
+  border-radius: calc(var(--hole) * 2);
+  corner-shape: squircle;
+  color: var(--part-ink);
+  font-size: clamp(14px, 1.04vw, 15px);
+  line-height: 1.5;
+}
+.tl-sheet::before,
+.tl-sheet::after {
+  content: '';
+  position: absolute;
+  left: var(--fx);
+  top: var(--fy);
+  width: var(--fw);
+  height: var(--fh);
+  border-radius: inherit;
+  corner-shape: squircle;
+  pointer-events: none;
+}
+.tl-sheet::before {
+  z-index: -1;
+  background: #0d0d0e;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.tl-light[data-plate='metal'] ~ .tl-page .tl-sheet::before {
+  display: none;
+}
+/* Dark until the light is near: a hole in the dark that follows it */
+.tl-sheet::after {
+  transition: opacity 200ms ease;
+  background: radial-gradient(
+    circle var(--lr) at var(--lx) var(--ly),
+    transparent 30%,
+    rgb(0 0 0 / calc(var(--la) * 0.55)) 70%,
+    rgb(0 0 0 / var(--la))
+  );
+}
+/* A part you use is always lit */
+.tl-sheet:has(:focus-visible)::after {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tl-sheet:hover::after {
+    opacity: 0;
+  }
+}
+.tl-quiet {
+  color: var(--part-ink-2);
+}
+.tl-strong {
+  font-weight: 600;
+}
+.tl-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.tl) [data-voice='1'] {
+  --voice: var(--voice-1);
+}
+:where(.tl) [data-voice='2'] {
+  --voice: var(--voice-2);
+}
+/* The app's raised keys */
+.tl-raised {
+  background: var(--key);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    inset 0 1px 0 rgb(243 239 233 / 0.3),
+    0 0.22em 0 #050506;
+}
+/* An icon and its words */
+.tl-line {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+/* The phone has its own staging: one column, the light in the margins and in
+   bands of its own between the texts. */
+@media (max-width: 767px) {
+  .tl {
+    --hole: 7px;
+  }
+  :where(.tl-section),
+  :where(.tl-section[data-side='left']) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+    margin-top: 150px;
+  }
+  .tl-section[data-side='left'] > .tl-copy {
+    order: 0;
+  }
+  :where(.tl-sheet) {
+    max-width: none;
+    padding: 1em 1.1em;
+    font-size: 15.5px;
+  }
+  .tl-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
