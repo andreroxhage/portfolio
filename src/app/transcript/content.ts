@@ -14,8 +14,8 @@ export const LINKS = {
 export const MEDIA = '/resource/projects/transcript/landing';
 
 export const HERO = {
-  title: 'Some\u00a0meetings can’t\u00a0leave the\u00a0room.',
-  text: 'Transcript turns client meetings and interviews into text on your Mac, with who said what. Free and open source.',
+  title: 'Turn meetings into transcripts, privately on your\u00a0Mac.',
+  text: 'Transcript writes down who said what in your meetings and interviews. Free and open source.',
   machine: 'Transcript’s recorder at 0:00, with a microphone and a Stop button',
 } as const;
 

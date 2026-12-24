@@ -52,7 +52,7 @@
   padding: 0 var(--pad) 76px;
 }
 .lead h1 {
-  max-width: 10em;
+  max-width: 12em;
 }
 .lead > p:not(:global(.tl-small)) {
   margin: 28px 0 36px;
@@ -153,8 +153,8 @@
     padding: 8px var(--pad) 40px;
   }
   .lead h1 {
-    font-size: 36px;
-    text-wrap: wrap;
+    max-width: 12em;
+    font-size: 24px;
   }
   .lead > p:not(:global(.tl-small)) {
     margin: 12px 0 16px;

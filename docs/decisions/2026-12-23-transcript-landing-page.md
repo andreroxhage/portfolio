@@ -5,7 +5,7 @@ Date: 2026-12-23 · Status: active
 ## Decided
 
 - **Job:** `transcript.andreroxhage.com` is where people get the app. The portfolio page tells how it was made.
-- **First line:** "Some meetings can't leave the room." The line under it says what the app does.
+- **First line:** "Turn meetings into transcripts, privately on your Mac." The line under it says what the app does.
 - **Search:** both pages are indexed, each with its own canonical URL and its own text. They link to each other.
 - **Code:** this repo, served by host name.
 - **Look:** a pitch black speaker plate the whole way down, for light and dark systems. The metal only shows near a lit hole. Mostly warm white.
