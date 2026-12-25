@@ -67,7 +67,7 @@ export const SECTIONS = {
   },
   ai: {
     title: 'Your AI app reads what you allow',
-    text: 'With the local MCP server, apps like Claude Code can search your transcripts. Choose Anonymized to keep the names out. Online apps send what they read to their own model.',
+    text: 'With the local MCP server, apps like Claude Code can search your transcripts. Choose Anonymized to keep the names out.',
   },
 } as const;
 
