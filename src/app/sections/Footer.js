@@ -1,8 +1,10 @@
 'use client';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { footerLinks } from '@/app/data/nav';
 import MagneticWrapper from '@/app/components/MagneticWrapper';
+import { useReducedMotion } from '@/app/hooks/useReducedMotion';
+import { DURATION } from '@/app/lib/motion';
 import { links } from '@/app/data/nav';
 
 const MotionLink = motion.create(Link);
@@ -90,7 +92,7 @@ export default function Footer() {
                           initial={{
                             color: 'oklch(var(--surface-dark-foreground))',
                             fill: 'oklch(var(--surface-dark-foreground))',
-                            opacity: shouldReduceMotion ? 1 : 0,
+                            opacity: 0,
                             translateX: 0,
                           }}
                           viewport={{ once: true }}
@@ -98,7 +100,7 @@ export default function Footer() {
                             opacity: 1,
                             transition: {
                               delay: shouldReduceMotion ? 0 : STAGGER_DELAY * i,
-                              duration: 0.4,
+                              duration: shouldReduceMotion ? 0 : DURATION.SLOW,
                               ease: 'easeInOut',
                             },
                           }}
@@ -142,7 +144,7 @@ export default function Footer() {
                           initial={{
                             color: 'oklch(var(--surface-dark-foreground))',
                             fill: 'oklch(var(--surface-dark-foreground))',
-                            opacity: shouldReduceMotion ? 1 : 0,
+                            opacity: 0,
                             translateX: 0,
                           }}
                           viewport={{ once: true }}
@@ -150,7 +152,7 @@ export default function Footer() {
                             opacity: 1,
                             transition: {
                               delay: shouldReduceMotion ? 0 : STAGGER_DELAY * i,
-                              duration: 0.4,
+                              duration: shouldReduceMotion ? 0 : DURATION.SLOW,
                               ease: 'easeInOut',
                             },
                           }}
