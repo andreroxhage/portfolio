@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: linkPicture.src,
         width: linkPicture.width,
         height: linkPicture.height,
-        alt: 'Turn meetings into transcripts, privately on your Mac. Transcript for Mac.',
+        alt: 'Who said what, without the cloud. Transcript for Mac.',
       },
     ],
   },

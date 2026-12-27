@@ -5,7 +5,7 @@ Date: 2026-12-23 · Status: active
 ## Decided
 
 - **Job:** `transcript.andreroxhage.com` is where people get the app. The portfolio page tells how it was made.
-- **First line:** "Turn meetings into transcripts, privately on your Mac." The line under it says what the app does.
+- **First line:** "Who said what, without the cloud." The line under it says what the app does.
 - **Search:** both pages are indexed, each with its own canonical URL and its own text. They link to each other.
 - **Code:** this repo, served by host name.
 - **Look:** a pitch black speaker plate the whole way down, for light and dark systems. The metal only shows near a lit hole. Mostly warm white.
@@ -41,7 +41,7 @@ For the film and the light, André asked for "the actual video in the hero", a l
 - Leading with the function or with AI apps; the portfolio's cream and green; a grey plate that follows the system theme.
 - One page as canonical for both: the other would lose its search hits.
 - A separate project: two copies of the media and the download route.
-- The headline as lights, large voice waves near the machine or the film (small ones stay above "See who said what"), a wide pointer glow, and a large "Person A" in light: too much. The page should feel cinematic.
+- The headline as lights, large voice waves near the machine or the film (small ones stay above "Every voice gets its own lines"), a wide pointer glow, and a large "Person A" in light: too much. The page should feel cinematic.
 - Other scroll patterns, and the versions "One sentence" and "Close-ups".
 - "Made by André Roxhage and Ludwig Cederberg", which the app's README says. The two differ on purpose for now.
 - Visit statistics.

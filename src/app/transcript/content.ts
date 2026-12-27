@@ -14,8 +14,8 @@ export const LINKS = {
 export const MEDIA = '/resource/projects/transcript/landing';
 
 export const HERO = {
-  title: 'Turn meetings into transcripts, privately on your\u00a0Mac.',
-  text: 'Transcript writes down who said what in your meetings and interviews. Free and open source.',
+  title: 'Who said what, without the cloud.',
+  text: 'Transcript turns meetings and interviews into text on your Mac. Free and open source.',
   machine: 'Transcript’s recorder at 0:00, with a microphone and a Stop button',
 } as const;
 
@@ -46,7 +46,7 @@ export const FILM = {
 
 export const SECTIONS = {
   who: {
-    title: 'See who said what',
+    title: 'Every voice gets its own lines',
     text: 'Record a meeting or a call, or open a file. You get the text, split by speaker.',
   },
   named: {
