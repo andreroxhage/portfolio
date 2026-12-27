@@ -1,11 +1,11 @@
 ---
 name: portfolio-charts
-description: Use before building any chart, graph, plot, sparkline, stat tile, KPI number or flow diagram on the portfolio, including charts inside project, experiment or writing pages. Covers the chart-1…chart-5 palette, ramps, marks, labels, hover and table view, all in the Claude chart style on the site's warm tokens. Also use when changing chart colors or the --chart-* tokens in globals.css.
+description: Use before building any chart, graph, plot, sparkline, stat tile, KPI number or flow diagram on the portfolio, including charts inside project, experiment or writing pages. Covers the chart-1…chart-5 palette, ramps, marks, labels, hover and table view, all in the Claude chart style on the site's own tokens. Also use when changing chart colors or the --chart-* tokens in globals.css.
 ---
 
 # Portfolio charts
 
-Charts on this site should look like Claude's charts and diagrams: quiet, thin marks, recessive grid, one clear point per figure. They wear the portfolio's own warm tokens instead of Claude's palette. The method is Claude's data-viz method; only the parameters are ours.
+Charts on this site should look like Claude's charts and diagrams: quiet, thin marks, recessive grid, one clear point per figure. They wear the portfolio's own tokens instead of Claude's palette. The method is Claude's data-viz method; only the parameters are ours.
 
 DESIGN.md is still the source of truth. This skill only covers what DESIGN.md delegates to it.
 
@@ -56,7 +56,7 @@ Then run the usual gates: `npm run lint`, `npx tsc --noEmit`, `npm run build`.
 
 ## Non-negotiables
 
-- Only `chart-*` tokens and existing semantic tokens. No hex, no rgb, no Tailwind default palette (`blue-500` etc.). Warm neutrals only.
+- Only `chart-*` tokens and existing semantic tokens. No hex, no rgb, no Tailwind default palette (`blue-500` etc.). Neutrals from the tokens only.
 - Assign slots 1→5 in order, never cycled. Never generate a sixth hue.
 - One axis per chart.
 - Thin marks, a solid 1px grid (never dashed), and separation by surface gaps, never by strokes around marks.

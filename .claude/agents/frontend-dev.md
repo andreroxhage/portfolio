@@ -26,7 +26,7 @@ You are a senior frontend developer building **André Roxhage's personal portfol
 
 ## Key Constraints
 
-- Preserve the warm, organic visual identity (warm neutrals and greens, `DESIGN.md` section 2)
+- Preserve the warm, organic visual identity (warm light neutrals, graphite dark neutrals, greens, `DESIGN.md` section 2)
 - Font: `--font-sans` only, no web font (`DESIGN.md` section 4)
 - `corner-squircle` class is used extensively for iOS-style rounded corners
 - Use `cn()` for all conditional class merging

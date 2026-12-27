@@ -21,20 +21,20 @@
   --font-size-8\.5xl: 6.5rem;
   --font-size-9\.5xl: 10rem;
 
-  /* Warm neutral scale (replaces vanilla + brand aliases) */
+  /* Neutral scale: warm, except graphite at 400 (footer headings) and from 600 */
   --color-neutral-25: oklch(0.975 0.005 85);
   --color-neutral-50: oklch(0.995 0 0);
   --color-neutral-100: oklch(0.988 0.008 80);
   --color-neutral-200: oklch(0.955 0.025 85);
   --color-neutral-300: oklch(0.91 0.025 80);
-  --color-neutral-400: oklch(0.8 0.015 80);
+  --color-neutral-400: oklch(0.8 0.003 90);
   --color-neutral-500: oklch(0.65 0.012 80);
-  --color-neutral-600: oklch(0.45 0.01 90);
-  --color-neutral-700: oklch(0.34 0.01 90);
-  --color-neutral-800: oklch(0.26 0.01 80);
-  --color-neutral-900: oklch(0.2 0.008 90);
-  --color-neutral-950: oklch(0.145 0.01 70);
-  --color-neutral-975: oklch(0.115 0.008 70);
+  --color-neutral-600: oklch(0.45 0.002 90);
+  --color-neutral-700: oklch(0.34 0.002 90);
+  --color-neutral-800: oklch(0.26 0.002 90);
+  --color-neutral-900: oklch(0.2 0.002 90);
+  --color-neutral-950: oklch(0.145 0.002 90);
+  --color-neutral-975: oklch(0.115 0.002 90);
 
   /* Primary scale (green — consolidates old primary + secondary-green) */
   --color-primary-50: oklch(0.975 0.02 148);
@@ -132,9 +132,9 @@
 .video-shimmer {
   background: linear-gradient(
     90deg,
-    oklch(0.2 0.008 90) 0%,
-    oklch(0.26 0.01 80) 50%,
-    oklch(0.2 0.008 90) 100%
+    oklch(0.2 0.002 90) 0%,
+    oklch(0.26 0.002 90) 50%,
+    oklch(0.2 0.002 90) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 2s linear infinite 0.5s;
@@ -189,7 +189,7 @@
   --surface-dark-elevated: 0.955 0.025 85;
   --surface-dark-foreground: 0.34 0.01 90;
   --surface-dark-muted: 0.45 0.01 90;
-  --surface-footer: 0.19 0.008 75;
+  --surface-footer: 0.19 0.002 90;
 
   /* Chart categorical slots — fixed order, validated for CVD (DESIGN.md → Chart Palette) */
   --chart-1: 0.6 0.12 150; /* green */
@@ -199,31 +199,31 @@
   --chart-5: 0.46 0.11 350; /* plum */
 }
 
-/* Dark mode — warm organic palette */
+/* Dark mode — graphite: near-neutral surfaces, a trace of cream in the text */
 .dark {
-  --background: 0.115 0.008 70;
-  --foreground: 0.87 0.006 85;
-  --card: 0.2 0.008 75;
-  --card-foreground: 0.97 0.005 85;
+  --background: 0.115 0.002 90;
+  --foreground: 0.87 0.003 90;
+  --card: 0.2 0.002 90;
+  --card-foreground: 0.97 0.003 90;
   --primary: 0.68 0.1 148;
   --primary-foreground: 0.99 0.005 85;
-  --secondary: 0.175 0.008 80;
-  --secondary-foreground: 0.93 0.005 85;
-  --muted: 0.165 0.01 70;
-  --muted-foreground: 0.7 0.01 80;
+  --secondary: 0.175 0.002 90;
+  --secondary-foreground: 0.93 0.003 90;
+  --muted: 0.165 0.002 90;
+  --muted-foreground: 0.7 0.003 90;
   --accent: 0.75 0.1 148;
   --accent-foreground: 0.7 0.09 148;
-  --border: 0.97 0.005 85 / 0.1;
-  --input: 0.475 0.01 70;
+  --border: 0.97 0.003 90 / 0.1;
+  --input: 0.475 0.002 90;
   --ring: 0.68 0.1 148;
 
   /* Portfolio surfaces (dark mode) */
-  --surface-dark: 0.165 0.007 75;
-  --surface-dark-card: 0.2 0.008 75;
-  --surface-dark-elevated: 0.25 0.008 75;
-  --surface-dark-foreground: 0.97 0.005 85;
-  --surface-dark-muted: 0.87 0.006 85;
-  --surface-footer: 0.145 0.008 70;
+  --surface-dark: 0.165 0.002 90;
+  --surface-dark-card: 0.2 0.002 90;
+  --surface-dark-elevated: 0.25 0.002 90;
+  --surface-dark-foreground: 0.97 0.003 90;
+  --surface-dark-muted: 0.87 0.003 90;
+  --surface-footer: 0.145 0.002 90;
 
   /* Chart slots stepped for the dark surface — same hues, same order */
   --chart-1: 0.67 0.11 150;
@@ -235,14 +235,14 @@
 
 /* Always-dark surface lock — nav, footer, header overlay */
 .surface-lock-dark {
-  --surface-dark: 0.145 0.008 70;
-  --surface-dark-card: 0.2 0.008 75;
-  --surface-dark-elevated: 0.25 0.008 75;
-  --surface-dark-foreground: 0.97 0.005 85;
-  --surface-dark-muted: 0.87 0.006 85;
-  --surface-footer: 0.19 0.008 75;
+  --surface-dark: 0.145 0.002 90;
+  --surface-dark-card: 0.2 0.002 90;
+  --surface-dark-elevated: 0.25 0.002 90;
+  --surface-dark-foreground: 0.97 0.003 90;
+  --surface-dark-muted: 0.87 0.003 90;
+  --surface-footer: 0.19 0.002 90;
   /* Hairlines on a locked-dark surface stay light in both themes */
-  --border: 0.97 0.005 85 / 0.1;
+  --border: 0.97 0.003 90 / 0.1;
 }
 
 /* Antialiased for normal weight — preserves medium/semibold distinction */
@@ -266,7 +266,7 @@ body {
   }
 }
 
-/* Text selection — warm neutral (see DESIGN.md) */
+/* Text selection — a neutral step per theme (see DESIGN.md) */
 ::selection {
   background-color: var(--color-neutral-200);
   color: oklch(var(--foreground));

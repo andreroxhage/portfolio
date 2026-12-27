@@ -8,7 +8,7 @@ import { createWaveScene } from './createScene';
 // Line colors per theme (RGB 0-1)
 const COLORS = {
   dark: [1.0, 1.0, 1.0] as const,
-  light: [0.25, 0.24, 0.23] as const, // warm dark neutral matching neutral-800
+  light: [0.25, 0.24, 0.23] as const, // warm dark neutral, for lines on the light background
 };
 
 interface WebGLCanvasProps {
