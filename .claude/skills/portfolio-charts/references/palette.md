@@ -25,7 +25,7 @@ Validated results (`scripts/check-chart-palette.mjs`), all hard gates pass:
 
 Why this order: green comes first because it is the brand, and the story series should wear it. Clay and blue follow as a warm/cool pair, and the order alternates light and dark neighbours so adjacent slots also separate by lightness, which is what colour-blind readers rely on. Adding a fourth series to scatter plots or small multiples breaks the all-pairs floor (ochre sits too close to green under deutan), hence the cap of three for those forms.
 
-Slot 1 is deliberately darker than `--primary`. Primary green (L 0.72) is under 3:1 on cream, which is fine for a button but not for a thin data mark.
+Slot 1 is deliberately not `--primary`. The action green is set per theme so that button text is readable on it; slot 1 is set so that a thin data mark has 3:1 on the background and stays apart from the other slots.
 
 ## Ordinal and sequential: magnitude, one hue
 

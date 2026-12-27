@@ -49,13 +49,14 @@ Use these first. Each flips with the theme.
 | `--color-foreground`                                         | Primary text and titles                                             |
 | `--color-card`, `--color-card-foreground`                    | Card surface and its text                                           |
 | `--color-primary`                                            | The action green: filled buttons and other clickable fills          |
-| `--color-primary-foreground`                                 | Text on the action green (a warm off-white in dark mode)            |
+| `--color-primary-hover`                                      | Hover fill of the action green: darker in light mode, lighter in dark |
+| `--color-primary-foreground`                                 | Text on the action green: white in light mode, dark green in dark   |
 | `--color-secondary`, `--color-secondary-foreground`          | Secondary surface and its text                                      |
 | `--color-muted`, `--color-muted-foreground`                  | Muted surface; secondary text (use without an alpha modifier)       |
 | `--color-accent`, `--color-accent-foreground`                | Accent surface and its text. Never `text-accent` for text           |
 | `--color-border`                                             | Hairline borders, used sparingly                                    |
 | `--color-input`                                              | Border of form inputs                                               |
-| `--color-ring`                                               | Focus ring; the action green's hue, darker in light mode for 3:1  |
+| `--color-ring`                                               | Focus ring; the action green's hue, at least 3:1 on the page        |
 | `--color-surface-dark`                                       | Base of the immersive sections and the navigation                   |
 | `--color-surface-dark-card`                                  | Card on that surface                                                |
 | `--color-surface-dark-elevated`                              | Raised element on that surface                                      |
@@ -77,13 +78,13 @@ Scale steps do not flip with the theme. Use a step only where a semantic token d
 | `--color-primary-300` | Link hover on an always-dark surface; link underline          |
 | `--color-primary-400` | Link hover in dark mode                                       |
 | `--color-primary-500` | Link text in dark mode                                        |
-| `--color-primary-600` | Hover fill of a primary button                                |
+| `--color-primary-600` | Not used on a page; a step in the chart ramp                  |
 | `--color-primary-700` | Not used                                                      |
 | `--color-primary-800` | Link text on light surfaces                                   |
 | `--color-primary-900` | Link hover on light surfaces                                  |
 | `--color-primary-950` | Not used                                                      |
 
-The action green is `--color-primary`. It has its own value per theme and is not one of the scale steps.
+The action green is `--color-primary`. It has its own value per theme. Do not swap in a scale step, even where a value is the same: a step does not flip with the theme.
 
 ### Neutral scale (warm, except graphite at 400 and from 600)
 
@@ -130,7 +131,7 @@ The action green is `--color-primary`. It has its own value per theme and is not
 
 | Need            | Class                                              |
 | --------------- | -------------------------------------------------- |
-| Primary action  | `bg-primary text-primary-foreground`               |
+| Primary action  | `bg-primary text-primary-foreground`, hover `bg-primary-hover` |
 | Page background | `bg-background`                                    |
 | Dark surface    | `bg-surface-dark`                                  |
 | Text            | `text-foreground` / `text-surface-dark-foreground` |
@@ -338,7 +339,7 @@ Support files, not components to reuse: `OceanTransition/createOceanSceneV2.ts`,
 
 These names exist in `globals.css` and nothing in `src` uses them, apart from the dev-only `/designsystem` (`src/app/designsystem/`), which shows them. They stay. Check `.claude/rules/tokens.md` before removing one.
 
-- Colour steps: `--color-neutral-50`, `--color-neutral-800`, `--color-neutral-950`, `--color-neutral-975`, `--color-primary-50`, `--color-primary-100`, `--color-primary-200`, `--color-primary-700`, `--color-primary-950`.
+- Colour steps: `--color-neutral-50`, `--color-neutral-800`, `--color-neutral-950`, `--color-neutral-975`, `--color-primary-50`, `--color-primary-100`, `--color-primary-200`, `--color-primary-600`, `--color-primary-700`, `--color-primary-950`.
 - `--color-surface-footer`.
 - `--color-chart-1` to `--color-chart-5`: reserved for charts.
 - `--font-size-8\.5xl`, `--font-size-9\.5xl`: Tailwind 4 reads another prefix for font sizes, so `text-8.5xl` and `text-9.5xl` do not exist as classes.

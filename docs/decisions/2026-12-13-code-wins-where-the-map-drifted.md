@@ -1,6 +1,6 @@
 # The code wins where the map had drifted
 
-Date: 2026-12-13 · Status: active
+Date: 2026-12-13 · Status: active · Row D9 superseded by [The action green differs per theme](2026-12-27-action-green-per-theme.md)
 
 ## Decided
 

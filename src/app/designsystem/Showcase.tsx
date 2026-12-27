@@ -90,6 +90,7 @@ const semantic = [
   'bg-card',
   'bg-card-foreground',
   'bg-primary',
+  'bg-primary-hover',
   'bg-primary-foreground',
   'bg-secondary',
   'bg-secondary-foreground',

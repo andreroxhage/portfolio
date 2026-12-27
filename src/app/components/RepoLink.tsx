@@ -71,7 +71,7 @@ export function DownloadLink({
       href={href}
       aria-label={`${label} (${appName}, zip)`}
       className={cn(
-        'group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[12px] corner-squircle bg-primary px-4 py-2 font-medium tracking-tight text-primary-foreground hover:bg-primary-600 transition-colors duration-200',
+        'group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[12px] corner-squircle bg-primary px-4 py-2 font-medium tracking-tight text-primary-foreground hover:bg-primary-hover transition-colors duration-200',
         focusRing,
         className
       )}
@@ -115,7 +115,7 @@ export function RepoCallout({ url }: { url: string }) {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[8px] corner-squircle bg-primary px-4 py-2 font-medium tracking-tight text-primary-foreground hover:bg-primary-600 transition-colors duration-200',
+            'group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[8px] corner-squircle bg-primary px-4 py-2 font-medium tracking-tight text-primary-foreground hover:bg-primary-hover transition-colors duration-200',
             focusRing
           )}
         >
