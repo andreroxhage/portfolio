@@ -51,7 +51,7 @@ Cases from this repo.
 
 | Do | Don't | Why |
 | -- | ----- | --- |
-| `bg-primary text-primary-foreground` for a filled button | `bg-primary-500` for the action colour | The action green is `--color-primary`; it is not a scale step |
+| `bg-primary text-primary-foreground` for a filled button | `bg-primary-500` for the action colour | The action green is `--color-primary`; it flips with the theme, a scale step does not |
 | `text-primary-800 dark:text-primary-500` for link text | `text-accent` for text | The accent is too pale to read |
 | `text-muted-foreground` | `text-muted-foreground/70` | The alpha drops it below 4.5:1 |
 | `bg-surface-dark` inside `surface-lock-dark` for an always-dark area | `bg-neutral-950` for a dark area | The scale step does not follow the theme tokens |
