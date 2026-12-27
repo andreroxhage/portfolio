@@ -39,13 +39,13 @@ Use the existing `primary-*` green scale. Never use the categorical slots for ma
 ## Diverging: polarity
 
 - Poles: `chart-3` blue (below / negative) ↔ `chart-2` clay (above / positive). Warm against cool reads as opposite; green against clay would read as "good/bad" and imply judgement.
-- Midpoint: `fill-foreground/15`, a warm gray that reads as "nothing" in both modes.
+- Midpoint: `fill-foreground/15`, a quiet gray (warm in light mode, graphite in dark) that reads as "nothing" in both modes.
 - Equal steps per arm: the full slot, then `/50` of the same slot.
 
 ## Emphasis and "Other"
 
 - The story series: `chart-1`.
-- Context series and the "Other" bucket: `fill-foreground/20` / `stroke-foreground/25`. Warm, because `foreground` is warm.
+- Context series and the "Other" bucket: `fill-foreground/20` / `stroke-foreground/25`. They take their tint from `foreground`: warm in light mode, near neutral in dark.
 
 ## Status
 

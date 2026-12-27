@@ -49,3 +49,4 @@ Keep it to about 150 words. A list of cases may make it longer.
 | 2026-12-17 | [Transcript showcase: the launch film's plate behind the app](2026-12-17-transcript-showcase-film-plate.md) |
 | 2026-12-19 | [The launch film plays without captions, poster frame 110](2026-12-19-launch-film-without-captions.md) |
 | 2026-12-23 | [The Transcript landing page on its own subdomain](2026-12-23-transcript-landing-page.md) |
+| 2026-12-27 | [Dark neutrals are graphite](2026-12-27-dark-neutrals-are-graphite.md) |

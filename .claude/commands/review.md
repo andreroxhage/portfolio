@@ -4,7 +4,7 @@ Review recent changes for code quality, visual consistency, design system compli
 2. Read each changed file
 3. Evaluate against:
    - TypeScript correctness (no `any`, proper types)
-   - Brand color compliance (warm palette, no hardcoded colors)
+   - Brand color compliance (warm light neutrals, graphite dark neutrals, greens, no hardcoded colors)
    - `corner-squircle` + `cn()` usage
    - `prefers-reduced-motion` for any animations
    - Accessible markup (alt text, semantic HTML)

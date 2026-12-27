@@ -26,12 +26,12 @@ A semantic colour has two names. The class uses the `--color-*` name from `@them
 
 ## 2. Visual theme
 
-**Identity.** Warm, organic and a little imperfect: cream paper, forest greens, earth tones. More a well-made notebook than a corporate brochure. Every neutral has a hint of yellow or brown.
+**Identity.** Warm, organic and a little imperfect: cream paper, forest greens, earth tones. More a well-made notebook than a corporate brochure. Light neutrals have a hint of yellow or brown; dark ones are graphite, near neutral.
 
 **Philosophy.** Reductive but not cold. Elements earn their place. The interface steps back so the content can breathe.
 
 - One sans-serif family, the platform's own. Normal weight for reading, medium for headings and UI.
-- Warm neutrals only, never cool greys.
+- Warm neutrals on light surfaces, graphite on dark ones, also on the always-dark areas in light mode. Never cool, blue-tinted greys.
 - Squircle corners on every rectangular curved surface.
 - Green means clickable. It is reserved for interactive elements.
 - A glass navigation pill floats above the content.
@@ -85,16 +85,16 @@ Scale steps do not flip with the theme. Use a step only where a semantic token d
 
 The action green is `--color-primary`. It has its own value per theme and is not one of the scale steps.
 
-### Neutral scale (warm earth)
+### Neutral scale (warm, except graphite at 400 and from 600)
 
 | Token                 | Use today                                                   |
 | --------------------- | ----------------------------------------------------------- |
 | `--color-neutral-25`  | Fill of `IsometricStack` in light mode                      |
 | `--color-neutral-50`  | Not used                                                    |
 | `--color-neutral-100` | Light backdrop of `ProjectImage`                            |
-| `--color-neutral-200` | Text selection background; footer button text               |
+| `--color-neutral-200` | Text selection background                                   |
 | `--color-neutral-300` | Stroke in `IsometricStack`, light mode                      |
-| `--color-neutral-400` | Footer column headings                                      |
+| `--color-neutral-400` | Footer column headings, always on dark, so graphite         |
 | `--color-neutral-500` | Stroke in `IsometricStack`                                  |
 | `--color-neutral-600` | Footer button fill                                          |
 | `--color-neutral-700` | Stroke in `IsometricStack`, dark mode; text selection background in dark mode |
@@ -116,7 +116,7 @@ The action green is `--color-primary`. It has its own value per theme and is not
 ### Colour rules
 
 - **Token classes only.** No hex, rgb or oklch literal in a component. The exceptions are listed in `.claude/rules/tokens.md`.
-- **All neutrals are warm.** No Tailwind grey palette (`slate`, `zinc`, `gray`, `stone`).
+- **Light neutrals are warm, dark neutrals are graphite.** Dark surfaces carry almost no tint; do not warm them up again. No Tailwind grey palette (`slate`, `zinc`, `gray`, `stone`).
 - **Green means clickable.** Buttons, links, focus rings and their hover, active and current states. Nothing that cannot be clicked is green.
   - **Titles** use `text-foreground`, or `text-surface-dark-foreground` on a `bg-surface-dark` page. A project title may wear its brand colour instead.
   - **Link text** is `text-primary-800` on light surfaces and `text-primary-500` in dark mode. Hover is `primary-900` in light, `primary-400` in dark, `primary-300` on an always-dark surface.

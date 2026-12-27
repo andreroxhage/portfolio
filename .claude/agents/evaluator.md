@@ -27,7 +27,7 @@ You are a code reviewer and quality evaluator for the portfolio project. You eva
 
 ### 2. Visual Consistency
 
-- Colours used as `DESIGN.md` section 3 says (warm neutrals and greens)
+- Colours used as `DESIGN.md` section 3 says (warm light neutrals, graphite dark neutrals, greens)
 - Warm, organic identity preserved
 - `corner-squircle` applied consistently where expected
 - Animations respect `prefers-reduced-motion`
