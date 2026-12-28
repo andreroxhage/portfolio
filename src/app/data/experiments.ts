@@ -78,7 +78,7 @@ export const experimentRegistry: ExperimentMeta[] = [
     videoIdentifier: 'varv',
     posterImage: '/resource/projects/varv/varv-preview-poster.webp',
     tags: ['System Design', 'Agentic AI'],
-    order: 5,
+    order: 4,
     type: 'experiment',
   },
   {
@@ -92,7 +92,7 @@ export const experimentRegistry: ExperimentMeta[] = [
     videoIdentifier: 'spotify-events',
     posterImage: '/resource/projects/p4_poster.jpg',
     tags: ['UX Research', 'Consumer Product'],
-    order: 4,
+    order: 5,
     type: 'experiment',
   },
   {

@@ -623,7 +623,7 @@ export function Showcase() {
           >
             <FilmHeader experiment={filmExperiment}>
               <FilmPlayer
-                videoSrc="/resource/projects/varv/varv-film.mp4"
+                videoIdentifier="varv-film"
                 poster="/resource/projects/varv/varv-film-poster.webp"
                 sound={false}
                 className="bg-clip-padding"

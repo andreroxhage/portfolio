@@ -52,3 +52,4 @@ Keep it to about 150 words. A list of cases may make it longer.
 | 2026-12-27 | [Dark neutrals are graphite](2026-12-27-dark-neutrals-are-graphite.md) |
 | 2026-12-27 | [The action green differs per theme](2026-12-27-action-green-per-theme.md) |
 | 2026-12-28 | [The varv page: one film and three pictures](2026-12-28-varv-film-and-three-pictures.md) |
+| 2026-12-28 | [The varv film is in the R2 bucket](2026-12-28-varv-film-in-the-bucket.md) |

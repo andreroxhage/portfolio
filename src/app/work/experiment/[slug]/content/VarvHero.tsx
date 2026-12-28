@@ -2,10 +2,8 @@ import type { ExperimentMeta } from '@/app/types';
 import { FilmHeader } from '@/app/components/FilmHeader';
 import { FilmPlayer } from '@/app/components/FilmPlayer';
 
-const FILM = '/resource/projects/varv/varv-film';
-
 // The varv page opens with its film, which has no sound. Not the clip in the
-// registry: that one is the preview on the work grid.
+// registry: that one is the preview on the home page.
 export default function VarvHero({
   experiment,
 }: {
@@ -14,8 +12,8 @@ export default function VarvHero({
   return (
     <FilmHeader experiment={experiment}>
       <FilmPlayer
-        videoSrc={`${FILM}.mp4`}
-        poster={`${FILM}-poster.webp`}
+        videoIdentifier="varv-film"
+        poster="/resource/projects/varv/varv-film-poster.webp"
         sound={false}
         // The film is light: keep the player's dark ground from under its border
         className="bg-clip-padding"
