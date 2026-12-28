@@ -2,13 +2,13 @@
 
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import type { ExperimentMeta } from '@/app/types';
+import type { ProjectMeta } from '@/app/types';
 import WorkBreadcrumb from '@/app/components/WorkBreadcrumb';
 import { DownloadLink, RepoHeaderLink } from '@/app/components/RepoLink';
 import { DURATION, EASING, STAGGER } from '@/app/lib/motion';
 import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 
-// The header of an experiment page that opens with a film (André 2026-12-17,
+// The header of a project page that opens with a film (André 2026-12-17,
 // layout 2 of the header board): the title and any download in one row, then
 // the film as large as the first screen allows. The header is as wide as the
 // film, capped at the site's 80rem, so the title and the buttons line up with
@@ -17,10 +17,10 @@ import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 const width = 'max-w-[min(80rem,max(48rem,calc((100svh-18.5rem)*16/9+2rem)))]';
 
 export function FilmHeader({
-  experiment,
+  project,
   children,
 }: {
-  experiment: ExperimentMeta;
+  project: ProjectMeta;
   /** The film, a FilmPlayer */
   children: ReactNode;
 }) {
@@ -31,9 +31,9 @@ export function FilmHeader({
       className={`${width} mx-auto flex w-full flex-col gap-6 px-4 pt-16 pb-12 md:pb-16`}
     >
       <WorkBreadcrumb
-        title={experiment.title}
-        year={experiment.date}
-        tags={experiment.tags}
+        title={project.title}
+        year={project.date}
+        tags={project.tags}
       />
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <motion.h1
@@ -46,19 +46,17 @@ export function FilmHeader({
             delay: reducedMotion ? 0 : STAGGER.DELAY,
           }}
         >
-          {experiment.title}
+          {project.title}
         </motion.h1>
-        {experiment.download && (
+        {project.download && (
           <div className="flex flex-col gap-2 md:items-end">
             <div className="flex flex-wrap items-center gap-2">
               <DownloadLink
-                href={`/api/download/${experiment.experimentSlug}`}
-                label={experiment.download.label}
-                appName={experiment.title}
+                href={`/api/download/${project.projectSlug}`}
+                label={project.download.label}
+                appName={project.title}
               />
-              {experiment.repoUrl && (
-                <RepoHeaderLink url={experiment.repoUrl} />
-              )}
+              {project.repoUrl && <RepoHeaderLink url={project.repoUrl} />}
             </div>
           </div>
         )}

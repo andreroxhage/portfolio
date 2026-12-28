@@ -278,7 +278,7 @@ No page uses the `Button` primitive. Buttons on screen are styled where they are
 | Component                                      | File                                        | Use                                                            |
 | ---------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------- |
 | `DiagramFrame`, `DiagramChip`, `DiagramNode`, `DiagramConnector`, `DiagramGroup`, `DiagramFanOut` | `Diagram/index.tsx` | Flow diagrams in experiment pages, with `you` and `agent` tones |
-| `FilmHeader`                                   | `FilmHeader.tsx`                            | Header of an experiment page that opens with a film: breadcrumb, title and any download, then the film |
+| `FilmHeader`                                   | `FilmHeader.tsx`                            | Header of a project page that opens with a film: breadcrumb, title and any download, then the film |
 | `FilmPlayer`                                   | `FilmPlayer.tsx`                            | The large film in `FilmHeader`: loops, with pause and (if it has sound) sound controls; the poster until Play with reduced motion |
 | `ImageFader`                                   | `ImageFader.js`                             | Cross-fading image set inside project cards                    |
 | `ListRow`                                      | `ListRow.tsx`                               | Link row with a title and a description                        |
@@ -295,7 +295,7 @@ No page uses the `Button` primitive. Buttons on screen are styled where they are
 | `MiddleSection`, `WideSection`, `SectionHeading`, `ProjectImage` | `ProjectLayout.tsx`       | Layout parts for detail-page content                           |
 | `ProjectsPageContent`                          | `ProjectsPageContent.tsx`                   | Old projects page body. Not imported                           |
 | `QueryProvider`                                | `QueryProvider.tsx`                         | React Query provider in the root layout                        |
-| `RepoHeaderLink`, `RepoCallout`, `DownloadLink` | `RepoLink.tsx`                             | Link to a GitHub repository: next to a title, or as a callout. `DownloadLink` is the primary Download button under an experiment title, shown when the registry entry has `download` |
+| `RepoHeaderLink`, `RepoCallout`, `DownloadLink` | `RepoLink.tsx`                             | Link to a GitHub repository: next to a title, or as a callout. `DownloadLink` is the primary Download button under a project title, shown when the registry entry has `download` |
 | `IsometricStack`                               | `SVGgraphics/IsometricStack.tsx`            | Isometric card stack with a spring hover                       |
 | `SimpleList`                                   | `SimpleList.tsx`                            | The list on `/work`                                            |
 | `ThemeToggle`                                  | `ThemeToggle.tsx`                           | Light and dark switch                                          |

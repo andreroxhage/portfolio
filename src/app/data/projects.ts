@@ -23,6 +23,39 @@ export const projectRegistry: ProjectMeta[] = [
     titleColorLight: 'oklch(0.387 0.063 187.2)',
   },
   {
+    projectSlug: 'varv',
+    title: 'Varv',
+    subtitle: 'An AI coach that adjusts my training every morning.',
+    previewSubtitle:
+      'An AI running coach that builds a marathon plan around real training data. Every morning it reads the latest runs, adjusts the week ahead and sends the next workouts to the phone',
+    date: '2025 – 2026',
+    // The film, the same R2 video as the page header
+    videoIdentifier: 'varv-film',
+    posterImage: '/resource/projects/varv/varv-film-poster.webp',
+    tags: ['System Design', 'Agentic AI'],
+    order: 2,
+    type: 'project',
+  },
+  {
+    projectSlug: 'transcript',
+    title: 'Transcript',
+    subtitle:
+      "An offline transcription app I designed for meetings I can't upload.",
+    previewSubtitle:
+      'Client meetings and research interviews should never leave my Mac. So I designed my own transcription app around how I do research, and shipped it one written plan at a time',
+    date: '2026',
+    tags: ['Design Engineering', 'On-device AI'],
+    // The launch film, the same R2 video as the page header
+    videoIdentifier: 'transcript-film',
+    posterImage: '/resource/projects/transcript/film-poster.webp',
+    repoUrl: 'https://github.com/andreroxhage/transcript',
+    download: {
+      label: 'Download for Mac',
+    },
+    order: 3,
+    type: 'project',
+  },
+  {
     projectSlug: 'ai-for-interrogation-analysis',
     title: 'AI for interrogation analysis',
     subtitle:
@@ -35,7 +68,7 @@ export const projectRegistry: ProjectMeta[] = [
       'Abstract representation of artificial intelligence and cognitive science',
     imageFader: ['/resource/projects/fenrir_1.png'],
     tags: ['System Design', 'Investigative AI'],
-    order: 2,
+    order: 4,
     type: 'project',
     showInPreview: false,
     titleColor: 'oklch(0.6856 0.0518 149.31)',
@@ -49,7 +82,7 @@ export const projectRegistry: ProjectMeta[] = [
       'A controlled study with 51 clinicians on when AI should surface its suggestion. Show it too early and it quietly takes over their reasoning; hold it back and judgment stays sharp',
     date: '2025',
     tags: ['UX Research', 'Clinical AI'],
-    order: 3,
+    order: 5,
     type: 'project',
     titleColor: 'oklch(0.64 0.07 232)',
     titleColorLight: 'oklch(0.46 0.07 232)',

@@ -4,7 +4,11 @@ import { motion } from 'framer-motion';
 import { projectRegistry } from '@/app/data/projects';
 import WorkNavigation from '@/app/components/WorkNavigation';
 import ProjectHeader from '@/app/components/ProjectHeader';
-import { projectContentMap as contentMap } from '@/app/work/project/content-map';
+import { RepoCallout } from '@/app/components/RepoLink';
+import {
+  projectContentMap as contentMap,
+  projectHeroMap,
+} from '@/app/work/project/content-map';
 
 export default function ProjectPageClient({ slug }: { slug: string }) {
   const project = projectRegistry.find(p => p.projectSlug === slug);
@@ -14,6 +18,7 @@ export default function ProjectPageClient({ slug }: { slug: string }) {
   }
 
   const Content = contentMap[slug];
+  const Hero = projectHeroMap[slug];
 
   return (
     <motion.div
@@ -23,7 +28,13 @@ export default function ProjectPageClient({ slug }: { slug: string }) {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
     >
-      <ProjectHeader project={project} />
+      {Hero ? (
+        <Suspense fallback={<div className="min-h-svh" />}>
+          <Hero project={project} />
+        </Suspense>
+      ) : (
+        <ProjectHeader project={project} />
+      )}
 
       <Suspense
         fallback={
@@ -40,6 +51,7 @@ export default function ProjectPageClient({ slug }: { slug: string }) {
               Content coming soon.
             </div>
           )}
+          {project.repoUrl && <RepoCallout url={project.repoUrl} />}
         </div>
       </Suspense>
 

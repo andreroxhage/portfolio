@@ -1,19 +1,15 @@
-import type { ExperimentMeta } from '@/app/types';
+import type { ProjectMeta } from '@/app/types';
 import { FilmHeader } from '@/app/components/FilmHeader';
 import { FilmPlayer } from '@/app/components/FilmPlayer';
 
 // The varv page opens with its film, which has no sound.
-export default function VarvHero({
-  experiment,
-}: {
-  experiment: ExperimentMeta;
-}) {
+export default function VarvHero({ project }: { project: ProjectMeta }) {
   return (
-    <FilmHeader experiment={experiment}>
-      {experiment.videoIdentifier && experiment.posterImage && (
+    <FilmHeader project={project}>
+      {project.videoIdentifier && project.posterImage && (
         <FilmPlayer
-          videoIdentifier={experiment.videoIdentifier}
-          poster={experiment.posterImage}
+          videoIdentifier={project.videoIdentifier}
+          poster={project.posterImage}
           sound={false}
           // The film is light: keep the player's dark ground from under its border
           className="bg-clip-padding"

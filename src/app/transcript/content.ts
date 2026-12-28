@@ -5,7 +5,7 @@
 export const LINKS = {
   // Always the newest release's zip
   download: 'https://www.andreroxhage.com/api/download/transcript',
-  story: 'https://www.andreroxhage.com/work/experiment/transcript',
+  story: 'https://www.andreroxhage.com/work/project/transcript',
   repo: 'https://github.com/andreroxhage/transcript',
   releases: 'https://github.com/andreroxhage/transcript/releases',
   install: 'https://github.com/andreroxhage/transcript#install',

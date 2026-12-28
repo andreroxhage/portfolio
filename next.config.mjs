@@ -79,7 +79,12 @@ const nextConfig = {
       },
       {
         source: '/work/experiment/ai-running-coach',
-        destination: '/work/experiment/varv',
+        destination: '/work/project/varv',
+        permanent: true,
+      },
+      {
+        source: '/work/experiment/:slug(varv|transcript)',
+        destination: '/work/project/:slug',
         permanent: true,
       },
       {

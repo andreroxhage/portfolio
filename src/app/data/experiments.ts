@@ -2,27 +2,6 @@ import type { ExperimentMeta } from '@/app/types';
 
 export const experimentRegistry: ExperimentMeta[] = [
   {
-    id: 'i9',
-    experimentSlug: 'transcript',
-    title: 'Transcript',
-    subtitle:
-      "An offline transcription app I designed for meetings I can't upload.",
-    previewSubtitle:
-      'Client meetings and research interviews should never leave my Mac. So I designed my own transcription app around how I do research, and shipped it one written plan at a time',
-    date: '2026',
-    tags: ['Design Engineering', 'On-device AI'],
-    // The launch film, the same R2 video as the page header
-    videoIdentifier: 'transcript-film',
-    posterImage: '/resource/projects/transcript/film-poster.webp',
-    repoUrl: 'https://github.com/andreroxhage/transcript',
-    download: {
-      label: 'Download for Mac',
-    },
-    order: 0,
-    type: 'experiment',
-    showInPreview: true,
-  },
-  {
     id: 'i2',
     experimentSlug: 'malmo-museum-3d-map',
     title: 'Malmö museum 3D map',
@@ -66,21 +45,6 @@ export const experimentRegistry: ExperimentMeta[] = [
     order: 2,
     type: 'experiment',
     showInPreview: false,
-  },
-  {
-    id: 'i5',
-    experimentSlug: 'varv',
-    title: 'Varv',
-    subtitle: 'An AI coach that adjusts my training every morning.',
-    previewSubtitle:
-      'An AI running coach that keeps a marathon plan in step with real training. Every morning it reads the latest runs, adjusts the week ahead and sends the next workouts to the phone',
-    date: '2025 – 2026',
-    // The film, the same R2 video as the page header
-    videoIdentifier: 'varv-film',
-    posterImage: '/resource/projects/varv/varv-film-poster.webp',
-    tags: ['System Design', 'Agentic AI'],
-    order: 4,
-    type: 'experiment',
   },
   {
     id: 'i6',

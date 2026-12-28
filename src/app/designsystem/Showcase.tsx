@@ -8,7 +8,6 @@ import {
   STAGGER,
   BUTTON_PRESS_SCALE,
 } from '@/app/lib/motion';
-import { experimentRegistry } from '@/app/data/experiments';
 import { projectRegistry } from '@/app/data/projects';
 import { previewGallery } from '@/app/data/preview';
 import { galleryItemToGridItem } from '@/app/types';
@@ -209,9 +208,8 @@ const motionRows: [string, string][] = [
 ];
 
 const project = projectRegistry[0];
-const filmExperiment =
-  experimentRegistry.find(e => e.experimentSlug === 'varv') ??
-  experimentRegistry[0];
+const filmProject =
+  projectRegistry.find(p => p.projectSlug === 'varv') ?? projectRegistry[0];
 const gridItem = galleryItemToGridItem(previewGallery[0]);
 const nav = [
   ['colour', 'Colour'],
@@ -619,9 +617,9 @@ export function Showcase() {
           <Entry
             name="FilmHeader, FilmPlayer"
             file="src/app/components/FilmHeader.tsx"
-            use="Header of an experiment page that opens with a film, and the film's player. The sound button shows only when the film has sound."
+            use="Header of a project page that opens with a film, and the film's player. The sound button shows only when the film has sound."
           >
-            <FilmHeader experiment={filmExperiment}>
+            <FilmHeader project={filmProject}>
               <FilmPlayer
                 videoIdentifier="varv-film"
                 poster="/resource/projects/varv/varv-film-poster.webp"
@@ -692,7 +690,7 @@ export function Showcase() {
           <Entry
             name="RepoHeaderLink, RepoCallout, DownloadLink"
             file="src/app/components/RepoLink.tsx"
-            use="Link to a GitHub repository: next to a title, or as a callout. DownloadLink is the primary Download button an experiment header shows when its registry entry has download."
+            use="Link to a GitHub repository: next to a title, or as a callout. DownloadLink is the primary Download button a project header shows when its registry entry has download."
           >
             <div className="flex flex-col gap-4">
               <RepoHeaderLink url="https://github.com/andreroxhage" />
