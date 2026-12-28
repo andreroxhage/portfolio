@@ -75,8 +75,9 @@ export const experimentRegistry: ExperimentMeta[] = [
     previewSubtitle:
       'A running coach built on my own training data. Claude reads every run and keeps a week of workouts on my phone in step with my marathon plan',
     date: '2025 – 2026',
-    videoIdentifier: 'varv',
-    posterImage: '/resource/projects/varv/varv-preview-poster.webp',
+    // The film, the same R2 video as the page header
+    videoIdentifier: 'varv-film',
+    posterImage: '/resource/projects/varv/varv-film-poster.webp',
     tags: ['System Design', 'Agentic AI'],
     order: 4,
     type: 'experiment',
