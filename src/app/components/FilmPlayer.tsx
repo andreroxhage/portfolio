@@ -23,26 +23,49 @@ const control = cn(
 // How long the controls stay after a tap on a touch screen.
 const TOUCH_REVEAL_MS = 3000;
 
-// The launch film: a seamless loop with sound. It autoplays muted (browsers
-// allow nothing else) and the sound button unmutes it without a restart.
+// A film has exactly one source.
+type FilmSource =
+  | {
+      /** Row in project_videos, streamed from R2 via /api/videos */
+      videoIdentifier: string;
+      videoSrc?: never;
+    }
+  | {
+      /** Path of a film in public/ */
+      videoSrc: string;
+      videoIdentifier?: never;
+    };
+
+// The film at the top of an experiment page: a seamless loop. It autoplays
+// muted (browsers allow nothing else) and the sound button unmutes it without
+// a restart. A film with no sound track passes `sound={false}` and gets no
+// sound button.
 // Pause is there because it moves for longer than 5 s (WCAG 2.2.2). With
 // reduced motion it does not autoplay: the poster shows until Play.
 // The controls sit in the middle and show, over a dimmed film, on hover, on
 // keyboard focus, on a tap (touch screens) and whenever the film is paused.
 // A click on the film itself also pauses or plays it.
-export function TranscriptFilm({
+export function FilmPlayer({
   videoIdentifier,
+  videoSrc,
   poster,
   alt,
-}: {
-  /** Row in project_videos, streamed from R2 via /api/videos */
-  videoIdentifier: string;
+  sound = true,
+  className,
+}: FilmSource & {
   poster: string;
   alt: string;
+  sound?: boolean;
+  className?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
-  const { video_url: src } = useVideo(videoIdentifier);
+  const { video_url: fetchedSrc } = useVideo(videoIdentifier ?? '');
+  // useReducedMotion reads the real value in an effect. Wait for this first
+  // effect too, so a reduced-motion visitor never starts the film's download.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const src = ready ? (videoSrc ?? fetchedSrc) : '';
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -131,7 +154,10 @@ export function TranscriptFilm({
           setFocused(false);
         }
       }}
-      className="relative w-full overflow-hidden rounded-[20px] corner-squircle surface-lock-dark border border-foreground/10 bg-surface-dark aspect-video"
+      className={cn(
+        'relative w-full overflow-hidden rounded-[20px] corner-squircle surface-lock-dark border border-foreground/10 bg-surface-dark aspect-video',
+        className
+      )}
     >
       <Image
         src={poster}
@@ -184,20 +210,22 @@ export function TranscriptFilm({
             <IconPlayerPlay aria-hidden className="ml-1 size-7 md:size-8" />
           )}
         </button>
-        <button
-          type="button"
-          onClick={toggleSound}
-          disabled={!src}
-          aria-label="Sound"
-          aria-pressed={!muted}
-          className={cn(control, 'size-12 md:size-14')}
-        >
-          {muted ? (
-            <IconVolumeOff aria-hidden className="size-5 md:size-6" />
-          ) : (
-            <IconVolume aria-hidden className="size-5 md:size-6" />
-          )}
-        </button>
+        {sound && (
+          <button
+            type="button"
+            onClick={toggleSound}
+            disabled={!src}
+            aria-label="Sound"
+            aria-pressed={!muted}
+            className={cn(control, 'size-12 md:size-14')}
+          >
+            {muted ? (
+              <IconVolumeOff aria-hidden className="size-5 md:size-6" />
+            ) : (
+              <IconVolume aria-hidden className="size-5 md:size-6" />
+            )}
+          </button>
+        )}
       </div>
     </figure>
   );

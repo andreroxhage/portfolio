@@ -278,6 +278,8 @@ No page uses the `Button` primitive. Buttons on screen are styled where they are
 | Component                                      | File                                        | Use                                                            |
 | ---------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------- |
 | `DiagramFrame`, `DiagramChip`, `DiagramNode`, `DiagramConnector`, `DiagramGroup`, `DiagramFanOut` | `Diagram/index.tsx` | Flow diagrams in experiment pages, with `you` and `agent` tones |
+| `FilmHeader`                                   | `FilmHeader.tsx`                            | Header of an experiment page that opens with a film: breadcrumb, title and any download, then the film |
+| `FilmPlayer`                                   | `FilmPlayer.tsx`                            | The large film in `FilmHeader`: loops, with pause and (if it has sound) sound controls; the poster until Play with reduced motion |
 | `ImageFader`                                   | `ImageFader.js`                             | Cross-fading image set inside project cards                    |
 | `ListRow`                                      | `ListRow.tsx`                               | Link row with a title and a description                        |
 | `MagneticWrapper`                              | `MagneticWrapper.js`                        | Makes its child follow the pointer a little                    |
@@ -287,7 +289,7 @@ No page uses the `Button` primitive. Buttons on screen are styled where they are
 | `OceanTransitionLoader`                        | `OceanTransition/OceanTransitionLoader.tsx` | Lazy loader; import this one                                   |
 | `PhotoCollage`                                 | `PhotoCollage/PhotoCollage.tsx`             | Hand-placed photo collage on desktop                           |
 | `ProgressiveMedia`                             | `ProgressiveMedia.tsx`                      | Image or video that loads blur-up                              |
-| `PageVideo`                                    | `PageVideo.tsx`                             | Looping clip with a caption on a content page, light and dark variants; posters only with reduced motion |
+| `PageVideo`                                    | `PageVideo.tsx`                             | Looping clip with a caption on a content page; the poster only with reduced motion |
 | `ProjectBreadcrumb`                            | `ProjectBreadcrumb.tsx`                     | Breadcrumb on the shadcn primitive. Not imported               |
 | `ProjectHeader`                                | `ProjectHeader.tsx`                         | Title block of a project page, with the brand title colour     |
 | `MiddleSection`, `WideSection`, `SectionHeading`, `ProjectImage` | `ProjectLayout.tsx`       | Layout parts for detail-page content                           |

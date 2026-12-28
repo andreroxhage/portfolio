@@ -23,10 +23,12 @@ export const experimentContentMap: Record<string, ComponentType> = {
 
 export const experimentContentSlugs = Object.keys(experimentContentMap);
 
-// A page of its own header, in place of the shared one (one page only).
+// A page of its own header, in place of the shared one for pages that
+// open with a film.
 export const experimentHeroMap: Record<
   string,
   ComponentType<{ experiment: ExperimentMeta }>
 > = {
   transcript: lazy(() => import('./[slug]/content/TranscriptHero')),
+  varv: lazy(() => import('./[slug]/content/VarvHero')),
 };
