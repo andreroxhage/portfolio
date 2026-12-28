@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://andreroxhage.com'),
   title: 'André Roxhage | Design Engineer',
   description:
-    'Design Engineer specializing in frontend development, UX design, and creativity psychology. I create intuitive digital products, solving complex challenges with a human-centered approach. Explore my portfolio for more.',
+    "I'm a design engineer at Netlight, working with both software development and design. Here are projects I've designed and built, and what I learned from them.",
   authors: [{ name: 'André Roxhage' }],
   openGraph: {
     title: 'André Roxhage - Projects and Portfolio',
     description:
-      "Discover André Roxhage's portfolio, projects, and voluntary work.",
+      "I'm a design engineer at Netlight, working with both software development and design. Here are projects I've designed and built, and what I learned from them.",
     images: ['/images/preview.png'],
     url: 'https://andreroxhage.com',
     type: 'website',
