@@ -9,6 +9,8 @@ import type {
 } from 'react';
 import Image from 'next/image';
 import {
+  IconMaximize,
+  IconMinimize,
   IconPlayerPause,
   IconPlayerPlay,
   IconVolume,
@@ -30,13 +32,21 @@ const control = cn(
 const POINTER_REVEAL_MS = 2000;
 const TOUCH_REVEAL_MS = 3000;
 
+// iPhone Safari cannot show an element in full screen, only a video, in its own
+// player.
+type IPhoneVideo = HTMLVideoElement & {
+  webkitSupportsFullscreen?: boolean;
+  webkitEnterFullscreen?: () => void;
+};
+
 // The film at the top of a project page: a seamless loop. It autoplays
 // muted (browsers allow nothing else) and the sound button unmutes it without
 // a restart. A film with no sound track passes `sound={false}` and gets no
 // sound button.
 // Pause is there because it moves for longer than 5 s (WCAG 2.2.2). With
 // reduced motion it does not autoplay: the poster shows until Play.
-// The controls sit in the bottom left corner and never dim the film. They show
+// The controls sit along the bottom, full screen in the right corner and the
+// rest in the left, and never dim the film. They show
 // while the pointer moves over it, on keyboard focus, on a tap (touch screens)
 // and whenever the film is stopped, but not while it loads: a visitor who
 // arrives from a link sees the film first.
@@ -55,6 +65,7 @@ export function FilmPlayer({
   sound?: boolean;
   className?: string;
 }) {
+  const figureRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
   const { video_url: fetchedSrc } = useVideo(videoIdentifier);
@@ -70,12 +81,27 @@ export function FilmPlayer({
   const [stopped, setStopped] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [canFullscreen, setCanFullscreen] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const controlsRef = useRef<HTMLDivElement>(null);
   const revealTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const lastPointer = useRef('mouse');
   const shown = stopped || (reducedMotion && !playing) || revealed || focused;
 
   useEffect(() => () => clearTimeout(revealTimer.current), []);
+
+  useEffect(() => {
+    // Esc also leaves full screen, so follow the document, not the button.
+    const onChange = () =>
+      setFullscreen(
+        !!figureRef.current && document.fullscreenElement === figureRef.current
+      );
+    if (document.fullscreenEnabled) {
+      setCanFullscreen(true);
+    }
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
 
   const reveal = (ms: number) => {
     setRevealed(true);
@@ -157,9 +183,18 @@ export function FilmPlayer({
       return;
     }
     video.muted = !video.muted;
-    setMuted(video.muted);
     if (!video.muted && video.paused) {
       play(video);
+    }
+  };
+
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else if (document.fullscreenEnabled) {
+      figureRef.current?.requestFullscreen().catch(() => {});
+    } else {
+      (videoRef.current as IPhoneVideo | null)?.webkitEnterFullscreen?.();
     }
   };
 
@@ -193,6 +228,7 @@ export function FilmPlayer({
 
   return (
     <figure
+      ref={figureRef}
       aria-label={alt}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
@@ -207,7 +243,9 @@ export function FilmPlayer({
       }}
       className={cn(
         'relative w-full overflow-hidden rounded-[20px] corner-squircle surface-lock-dark border border-foreground/10 bg-surface-dark aspect-video',
-        className
+        className,
+        fullscreen && 'aspect-auto rounded-none border-0',
+        fullscreen && !shown && 'cursor-none'
       )}
     >
       <Image
@@ -216,7 +254,7 @@ export function FilmPlayer({
         fill
         priority
         sizes="(max-width: 1440px) 100vw, 1440px"
-        className="object-cover"
+        className={fullscreen ? 'object-contain' : 'object-cover'}
       />
       {src && (
         <video
@@ -236,15 +274,26 @@ export function FilmPlayer({
             setPlaying(false);
             setStopped(true);
           }}
-          className="absolute inset-0 size-full object-cover"
+          onVolumeChange={e => setMuted(e.currentTarget.muted)}
+          onLoadedMetadata={e => {
+            // The iPhone answers this only once it knows the film.
+            if ((e.currentTarget as IPhoneVideo).webkitSupportsFullscreen) {
+              setCanFullscreen(true);
+            }
+          }}
+          className={cn(
+            'absolute inset-0 size-full',
+            fullscreen ? 'object-contain' : 'object-cover'
+          )}
         />
       )}
       <div
         ref={controlsRef}
         className={cn(
-          'absolute bottom-3 left-3 flex items-center gap-2 md:bottom-4 md:left-4',
+          // Only the buttons take the pointer: the row between them is film.
+          'pointer-events-none absolute inset-x-3 bottom-3 flex items-center gap-2 md:inset-x-4 md:bottom-4',
           !reducedMotion && 'transition-opacity duration-300',
-          shown ? 'opacity-100' : 'pointer-events-none opacity-0'
+          shown ? 'opacity-100 *:pointer-events-auto' : 'opacity-0'
         )}
       >
         <button
@@ -273,6 +322,21 @@ export function FilmPlayer({
               <IconVolumeOff aria-hidden className="size-5" />
             ) : (
               <IconVolume aria-hidden className="size-5" />
+            )}
+          </button>
+        )}
+        {canFullscreen && (
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            disabled={!src}
+            aria-label={fullscreen ? 'Exit full screen' : 'Full screen'}
+            className={cn(control, 'ml-auto')}
+          >
+            {fullscreen ? (
+              <IconMinimize aria-hidden className="size-5" />
+            ) : (
+              <IconMaximize aria-hidden className="size-5" />
             )}
           </button>
         )}
