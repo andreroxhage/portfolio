@@ -17,7 +17,7 @@ export default function VarvHero({
           sound={false}
           // The film is light: keep the player's dark ground from under its border
           className="bg-clip-padding"
-          alt="Animation of varv: a run arrives from the watch, takes its place in a twelve week plan, the coach compares heart rate with last time and adds a rep, the next workout is on the phone at 06:00, strength is logged, a trip moves the hard session to Friday, and a review comes every Monday"
+          alt="Animation of Varv: a run arrives from the watch, takes its place in a twelve week plan, the coach compares heart rate with last time and adds a rep, the next workout is on the phone at 06:00, strength is logged, a trip moves the hard session to Friday, and a review comes every Monday"
         />
       )}
     </FilmHeader>

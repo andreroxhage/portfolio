@@ -70,10 +70,10 @@ export const experimentRegistry: ExperimentMeta[] = [
   {
     id: 'i5',
     experimentSlug: 'varv',
-    title: 'varv',
+    title: 'Varv',
     subtitle: 'An AI coach that adjusts my training every morning.',
     previewSubtitle:
-      'A running coach built on my own training data. Claude reads every run and keeps a week of workouts on my phone in step with my marathon plan',
+      'An AI running coach that keeps a marathon plan in step with real training. Every morning it reads the latest runs, adjusts the week ahead and sends the next workouts to the phone',
     date: '2025 – 2026',
     // The film, the same R2 video as the page header
     videoIdentifier: 'varv-film',

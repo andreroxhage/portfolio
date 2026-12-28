@@ -73,7 +73,7 @@ export default function VarvContent() {
         </Lead>
         <P>
           It started in June 2025 as a folder of markdown training plans. Today
-          varv reads my training every morning, puts the next workouts on my
+          Varv reads my training every morning, puts the next workouts on my
           phone and writes me a review every week.
         </P>
       </MiddleSection>
@@ -175,7 +175,7 @@ export default function VarvContent() {
           name="varv-app"
           wide={{ width: 2240, height: 1320 }}
           phone={{ width: 1170, height: 1812 }}
-          alt="The varv app on a phone: today's threshold run with seven 3 minute reps and a heart rate never above 180 bpm. On wide screens two more phones stand beside it, with the week plan and the strength log with sets of back squat."
+          alt="The Varv app on a phone: today's threshold run with seven 3 minute reps and a heart rate never above 180 bpm. On wide screens two more phones stand beside it, with the week plan and the strength log with sets of back squat."
           caption="The week, the day and the set, all on one plan."
         />
       </WideSection>
@@ -184,7 +184,7 @@ export default function VarvContent() {
       <MiddleSection className="mb-20 space-y-4">
         <SectionHeading>What I learned</SectionHeading>
         <P>
-          A lot of varv is there to stop the coach from guessing. The biggest
+          A lot of Varv is there to stop the coach from guessing. The biggest
           lesson was that a prompt only asks. If something has to happen every
           time, a hook or a test has to enforce it. Building everything around
           the prompt, like hooks, rules, tool lists and scheduled jobs, was a
