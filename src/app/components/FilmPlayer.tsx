@@ -28,19 +28,6 @@ const control = cn(
 // How long the controls stay after a tap on a touch screen.
 const TOUCH_REVEAL_MS = 3000;
 
-// A film has exactly one source.
-type FilmSource =
-  | {
-      /** Row in project_videos, streamed from R2 via /api/videos */
-      videoIdentifier: string;
-      videoSrc?: never;
-    }
-  | {
-      /** Path of a film in public/ */
-      videoSrc: string;
-      videoIdentifier?: never;
-    };
-
 // The film at the top of an experiment page: a seamless loop. It autoplays
 // muted (browsers allow nothing else) and the sound button unmutes it without
 // a restart. A film with no sound track passes `sound={false}` and gets no
@@ -52,12 +39,13 @@ type FilmSource =
 // A click on the film itself also pauses or plays it.
 export function FilmPlayer({
   videoIdentifier,
-  videoSrc,
   poster,
   alt,
   sound = true,
   className,
-}: FilmSource & {
+}: {
+  /** Row in project_videos, streamed from R2 via /api/videos */
+  videoIdentifier: string;
   poster: string;
   alt: string;
   sound?: boolean;
@@ -65,12 +53,12 @@ export function FilmPlayer({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
-  const { video_url: fetchedSrc } = useVideo(videoIdentifier ?? '');
+  const { video_url: fetchedSrc } = useVideo(videoIdentifier);
   // useReducedMotion reads the real value in an effect. Wait for this first
   // effect too, so a reduced-motion visitor never starts the film's download.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
-  const src = ready ? (videoSrc ?? fetchedSrc) : '';
+  const src = ready ? fetchedSrc : '';
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);

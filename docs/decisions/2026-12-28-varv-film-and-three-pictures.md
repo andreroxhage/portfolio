@@ -1,6 +1,6 @@
 # The varv page: one film and three pictures
 
-Date: 2026-12-28 · Status: active
+Date: 2026-12-28 · Status: active; where the film is stored replaced by `2026-12-28-varv-film-in-the-bucket.md`
 
 ## Decided
 
