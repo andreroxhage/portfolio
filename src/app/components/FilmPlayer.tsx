@@ -21,21 +21,25 @@ import { cn } from '@/lib/utils';
 const focusRing =
   'outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 const control = cn(
-  'flex items-center justify-center rounded-full bg-surface-dark/60 text-surface-dark-foreground backdrop-blur-md transition-colors hover:bg-surface-dark/80',
+  'flex size-11 items-center justify-center rounded-full bg-surface-dark/60 text-surface-dark-foreground backdrop-blur-md transition-colors hover:bg-surface-dark/80',
   focusRing
 );
 
-// How long the controls stay after a tap on a touch screen.
+// How long the controls stay after the pointer stops, and after a tap on a
+// touch screen.
+const POINTER_REVEAL_MS = 2000;
 const TOUCH_REVEAL_MS = 3000;
 
-// The film at the top of an experiment page: a seamless loop. It autoplays
+// The film at the top of a project page: a seamless loop. It autoplays
 // muted (browsers allow nothing else) and the sound button unmutes it without
 // a restart. A film with no sound track passes `sound={false}` and gets no
 // sound button.
 // Pause is there because it moves for longer than 5 s (WCAG 2.2.2). With
 // reduced motion it does not autoplay: the poster shows until Play.
-// The controls sit in the middle and show, over a dimmed film, on hover, on
-// keyboard focus, on a tap (touch screens) and whenever the film is paused.
+// The controls sit in the bottom left corner and never dim the film. They show
+// while the pointer moves over it, on keyboard focus, on a tap (touch screens)
+// and whenever the film is stopped, but not while it loads: a visitor who
+// arrives from a link sees the film first.
 // A click on the film itself also pauses or plays it.
 export function FilmPlayer({
   videoIdentifier,
@@ -61,18 +65,62 @@ export function FilmPlayer({
   const src = ready ? fetchedSrc : '';
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  // Paused, or the browser refused to autoplay it. Not the same as !playing,
+  // which is also true while the film loads.
+  const [stopped, setStopped] = useState(false);
+  const [revealed, setRevealed] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [tapped, setTapped] = useState(false);
-  const tapTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const controlsRef = useRef<HTMLDivElement>(null);
+  const revealTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const lastPointer = useRef('mouse');
-  const shown = !playing || hovered || focused || tapped;
+  const shown = stopped || (reducedMotion && !playing) || revealed || focused;
 
-  useEffect(() => () => clearTimeout(tapTimer.current), []);
+  useEffect(() => () => clearTimeout(revealTimer.current), []);
+
+  const reveal = (ms: number) => {
+    setRevealed(true);
+    clearTimeout(revealTimer.current);
+    revealTimer.current = setTimeout(() => {
+      // They stay while the mouse rests on one of them. A touch screen keeps
+      // :hover after a tap, so it does not count there.
+      const resting =
+        lastPointer.current === 'mouse' &&
+        controlsRef.current?.matches(':hover');
+      if (!resting) {
+        setRevealed(false);
+      }
+    }, ms);
+  };
+
+  const onPointerMove = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') {
+      lastPointer.current = 'mouse';
+      reveal(POINTER_REVEAL_MS);
+    }
+  };
+
+  const onPointerLeave = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') {
+      clearTimeout(revealTimer.current);
+      setRevealed(false);
+    }
+  };
 
   const onPointerDown = (event: PointerEvent) => {
     lastPointer.current = event.pointerType;
     setFocused(false);
+    if (event.pointerType === 'mouse') {
+      reveal(POINTER_REVEAL_MS);
+    }
+  };
+
+  const play = (video: HTMLVideoElement) => {
+    video.play().catch((error: DOMException) => {
+      // A new source also rejects (AbortError), but the film still starts.
+      if (error.name === 'NotAllowedError') {
+        setStopped(true);
+      }
+    });
   };
 
   // A click on a button focuses it too. Only keyboard focus keeps the controls
@@ -99,7 +147,7 @@ export function FilmPlayer({
     if (reducedMotion) {
       video.pause();
     } else {
-      video.play().catch(() => {});
+      play(video);
     }
   }, [reducedMotion, src]);
 
@@ -111,7 +159,7 @@ export function FilmPlayer({
     video.muted = !video.muted;
     setMuted(video.muted);
     if (!video.muted && video.paused) {
-      video.play().catch(() => {});
+      play(video);
     }
   };
 
@@ -121,7 +169,7 @@ export function FilmPlayer({
       return;
     }
     if (video.paused) {
-      video.play().catch(() => {});
+      play(video);
     } else {
       video.pause();
     }
@@ -132,9 +180,7 @@ export function FilmPlayer({
   // while, and the first tap only shows them: hidden buttons take no clicks.
   const onFigureClick = (event: MouseEvent) => {
     if (lastPointer.current !== 'mouse') {
-      setTapped(true);
-      clearTimeout(tapTimer.current);
-      tapTimer.current = setTimeout(() => setTapped(false), TOUCH_REVEAL_MS);
+      reveal(TOUCH_REVEAL_MS);
       if (!shown) {
         return;
       }
@@ -148,8 +194,8 @@ export function FilmPlayer({
   return (
     <figure
       aria-label={alt}
-      onPointerEnter={e => e.pointerType === 'mouse' && setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
       onPointerDown={onPointerDown}
       onClick={onFigureClick}
       onFocus={onFocus}
@@ -182,22 +228,21 @@ export function FilmPlayer({
           preload={reducedMotion ? 'none' : 'auto'}
           poster={poster}
           aria-hidden
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
+          onPlay={() => {
+            setPlaying(true);
+            setStopped(false);
+          }}
+          onPause={() => {
+            setPlaying(false);
+            setStopped(true);
+          }}
           className="absolute inset-0 size-full object-cover"
         />
       )}
       <div
-        aria-hidden
+        ref={controlsRef}
         className={cn(
-          'pointer-events-none absolute inset-0 bg-surface-dark/50',
-          !reducedMotion && 'transition-opacity duration-300',
-          shown ? 'opacity-100' : 'opacity-0'
-        )}
-      />
-      <div
-        className={cn(
-          'absolute inset-0 flex items-center justify-center gap-4',
+          'absolute bottom-3 left-3 flex items-center gap-2 md:bottom-4 md:left-4',
           !reducedMotion && 'transition-opacity duration-300',
           shown ? 'opacity-100' : 'pointer-events-none opacity-0'
         )}
@@ -207,12 +252,12 @@ export function FilmPlayer({
           onClick={togglePlay}
           disabled={!src}
           aria-label={playing ? 'Pause film' : 'Play film'}
-          className={cn(control, 'size-16 md:size-20')}
+          className={control}
         >
           {playing ? (
-            <IconPlayerPause aria-hidden className="size-7 md:size-8" />
+            <IconPlayerPause aria-hidden className="size-5" />
           ) : (
-            <IconPlayerPlay aria-hidden className="ml-1 size-7 md:size-8" />
+            <IconPlayerPlay aria-hidden className="ml-0.5 size-5" />
           )}
         </button>
         {sound && (
@@ -222,12 +267,12 @@ export function FilmPlayer({
             disabled={!src}
             aria-label="Sound"
             aria-pressed={!muted}
-            className={cn(control, 'size-12 md:size-14')}
+            className={control}
           >
             {muted ? (
-              <IconVolumeOff aria-hidden className="size-5 md:size-6" />
+              <IconVolumeOff aria-hidden className="size-5" />
             ) : (
-              <IconVolume aria-hidden className="size-5 md:size-6" />
+              <IconVolume aria-hidden className="size-5" />
             )}
           </button>
         )}
