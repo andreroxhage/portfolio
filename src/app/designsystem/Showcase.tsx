@@ -634,7 +634,7 @@ export function Showcase() {
           <Entry
             name="PageVideo"
             file="src/app/components/PageVideo.tsx"
-            use="Looping clip with a caption on a content page. One MP4 per theme with themed; posters only with reduced motion."
+            use="Looping clip with a caption on a content page. The poster only with reduced motion."
           >
             <div className="max-w-md">
               <PageVideo

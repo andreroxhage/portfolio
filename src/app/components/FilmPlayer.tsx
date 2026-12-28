@@ -23,6 +23,19 @@ const control = cn(
 // How long the controls stay after a tap on a touch screen.
 const TOUCH_REVEAL_MS = 3000;
 
+// A film has exactly one source.
+type FilmSource =
+  | {
+      /** Row in project_videos, streamed from R2 via /api/videos */
+      videoIdentifier: string;
+      videoSrc?: never;
+    }
+  | {
+      /** Path of a film in public/ */
+      videoSrc: string;
+      videoIdentifier?: never;
+    };
+
 // The film at the top of an experiment page: a seamless loop. It autoplays
 // muted (browsers allow nothing else) and the sound button unmutes it without
 // a restart. A film with no sound track passes `sound={false}` and gets no
@@ -39,11 +52,7 @@ export function FilmPlayer({
   alt,
   sound = true,
   className,
-}: {
-  /** Row in project_videos, streamed from R2 via /api/videos */
-  videoIdentifier?: string;
-  /** Path of a film in public/, in place of videoIdentifier */
-  videoSrc?: string;
+}: FilmSource & {
   poster: string;
   alt: string;
   sound?: boolean;
