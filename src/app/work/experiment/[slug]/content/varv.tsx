@@ -100,7 +100,7 @@ export default function VarvContent() {
           name="varv-steps"
           wide={{ width: 2240, height: 1140 }}
           phone={{ width: 1170, height: 2268 }}
-          alt="One run in four steps. Run, from the watch: 10.2 km. Goal, fits your profile: twelve weeks in three phases, Base, Build and Race, with 3 weeks to race. Coach, personal AI advice: six reps at a heart rate 4 bpm lower than last time, so one more rep on Thursday. Plan, ready at 06:00: 9 km easy on the phone. A line leads back to the first step."
+          alt="One run in four steps. Run, from the watch: 10.2 km. Goal, fits your profile: twelve weeks in three phases, Base, Build and Race, with 3 weeks to race. Coach, personal AI advice: heart rate is 174 over six reps, against 178 last time, so one more rep on Thursday. Plan, ready at 06:00: 9 km easy on the phone. A line leads back to the first step."
           caption="A run goes in. Tomorrow's plan comes out."
         />
       </WideSection>
