@@ -1,7 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { MouseEvent, PointerEvent } from 'react';
+import type {
+  FocusEvent,
+  KeyboardEvent,
+  MouseEvent,
+  PointerEvent,
+} from 'react';
 import Image from 'next/image';
 import {
   IconPlayerPause,
@@ -72,9 +77,6 @@ export function FilmPlayer({
   const [focused, setFocused] = useState(false);
   const [tapped, setTapped] = useState(false);
   const tapTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  // Whether the controls were already showing when this touch began: the
-  // first tap on a touch screen only reveals them.
-  const shownAtTouch = useRef(false);
   const lastPointer = useRef('mouse');
   const shown = !playing || hovered || focused || tapped;
 
@@ -82,13 +84,21 @@ export function FilmPlayer({
 
   const onPointerDown = (event: PointerEvent) => {
     lastPointer.current = event.pointerType;
-    if (event.pointerType === 'mouse') {
-      return;
+    setFocused(false);
+  };
+
+  // A click on a button focuses it too. Only keyboard focus keeps the controls
+  // on, or they would stay after the pointer leaves.
+  const onFocus = (event: FocusEvent) => {
+    setFocused(event.target.matches(':focus-visible'));
+  };
+
+  // A key press after a click shows them again. A shortcut like Cmd+Tab does
+  // not.
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (!event.metaKey && !event.ctrlKey && !event.altKey) {
+      setFocused(true);
     }
-    shownAtTouch.current = shown;
-    setTapped(true);
-    clearTimeout(tapTimer.current);
-    tapTimer.current = setTimeout(() => setTapped(false), TOUCH_REVEAL_MS);
   };
 
   // useReducedMotion reads the real value in an effect, so start or stop
@@ -130,12 +140,18 @@ export function FilmPlayer({
   };
 
   // A click anywhere on the film pauses or plays it. The buttons handle
-  // their own clicks, and the first tap on a touch screen only shows them.
+  // their own clicks. On a touch screen every tap keeps the controls on for a
+  // while, and the first tap only shows them: hidden buttons take no clicks.
   const onFigureClick = (event: MouseEvent) => {
-    if ((event.target as Element).closest('button')) {
-      return;
+    if (lastPointer.current !== 'mouse') {
+      setTapped(true);
+      clearTimeout(tapTimer.current);
+      tapTimer.current = setTimeout(() => setTapped(false), TOUCH_REVEAL_MS);
+      if (!shown) {
+        return;
+      }
     }
-    if (lastPointer.current !== 'mouse' && !shownAtTouch.current) {
+    if ((event.target as Element).closest('button')) {
       return;
     }
     togglePlay();
@@ -148,7 +164,8 @@ export function FilmPlayer({
       onPointerLeave={() => setHovered(false)}
       onPointerDown={onPointerDown}
       onClick={onFigureClick}
-      onFocus={() => setFocused(true)}
+      onFocus={onFocus}
+      onKeyDown={onKeyDown}
       onBlur={e => {
         if (!e.currentTarget.contains(e.relatedTarget)) {
           setFocused(false);
