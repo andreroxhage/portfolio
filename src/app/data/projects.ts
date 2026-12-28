@@ -25,7 +25,7 @@ export const projectRegistry: ProjectMeta[] = [
   {
     projectSlug: 'varv',
     title: 'Varv',
-    subtitle: 'An AI coach that adjusts my training every morning.',
+    subtitle: 'An AI running coach that adjusts the plan every morning.',
     previewSubtitle:
       'An AI running coach that builds a marathon plan around real training data. Every morning it reads the latest runs, adjusts the week ahead and sends the next workouts to the phone',
     date: '2025 – 2026',
