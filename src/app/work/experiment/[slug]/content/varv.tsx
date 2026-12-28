@@ -1,10 +1,9 @@
 import React from 'react';
 import { getImageProps } from 'next/image';
 import { MiddleSection, WideSection } from '@/app/components/ProjectLayout';
-import { PageVideo } from '@/app/components/PageVideo';
 import { Lead, P, SectionHeading } from '@/components/experiment/Prose';
 
-// One film and three pictures in one style, light only on both themes. Why:
+// Three pictures in the film's style, light only on both themes. Why:
 // docs/decisions/2026-12-28-varv-film-and-three-pictures.md.
 const MEDIA = '/resource/projects/varv';
 
@@ -64,8 +63,8 @@ function Picture({
 export default function VarvContent() {
   return (
     <>
-      {/* Hook */}
-      <MiddleSection className="mb-10 space-y-4">
+      {/* Hook. The film is above it, in VarvHero. */}
+      <MiddleSection className="mb-20 space-y-4">
         <Lead>
           I am training for a marathon, and coaching apps kept giving me the
           same generic plan regardless of what my body or calendar was doing. I
@@ -78,17 +77,6 @@ export default function VarvContent() {
           phone and writes me a review every week.
         </P>
       </MiddleSection>
-
-      {/* The whole loop in one film */}
-      <WideSection className="mb-20">
-        <PageVideo
-          src={`${MEDIA}/varv-film`}
-          aspectRatio="16/9"
-          priority
-          alt="Animation of varv: a run arrives from the watch, takes its place in a twelve week plan, the coach compares heart rate with last time and adds a rep, the next workout is on the phone at 06:00, strength is logged, a trip moves the hard session to Friday, and a review comes every Monday"
-          caption="Every run shapes the next."
-        />
-      </WideSection>
 
       {/* From a run to the next workout */}
       <MiddleSection className="mb-10 space-y-4">

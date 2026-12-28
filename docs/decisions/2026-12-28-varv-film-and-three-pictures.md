@@ -5,9 +5,10 @@ Date: 2026-12-28 · Status: active
 ## Decided
 
 - One film and three pictures (the steps, life gets in the way, the app) replace the loop video, the diagram, the screenshots and the ⌘K clip on `/work/experiment/varv`.
-- They are light only, on purpose, and look the same on the dark theme. So `PageVideo` is not `themed` here.
+- The film opens the page, large and above all text, like on the Transcript page (André, 2026-12-28: "have the video at very top like the transcript page"). Both pages share `FilmHeader` and `FilmPlayer`.
+- They are light only, on purpose, and look the same on the dark theme.
 - Each picture has a wide and a phone file. A `<picture>` shows the phone file at 600 px and below, so only one downloads.
-- The film has no sound. All data in the film and pictures is made up, and they are a little simpler than the real app, so the page does not call them screenshots.
+- The film has no sound, so its player has no sound button. All data in the film and pictures is made up, and they are a little simpler than the real app, so the page does not call them screenshots.
 - The film source lives outside this repo. Only the finished files are here.
 
 ## Why

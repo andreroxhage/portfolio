@@ -8,6 +8,7 @@ import {
   STAGGER,
   BUTTON_PRESS_SCALE,
 } from '@/app/lib/motion';
+import { experimentRegistry } from '@/app/data/experiments';
 import { projectRegistry } from '@/app/data/projects';
 import { previewGallery } from '@/app/data/preview';
 import { galleryItemToGridItem } from '@/app/types';
@@ -50,6 +51,8 @@ import ImageFader from '@/app/components/ImageFader';
 import { ListRow } from '@/app/components/ListRow';
 import MagneticWrapper from '@/app/components/MagneticWrapper';
 import MobilePhotoCollage from '@/app/components/MobilePhotoCollage';
+import { FilmHeader } from '@/app/components/FilmHeader';
+import { FilmPlayer } from '@/app/components/FilmPlayer';
 import { PageVideo } from '@/app/components/PageVideo';
 import { ProgressiveMedia } from '@/app/components/ProgressiveMedia';
 import ProjectBreadcrumb from '@/app/components/ProjectBreadcrumb';
@@ -206,6 +209,9 @@ const motionRows: [string, string][] = [
 ];
 
 const project = projectRegistry[0];
+const filmExperiment =
+  experimentRegistry.find(e => e.experimentSlug === 'varv') ??
+  experimentRegistry[0];
 const gridItem = galleryItemToGridItem(previewGallery[0]);
 const nav = [
   ['colour', 'Colour'],
@@ -609,6 +615,21 @@ export function Showcase() {
               rounded
               className="max-w-md"
             />
+          </Entry>
+          <Entry
+            name="FilmHeader, FilmPlayer"
+            file="src/app/components/FilmHeader.tsx"
+            use="Header of an experiment page that opens with a film, and the film's player. The sound button shows only when the film has sound."
+          >
+            <FilmHeader experiment={filmExperiment}>
+              <FilmPlayer
+                videoSrc="/resource/projects/varv/varv-film.mp4"
+                poster="/resource/projects/varv/varv-film-poster.webp"
+                sound={false}
+                className="bg-clip-padding"
+                alt="The varv film"
+              />
+            </FilmHeader>
           </Entry>
           <Entry
             name="PageVideo"
