@@ -37,7 +37,7 @@ export function FilmHeader({
       />
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <motion.h1
-          className="text-3xl font-medium leading-tight tracking-tight text-surface-dark-foreground md:text-5xl"
+          className="text-3xl font-medium leading-tight tracking-tight text-surface-dark-foreground md:text-5xl md:tracking-tighter"
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
